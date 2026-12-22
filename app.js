@@ -20,10 +20,57 @@ async function rpc(op,code_id='',response={}){
 }
 let user,qs=[],active='',state={}
 const authDest=()=>['library','lookup','checkout','activation','reader','cart'].includes(params.get('next'))?params.get('next')+'.html'+(/^\d{4}(\d{2})?$/.test(params.get('id'))?'?id='+params.get('id'):''):'library.html'
+const confirmationURL='https://flydobooks.vercel.app/library.html'
+const authMessages={
+ over_email_send_rate_limit:'Đã đạt giới hạn gửi thư xác nhận. Hãy kiểm tra Hộp thư đến và Thư rác, hoặc thử gửi lại sau.',
+ over_request_rate_limit:'Có quá nhiều yêu cầu. Vui lòng thử lại sau.',
+ email_address_not_authorized:'Dịch vụ gửi thư chưa hỗ trợ địa chỉ này. Vui lòng liên hệ FlyDo Books.',
+ weak_password:'Mật khẩu chưa đủ mạnh. Hãy dùng ít nhất 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.',
+ email_address_invalid:'Hãy kiểm tra lại địa chỉ email.',
+ signup_disabled:'Hệ thống đang tạm dừng đăng ký.',
+ email_provider_disabled:'Hệ thống chưa bật đăng ký bằng email.',
+ user_already_exists:'Hãy thử đăng nhập bằng email này.',
+ email_exists:'Hãy thử đăng nhập bằng email này.',
+ invalid_credentials:'Email hoặc mật khẩu chưa đúng.',
+ email_not_confirmed:'Email chưa được xác nhận. Hãy mở thư xác nhận hoặc chọn Gửi lại thư xác nhận.',
+ otp_expired:'Liên kết đã hết hạn hoặc đã được dùng. Hãy đăng nhập hoặc yêu cầu thư mới.'
+}
+let waitUntil=0
+async function submitAuth(f,resend){
+ const input=f.elements.email
+ input.value=input.value.trim()
+ const email=input.value, reg=page==='register', sendsMail=resend||reg
+ if(sendsMail && Date.now()<waitUntil){
+  say('Hãy kiểm tra thư đã nhận. Có thể thử gửi lại sau '+Math.ceil((waitUntil-Date.now())/1000)+' giây.')
+  return
+ }
+ const options={emailRedirectTo:confirmationURL}
+ say(resend?'Đang yêu cầu gửi lại thư…':reg?'Đang tạo tài khoản…':'Đang đăng nhập…')
+ try{
+  const result=resend?await db.auth.resend({type:'signup',email,options})
+   :reg?await db.auth.signUp({email,password:f.elements.password.value,options})
+   :await db.auth.signInWithPassword({email,password:f.elements.password.value})
+  if(result.error)throw result.error
+  if(result.data?.session)return location.replace(authDest())
+  if(!sendsMail)return say('Chưa nhận được phiên đăng nhập. Vui lòng thử lại.')
+  waitUntil=Date.now()+60000
+  f.elements.password.value=''
+  say('Vui lòng kiểm tra Hộp thư đến và Thư rác. Mở liên kết xác nhận mới nhất, sau đó quay lại đăng nhập. Nếu đã xác nhận, bạn có thể đăng nhập ngay.')
+  if(reg){f.querySelector('button[type=submit]').hidden=true; f.elements.password.disabled=true}
+ }catch(e){
+  const limited=e.status===429||e.code==='over_email_send_rate_limit'
+  if(limited&&sendsMail)waitUntil=Date.now()+60000
+  say(authMessages[e.code]||fails[e.message]||(limited?authMessages.over_request_rate_limit:
+   /fetch|network/i.test(e.message)?'Không kết nối được máy chủ. Hãy kiểm tra mạng và thử lại.':
+   'Yêu cầu chưa thành công. Vui lòng thử lại sau hoặc liên hệ FlyDo Books.'))
+ }
+}
 function auth(){
  if(user)return show(title('Tài khoản',user.email)+link('library.html','Sách của tôi')+btn('exit','Đăng xuất'))
  let reg=page==='register'
- show(title('FLYDO BOOKS',reg?'Tạo tài khoản':'Đăng nhập')+'<form id="auth" class="sheet"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Mật khẩu<input name="password" type="password" required minlength="8" autocomplete="'+(reg?'new':'current')+'-password"></label><button class="btn btn--primary">'+(reg?'Tạo tài khoản':'Đăng nhập')+'</button> '+link((reg?'login':'register')+'.html'+location.search,reg?'Đã có tài khoản':'Đăng ký')+'</form>')
+ show(title('FLYDO BOOKS',reg?'Tạo tài khoản':'Đăng nhập')+'<form id="auth" class="sheet" method="post"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Mật khẩu (ít nhất 8 ký tự)<input name="password" type="password" required minlength="8" autocomplete="'+(reg?'new':'current')+'-password"></label><button type="submit" class="btn btn--primary">'+(reg?'Tạo tài khoản':'Đăng nhập')+'</button> '+link((reg?'login':'register')+'.html'+location.search,reg?'Đã có tài khoản? Đăng nhập':'Đăng ký')+'<p>Chưa nhận được thư? Chỉ cần điền email ở trên.</p><button type="submit" name="resend" formnovalidate class="btn btn--secondary">Gửi lại thư xác nhận</button></form>')
+ const form=$('#auth')
+ form.elements.email.addEventListener('input',()=>{form.querySelector('button[type=submit]').hidden=false; form.elements.password.disabled=false; $('#notice').textContent=''})
 }
 function basket(){
  let ed=localStorage.getItem('flydo.ed'),n=ed==='ebook'?1:Math.min(20,Math.max(1,parseInt(localStorage.getItem('flydo.n'))||1))
@@ -102,15 +149,22 @@ document.addEventListener('submit',async event=>{
  let f=event.target
  if(!['auth','activate','answers','pdf'].includes(f.id))return
  event.preventDefault()
+ if(f.id==='auth'){
+  if(f.dataset.busy || (f.elements.password.disabled && event.submitter?.name!=='resend'))return
+  f.dataset.busy='1'
+  const buttons=f.querySelectorAll('button')
+  buttons.forEach(b=>b.disabled=true)
+  if(!f.elements.email.reportValidity()){delete f.dataset.busy;buttons.forEach(b=>b.disabled=false);return}
+  f.elements.email.readOnly=true
+  try{await submitAuth(f,event.submitter?.name==='resend')}
+  finally{delete f.dataset.busy; buttons.forEach(b=>b.disabled=false); f.elements.email.readOnly=false}
+  return
+ }
  let submit=f.querySelector('button[type=submit],button:not([type])')
  if(submit)submit.disabled=true
  let data=Object.fromEntries(new FormData(f))
  try{
-  if(f.id==='auth'){
-    const r=page==='register'?await db.auth.signUp({...data,options:{emailRedirectTo:new URL('library.html',location.href).href}}):await db.auth.signInWithPassword(data)
-    if(r.error)throw r.error
-    if(r.data.session)location.replace(authDest());else say('Hãy kiểm tra email để xác nhận tài khoản rồi đăng nhập.')
-  }else if(f.id==='activate'){
+  if(f.id==='activate'){
     const r=await rpc('activate',data.code)
     if(r===true)location.replace('library.html');else say(r==='LIMIT'?'Thử lại sau 15 phút.':'Mã không hợp lệ, đã dùng hoặc đã hết hạn.')
   }else if(f.id==='answers')await grade(f)
