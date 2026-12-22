@@ -1,0 +1,21 @@
+.study{max-width:940px;margin:0 auto;padding:clamp(24px,5vw,64px) 20px;min-height:56vh;overflow-wrap:anywhere}
+.study h1,.study h2,.study h3{font-family:var(--font-serif);color:var(--color-navy);margin:10px 0 20px}
+.study h1{font-size:clamp(26px,4vw,42px)}
+.study h2{font-size:24px}.study h3{font-size:19px;margin:18px 0 6px}
+.study p{margin:12px 0;line-height:1.8}.study .btn{margin:6px 6px 6px 0}
+.sheet,.lesson,#key:not(:empty){background:white;border:1px solid var(--color-ivory-deep);border-radius:18px;padding:clamp(16px,4vw,32px);margin:20px 0}
+form.sheet{max-width:520px}.sheet label{display:block;margin:10px 0}
+.sheet input:not([type=radio]){width:100%;background:white;border:1px solid #b8b5ac;border-radius:10px;padding:13px;margin:6px 0 14px;font:inherit}
+.sheet input[type=radio]{accent-color:var(--color-burgundy);width:17px;height:17px;margin-right:8px;vertical-align:middle}
+.sheet small,.sheet p[id^=m]{color:var(--color-burgundy);font-weight:600}
+.option,.statement{padding:12px 16px;border-radius:10px;background:var(--color-ivory);margin:8px 0}
+.option:has(:checked){background:var(--color-burgundy-soft)}.statement label{display:inline-block;margin:4px 22px 4px 0}
+.lessons{margin-top:22px}.lesson{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0;padding:16px 20px}
+.lesson b{max-width:510px}.lesson .btn{font-size:14px;min-height:40px;padding:8px 12px}
+.score{position:sticky;bottom:8px;background:var(--color-navy);color:white;border-radius:14px;padding:12px;z-index:3}
+.explain:not(:empty){border-top:1px solid var(--color-burgundy-border);padding-top:12px;margin-top:14px}
+.diagram{max-width:100%;max-height:350px;display:block;margin:12px auto}.picnote{background:#eef5fb;padding:12px}
+#notice:not(:empty){margin:18px auto;max-width:900px;padding:14px 22px;border-radius:10px;background:var(--color-burgundy-soft);color:var(--color-burgundy);scroll-margin-top:100px}
+.study .katex{font-size:1.08em}.study .katex-display{overflow-x:auto;padding:6px 0}
+[hidden]{display:none!important}.study button:disabled{opacity:.65}
+@media(max-width:580px){.lesson b{width:100%}.study .btn{font-size:14px;padding:10px 12px}.option{overflow-x:auto}.study .sheet{padding:14px}}

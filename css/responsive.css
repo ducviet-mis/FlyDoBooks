@@ -1,0 +1,510 @@
+/* ==========================================================================
+   FLYDO BOOKS — RESPONSIVE ARCHITECTURE
+   Targets: Desktop 1440px · Laptop 1366px · Tablet 768px · Mobile 390px · Small 360px
+   ========================================================================== */
+
+/* 1. Laptop & Compact Desktop (<= 1280px) */
+@media (max-width: 1280px) {
+  :root {
+    --container-gutter: 32px;
+  }
+
+  .hero__grid {
+    gap: var(--space-8);
+  }
+
+  .book-stage {
+    --book-w: 274px;
+    --book-h: 411px;
+    --book-d: 27px;
+  }
+}
+
+/* 2. Tablet Landscape (<= 1024px) */
+@media (max-width: 1024px) {
+  :root {
+    --container-gutter: 28px;
+    --space-24: 72px;
+    --space-20: 60px;
+  }
+
+  .primary-nav {
+    gap: var(--space-5);
+  }
+
+  .user-avatar-name {
+    display: none;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .hero__content {
+    max-width: 680px;
+  }
+
+  .hero__visual {
+    min-height: 450px;
+    background-color: var(--color-ivory-warm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding-block: var(--space-8);
+  }
+
+  .featured-book {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-book__stage {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-10);
+  }
+
+  .series-grid,
+  .experience-steps,
+  .roadmap-list {
+    grid-template-columns: 1fr;
+  }
+
+  .series-panel {
+    min-height: auto;
+  }
+
+  .author-editorial {
+    grid-template-columns: 220px 1fr;
+    gap: var(--space-8);
+  }
+
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .catalog-editorial-note {
+    grid-column: span 1;
+  }
+
+  .catalog-editorial-note__specs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-hero,
+  .intro-split {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+  }
+
+  .product-gallery {
+    position: static;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-10);
+  }
+}
+
+/* 3. Tablet Portrait & Mobile Navigation (<= 768px) */
+@media (max-width: 768px) {
+  :root {
+    --container-gutter: 20px;
+    --header-height: 64px;
+    --space-24: 56px;
+    --space-20: 48px;
+    --space-16: 40px;
+  }
+
+  /* Reorganize Header for Mobile */
+  .primary-nav,
+  .header-activate-btn {
+    display: none;
+  }
+
+  .mobile-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+    color: var(--color-text-primary);
+    cursor: pointer;
+  }
+
+  .mobile-nav-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mobile-drawer {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background-color: var(--color-ivory);
+    border-bottom: 1px solid var(--color-border-strong);
+    box-shadow: var(--shadow-popover);
+    padding: var(--space-5) var(--container-gutter) var(--space-6);
+    z-index: 99;
+  }
+
+  .mobile-nav-toggle:checked ~ .mobile-drawer {
+    display: block;
+  }
+
+  .mobile-drawer__nav {
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .mobile-drawer__link {
+    padding: 12px 4px;
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-text-primary);
+    border-bottom: 1px solid var(--color-border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mobile-drawer__link:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-drawer__link--active {
+    color: var(--color-burgundy);
+    font-weight: 600;
+  }
+
+  .mobile-drawer__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3);
+  }
+
+  /* Metrics 2x2 grid */
+  .metrics-strip__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6) var(--space-4);
+  }
+
+  .metric-item {
+    padding-inline: var(--space-4);
+  }
+
+  .metric-item:nth-child(odd) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .section-header--split {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .featured-book__body,
+  .series-panel,
+  .author-editorial {
+    padding: var(--space-6);
+  }
+
+  .featured-book__editions {
+    grid-template-columns: 1fr;
+  }
+
+  .author-editorial {
+    grid-template-columns: 1fr;
+  }
+
+  .author-monogram {
+    aspect-ratio: auto;
+    min-height: 180px;
+  }
+
+  .catalog-toolbar__top {
+    grid-template-columns: 1fr;
+  }
+
+  .sort-field {
+    justify-content: space-between;
+  }
+
+  .sort-dropdown {
+    flex: 1;
+  }
+
+  .select-control {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-gallery__stage {
+    min-height: 430px;
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .product-thumbs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .product-specs-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+
+  .product-specs-bar__item:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .edition-options,
+  .purchase-actions,
+  .preview-pages-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-tabs-nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 4px var(--space-5);
+    padding-bottom: 0;
+  }
+
+  .product-tab-label {
+    padding: var(--space-3) 0;
+    white-space: nowrap;
+  }
+
+  .toc-lesson {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .site-footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 4. Mobile 390px & Small Mobile 360px */
+@media (max-width: 420px) {
+  :root {
+    --container-gutter: 16px;
+  }
+
+  .brand-wordmark__flydo {
+    font-size: 1.125rem;
+    letter-spacing: 0.11em;
+  }
+
+  .brand-wordmark__books {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+  }
+
+  .heading-hero {
+    font-size: 2.125rem;
+    line-height: 1.22;
+  }
+
+  .hero {
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-12);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__actions .btn,
+  .featured-book__actions .btn {
+    width: 100%;
+  }
+
+  .hero__visual {
+    min-height: 390px;
+  }
+
+  .book-stage {
+    --book-w: 214px;
+    --book-h: 321px;
+    --book-d: 22px;
+  }
+
+  .book-stage--compact {
+    --book-w: 204px;
+    --book-h: 306px;
+    --book-d: 21px;
+  }
+
+  .featured-book__specs {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .product-gallery__sample-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mobile-drawer__actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   5. RESPONSIVE ADDITIONS — LIBRARY (library.html) & LOOKUP (lookup.html)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .library-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .bookmarks-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lookup-selectors {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .question-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .lookup-utility-grid,
+  .id-guide-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 768px) {
+  .library-masthead__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .library-tabs-nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 2px var(--space-5);
+    width: 100%;
+  }
+
+  .library-tab-label {
+    padding: var(--space-3) 0;
+    white-space: nowrap;
+  }
+
+  .reading-resume {
+    grid-template-columns: 1fr;
+  }
+
+  .reading-resume__cover {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--space-6);
+  }
+
+  .reading-resume__body {
+    padding: var(--space-6);
+  }
+
+  .progress-pair,
+  .library-grid,
+  .lookup-selectors {
+    grid-template-columns: 1fr;
+  }
+
+  .lookup-search-form {
+    flex-direction: column;
+    padding: 8px;
+  }
+
+  .lookup-search-form__submit {
+    width: 100%;
+  }
+
+  .lookup-result-card {
+    flex-direction: column;
+  }
+
+  .lookup-result-card__actions {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .lookup-locked-grid {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .lookup-browser,
+  .id-guide-card {
+    padding: var(--space-5);
+  }
+
+  .question-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .id-anatomy {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .empty-library-card {
+    padding: var(--space-10) var(--space-6);
+  }
+}
+
+@media (max-width: 420px) {
+  .reading-resume__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reading-resume__actions .btn {
+    width: 100%;
+  }
+
+  .question-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .empty-library-card__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .empty-library-card__actions .btn {
+    width: 100%;
+  }
+}

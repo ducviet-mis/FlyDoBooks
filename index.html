@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang chủ · FLYDO BOOKS</title>
+  <meta name="description" content="FLYDO BOOKS — Hệ thống sách tham khảo Toán THCS & THPT, Ebook và nền tảng tra cứu lời giải chi tiết theo mã ID đồng hành cùng học sinh tự học.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+  
+  <header class="site-header">
+    <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-hidden="true">
+    <div class="container site-header__inner">
+      
+      <a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
+        <span class="brand-wordmark__flydo">FLYDO</span>
+        <span class="brand-wordmark__books">BOOKS</span>
+      </a>
+
+      
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="primary-nav__link primary-nav__link--active" aria-current="page">Trang chủ</a>
+        <a href="catalog.html" class="primary-nav__link">Kho sách</a>
+        <a href="library.html" class="primary-nav__link">Sách của tôi</a>
+        <a href="lookup.html" class="primary-nav__link">Tra cứu ID</a>
+      </nav>
+
+      
+      <div class="header-actions">
+        <a href="activation.html" class="btn btn--sm btn--outline-brand header-activate-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <span>Kích hoạt sách</span>
+        </a>
+
+        <a href="cart.html" class="icon-btn" aria-label="Giỏ hàng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </a>
+
+        
+        <details class="account-dropdown">
+          <summary class="icon-btn" aria-label="Tài khoản">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </summary>
+          <div class="account-popover">
+            <div class="account-popover__header">
+              <p class="account-popover__title">Tài khoản độc giả</p>
+              <p class="account-popover__sub">Đăng nhập để lưu tiến độ học tập</p>
+            </div>
+            <a href="login.html" class="account-popover__link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+              </svg>
+              <span>Đăng nhập</span>
+            </a>
+            <a href="register.html" class="account-popover__link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="8.5" cy="7" r="4"/>
+                <line x1="20" y1="8" x2="20" y2="14"/>
+                <line x1="23" y1="11" x2="17" y2="11"/>
+              </svg>
+              <span>Đăng ký tài khoản</span>
+            </a>
+            <div class="account-popover__divider"></div>
+            <a href="activation.html" class="account-popover__link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+              <span>Kích hoạt mã sách</span>
+            </a>
+          </div>
+        </details>
+
+        
+        <label for="mobile-nav-toggle" class="mobile-nav-btn" aria-label="Mở menu điều hướng">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
+          </svg>
+        </label>
+      </div>
+    </div>
+
+    
+    <div class="mobile-drawer">
+      <nav class="mobile-drawer__nav" aria-label="Điều hướng di động">
+        <a href="index.html" class="mobile-drawer__link mobile-drawer__link--active">Trang chủ</a>
+        <a href="catalog.html" class="mobile-drawer__link">Kho sách</a>
+        <a href="library.html" class="mobile-drawer__link">Sách của tôi</a>
+        <a href="lookup.html" class="mobile-drawer__link">Tra cứu ID</a>
+      </nav>
+      <div class="mobile-drawer__actions">
+        <a href="activation.html" class="btn btn--sm btn--primary">Kích hoạt sách</a>
+        <a href="login.html" class="btn btn--sm btn--secondary">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  <p id="notice" role="alert"></p><main id="main-content">
+    
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        
+        <div class="hero__content">
+          <span class="eyebrow">FLYDO BOOKS</span>
+
+          <h1 id="hero-heading" class="heading-hero">
+            Vững nền tảng.<br>
+            <em>Làm chủ kiến thức.</em>
+          </h1>
+
+          <p class="hero__desc">
+            Đồng hành cùng học sinh trên hành trình chinh phục môn Toán với hệ thống sách được biên soạn bài bản, bài tập phân hóa và lời giải chi tiết trực tuyến.
+          </p>
+
+          <div class="hero__actions">
+            <a href="catalog.html" class="btn btn--lg btn--primary">
+              <span>Khám phá sách</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="activation.html" class="btn btn--lg btn--secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Kích hoạt sách</span>
+            </a>
+          </div>
+
+          <div class="hero__meta-note">
+            <span class="hero__meta-item">
+              <strong>Chương trình:</strong> GDPT 2018
+            </span>
+            <span class="hero__meta-item">
+              <strong>Định dạng:</strong> Sách giấy &amp; Ebook trực tuyến
+            </span>
+          </div>
+        </div>
+
+        
+        <div class="hero__visual">
+          
+          <div class="hero__geometry-bg" aria-hidden="true">
+            <svg viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="260" cy="260" r="224" stroke="#700D21" stroke-opacity="0.1" stroke-width="1"/>
+              <circle cx="260" cy="260" r="168" stroke="#700D21" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 6"/>
+              <line x1="16" y1="260" x2="504" y2="260" stroke="#242220" stroke-opacity="0.06" stroke-width="1"/>
+              <line x1="260" y1="16" x2="260" y2="504" stroke="#242220" stroke-opacity="0.06" stroke-width="1"/>
+              
+              <polygon points="260,48 76,374 238,434 444,352" stroke="#700D21" stroke-opacity="0.13" stroke-width="1"/>
+              <line x1="260" y1="48" x2="238" y2="434" stroke="#700D21" stroke-opacity="0.1" stroke-width="1"/>
+              <line x1="76" y1="374" x2="444" y2="352" stroke="#700D21" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="3 5"/>
+              <line x1="260" y1="48" x2="253" y2="380" stroke="#242220" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle cx="260" cy="48" r="3" fill="#700D21" fill-opacity="0.24"/>
+              <circle cx="76" cy="374" r="2.5" fill="#700D21" fill-opacity="0.2"/>
+              <circle cx="444" cy="352" r="2.5" fill="#700D21" fill-opacity="0.2"/>
+              <circle cx="238" cy="434" r="2.5" fill="#700D21" fill-opacity="0.2"/>
+            </svg>
+          </div>
+
+          <div class="book-stage" role="img" aria-label="Mockup 3D sách FOUNDATION Toán 8 Tập 2 của tác giả Đặng Đức Việt">
+            <div class="book-3d">
+              <div class="book-3d__front">
+                <img src="assets/cover.svg" alt="Bìa trước sách FOUNDATION Toán 8 Tập 2 - Đặng Đức Việt" width="1082" height="1620">
+              </div>
+              <div class="book-3d__spine">
+                <img src="assets/cover.svg" alt="" aria-hidden="true" width="105" height="1620">
+              </div>
+              <div class="book-3d__pages" aria-hidden="true"></div>
+              <div class="book-3d__pages-top" aria-hidden="true"></div>
+              <div class="book-3d__back">
+                <img src="assets/cover.svg" alt="" aria-hidden="true" width="1080" height="1620">
+              </div>
+            </div>
+            <div class="book-stage__shadow" aria-hidden="true"></div>
+          </div>
+
+          <p class="hero__caption">Ấn phẩm phát hành: FOUNDATION · Toán 8 – Tập 2 (Khổ A4 · 314 trang)</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="metrics-strip" aria-label="Thông số nội dung ấn phẩm">
+      <div class="container metrics-strip__grid">
+        <div class="metric-item">
+          <span class="metric-item__number">05</span>
+          <span class="metric-item__label">Chương kiến thức</span>
+          <span class="metric-item__sub">Từ Phân thức đại số đến Hình khối thực tiễn</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-item__number">19</span>
+          <span class="metric-item__label">Bài học</span>
+          <span class="metric-item__sub">Bám sát bộ Kết nối tri thức với cuộc sống</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-item__number">38</span>
+          <span class="metric-item__label">Đề tự luyện</span>
+          <span class="metric-item__sub">2 đề chuẩn cấu trúc mới cho mỗi bài học</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-item__number">1.064</span>
+          <span class="metric-item__label">Câu hỏi</span>
+          <span class="metric-item__sub">1.520 ý trả lời độc lập · 4 mức độ nhận thức</span>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header section-header--split">
+          <div>
+            <span class="eyebrow">Ấn phẩm chính thức</span>
+            <h2 id="featured-heading" class="heading-section">Khám phá cuốn sách đầu tiên</h2>
+          </div>
+          <a href="catalog.html" class="btn btn--sm btn--secondary">
+            <span>Xem kho sách FLYDO</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </a>
+        </div>
+
+        <article class="featured-book">
+          
+          <div class="featured-book__stage">
+            <div class="book-stage book-stage--compact">
+              <div class="book-3d">
+                <div class="book-3d__front">
+                  <img src="assets/cover.svg" alt="Bìa sách FOUNDATION Toán 8 – Tập 2" loading="lazy" width="1082" height="1620">
+                </div>
+                <div class="book-3d__spine">
+                  <img src="assets/cover.svg" alt="" aria-hidden="true" loading="lazy" width="105" height="1620">
+                </div>
+                <div class="book-3d__pages" aria-hidden="true"></div>
+                <div class="book-3d__pages-top" aria-hidden="true"></div>
+                <div class="book-3d__back">
+                  <img src="assets/cover.svg" alt="" aria-hidden="true" loading="lazy" width="1080" height="1620">
+                </div>
+              </div>
+              <div class="book-stage__shadow" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          
+          <div class="featured-book__body">
+            <div>
+              <span class="badge badge--foundation">FLYDO FOUNDATION</span>
+            </div>
+
+            <h3 class="featured-book__title">FOUNDATION – Toán 8 – Tập 2</h3>
+            <p class="featured-book__author">Tác giả: <strong>Đặng Đức Việt</strong> · Chương trình GDPT 2018</p>
+
+            <p class="featured-book__desc">
+              Cuốn sách đồng hành cùng học sinh lớp 8 từ Bài 21 đến Bài 39 theo bộ sách <em>Kết nối tri thức với cuộc sống</em>. Mỗi bài học đều mở đầu bằng hệ thống kiến thức nền tảng cô đọng, ví dụ mẫu từng bước và hai đề tự luyện phân hóa 4 mức độ nhận thức kèm mã ID tra cứu lời giải chi tiết.
+            </p>
+
+            <div class="featured-book__specs">
+              <div class="spec-mini">
+                <span class="spec-mini__label">Quy cách ấn phẩm</span>
+                <p class="spec-mini__val tabular-nums">314 trang · Khổ A4</p>
+              </div>
+              <div class="spec-mini">
+                <span class="spec-mini__label">Hệ thống bài tập</span>
+                <p class="spec-mini__val tabular-nums">38 đề · 1.520 ý độc lập</p>
+              </div>
+              <div class="spec-mini">
+                <span class="spec-mini__label">Nền tảng đi kèm</span>
+                <p class="spec-mini__val">Tra cứu ID &amp; Chấm điểm</p>
+              </div>
+            </div>
+
+            <div class="featured-book__price-lead">
+              <span class="featured-book__price-tag">Từ 79.000đ</span>
+              <span class="featured-book__price-note">Hai lựa chọn Ebook trực tuyến và Sách giấy khổ A4</span>
+            </div>
+
+            <div class="featured-book__editions" aria-label="Hai phiên bản sản phẩm và giá minh họa">
+              <div class="edition-pill edition-pill--highlight">
+                <div>
+                  <span class="edition-pill__name">Ebook</span>
+                  <span class="edition-pill__meta">Đọc trực tuyến · Mở khóa tức thì</span>
+                </div>
+                <span class="edition-pill__price">79.000đ</span>
+              </div>
+              <div class="edition-pill">
+                <div>
+                  <span class="edition-pill__name">Sách giấy</span>
+                  <span class="edition-pill__meta">Bản in khổ A4 · Kèm mã kích hoạt</span>
+                </div>
+                <span class="edition-pill__price">149.000đ</span>
+              </div>
+            </div>
+
+            <div class="featured-book__actions">
+              <a href="product.html" class="btn btn--primary">
+                <span>Xem chi tiết</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+              <a href="product.html" class="btn btn--secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+                <span>Xem sách</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    
+    <section class="section section--warm" aria-labelledby="series-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Cấu trúc tủ sách FLYDO</span>
+          <h2 id="series-heading" class="heading-section">Hai dòng sách, một hành trình học tập.</h2>
+          <p>
+            Từ việc nắm vững bản chất từng đơn vị kiến thức trên lớp đến khả năng tự tin xử lý các đề thi tổng hợp, hai dòng sách FLYDO được thiết kế nối tiếp và bổ trợ chặt chẽ cho nhau.
+          </p>
+        </div>
+
+        <div class="series-grid">
+          
+          <article class="series-panel series-panel--foundation">
+            
+            <svg class="series-panel__geometry" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <circle cx="120" cy="120" r="98" stroke="#FAF8F4" stroke-width="1"/>
+              <circle cx="120" cy="120" r="64" stroke="#FAF8F4" stroke-width="1" stroke-dasharray="3 4"/>
+              <polygon points="120,34 48,174 114,196 192,164" stroke="#FAF8F4" stroke-width="1.2"/>
+              <line x1="120" y1="34" x2="114" y2="196" stroke="#FAF8F4" stroke-width="1"/>
+              <line x1="48" y1="174" x2="192" y2="164" stroke="#FAF8F4" stroke-width="1" stroke-dasharray="3 4"/>
+            </svg>
+
+            <div>
+              <span class="series-panel__index">Dòng sách 01 · Nền tảng</span>
+              <h3 class="series-panel__title">FOUNDATION</h3>
+              <p class="series-panel__motto">“Học chắc từng bài”</p>
+              <p class="series-panel__desc">
+                Tập trung hệ thống hóa kiến thức trọng tâm và rèn luyện kỹ năng giải Toán tuần tự theo từng bài học trên lớp, giúp học sinh hiểu rõ bản chất trước khi bước sang các bài toán vận dụng.
+              </p>
+              <ul class="series-panel__points">
+                <li>Hệ thống lý thuyết trọng tâm và ví dụ mẫu có phân tích</li>
+                <li>Luyện tập theo từng bài học, bám sát chương trình SGK</li>
+                <li>Đề tự luyện phân hóa 4 mức độ nhận thức kèm mã ID</li>
+              </ul>
+            </div>
+
+            <div class="series-panel__footer">
+              <span class="eyebrow eyebrow--plain" style="color: rgba(250,248,244,0.75);">Đã phát hành Toán 8 – Tập 2</span>
+              <a href="catalog.html" class="btn btn--sm btn--ivory">
+                <span>Khám phá</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          
+          <article class="series-panel series-panel--mastery">
+            
+            <svg class="series-panel__geometry" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+              <circle cx="120" cy="120" r="98" stroke="#BDD8E8" stroke-width="1"/>
+              <circle cx="120" cy="120" r="64" stroke="#BDD8E8" stroke-width="1" stroke-dasharray="3 4"/>
+              <rect x="52" y="52" width="136" height="136" stroke="#BDD8E8" stroke-width="1" transform="rotate(15 120 120)"/>
+              <line x1="22" y1="120" x2="218" y2="120" stroke="#BDD8E8" stroke-width="1" stroke-dasharray="3 4"/>
+              <line x1="120" y1="22" x2="120" y2="218" stroke="#BDD8E8" stroke-width="1" stroke-dasharray="3 4"/>
+            </svg>
+
+            <div>
+              <span class="series-panel__index">Dòng sách 02 · Luyện đề</span>
+              <h3 class="series-panel__title">MASTERY</h3>
+              <p class="series-panel__motto">“Làm chủ từng đề”</p>
+              <p class="series-panel__desc">
+                Hệ thống đề luyện tổng hợp được thiết kế chuẩn cấu trúc kiểm tra đánh giá, giúp học sinh kết nối kiến thức liên chương, tối ưu tốc độ xử lý và vững vàng bước vào các kỳ thi quan trọng.
+              </p>
+              <ul class="series-panel__points">
+                <li>Luyện đề tổng hợp sát cấu trúc kiểm tra định kỳ</li>
+                <li>Ôn luyện chuyên sâu cho kỳ thi giữa kỳ, cuối kỳ và chuyển cấp</li>
+                <li>Rèn luyện chiến thuật phân bổ thời gian và tránh lỗi sai thường gặp</li>
+              </ul>
+            </div>
+
+            <div class="series-panel__footer">
+              <span class="eyebrow eyebrow--plain" style="color: rgba(189,216,232,0.8);">Đang biên soạn</span>
+              <span class="badge badge--on-navy">Sắp ra mắt</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" aria-labelledby="experience-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Hệ sinh thái tự học</span>
+          <h2 id="experience-heading" class="heading-section">Một cuốn sách, nhiều hơn những trang giấy.</h2>
+          <p>
+            Mỗi ấn phẩm FLYDO BOOKS kết hợp sự tập trung của trang sách truyền thống với hệ thống tra cứu lời giải chi tiết và tự đánh giá kết quả trực tuyến.
+          </p>
+        </div>
+
+        <div class="experience-steps">
+          
+          <article class="exp-card">
+            <div class="exp-card__preview" aria-hidden="true">
+              
+              <div class="mini-ui">
+                <div class="mini-ui__bar">
+                  <span>Trình đọc Ebook</span>
+                  <span class="tabular-nums">Trang 05 / 314</span>
+                </div>
+                <p style="font-weight: 600; color: var(--color-burgundy); margin-bottom: 4px;">Bài 21. Phân thức đại số</p>
+                <p style="color: var(--color-text-secondary); line-height: 1.45; margin-bottom: 8px;">
+                  I. Kiến thức nền tảng — Biểu thức <em>A / B</em> là một phân thức đại số với <em>B ≠ 0</em>...
+                </p>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="mini-ui__tag">Sách giấy &amp; Ebook</span>
+                  <span style="color: var(--color-text-secondary); font-size: 11px;">Khổ A4 chuẩn</span>
+                </div>
+              </div>
+            </div>
+            <div class="exp-card__body">
+              <span class="exp-card__num">BƯỚC 01</span>
+              <h3 class="exp-card__title">01. Sở hữu sách</h3>
+              <p class="exp-card__desc">
+                Lựa chọn ấn phẩm Sách giấy in khổ A4 rộng rãi để ghi chép trực tiếp, hoặc phiên bản Ebook tiện lợi để học tập ngay trên máy tính và máy tính bảng.
+              </p>
+            </div>
+          </article>
+
+          
+          <article class="exp-card">
+            <div class="exp-card__preview" aria-hidden="true">
+              
+              <div class="mini-ui">
+                <div class="mini-ui__bar">
+                  <span>Kích hoạt học liệu số</span>
+                  <span class="mini-ui__tag">Đã xác thực</span>
+                </div>
+                <div class="mini-ui__code-box tabular-nums">FLYD – 8T2A – 94K2 – 2026</div>
+                <p style="margin-top: 8px; color: var(--color-text-secondary); text-align: center; font-size: 11px;">
+                  Đã mở khóa 38 đề tự luyện &amp; 1.064 lời giải
+                </p>
+              </div>
+            </div>
+            <div class="exp-card__body">
+              <span class="exp-card__num">BƯỚC 02</span>
+              <h3 class="exp-card__title">02. Kích hoạt nội dung trực tuyến</h3>
+              <p class="exp-card__desc">
+                Nhập mã kích hoạt đi kèm sách giấy (hoặc nhận mã sau khi xác nhận đơn Ebook) để gắn cuốn sách vào tủ sách điện tử cá nhân của riêng bạn.
+              </p>
+            </div>
+          </article>
+
+          
+          <article class="exp-card">
+            <div class="exp-card__preview" aria-hidden="true">
+              
+              <div class="mini-ui">
+                <div class="mini-ui__lookup-row">
+                  <span class="mini-ui__input">ID: 839117</span>
+                  <span class="mini-ui__btn">Tra cứu</span>
+                </div>
+                <div class="mini-ui__score-row">
+                  <div>
+                    <span style="display:block; color: var(--color-text-secondary); font-size: 11px;">Minh họa · 34/40 ý đúng</span>
+                    <div class="mini-ui__bubbles">
+                      <span class="mini-bubble mini-bubble--ok">1A</span>
+                      <span class="mini-bubble mini-bubble--ok">2A</span>
+                      <span class="mini-bubble mini-bubble--err">3C</span>
+                      <span class="mini-bubble mini-bubble--ok">4B</span>
+                    </div>
+                  </div>
+                  <span class="mini-ui__score-big tabular-nums">8,50</span>
+                </div>
+              </div>
+            </div>
+            <div class="exp-card__body">
+              <span class="exp-card__num">BƯỚC 03</span>
+              <h3 class="exp-card__title">03. Đọc sách, tra cứu và tự đánh giá</h3>
+              <p class="exp-card__desc">
+                Nhập đáp án từ sách giấy lên phiếu điện tử để chấm điểm nhanh, đối chiếu từng ý đúng/sai và nhập mã ID bất kỳ để đọc lời giải từng bước kèm lưu ý sai lầm thường gặp.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section section--white" aria-labelledby="author-heading">
+      <div class="container">
+        <div class="author-editorial">
+          
+          <div class="author-monogram" aria-hidden="true">
+            <span class="author-monogram__top">Tác giả biên soạn</span>
+            <span class="author-monogram__initials">ĐĐV</span>
+            <span class="author-monogram__foot">FLYDO BOOKS · GDPT 2018</span>
+          </div>
+
+          <div>
+            <span class="eyebrow">Về tác giả</span>
+            <h2 id="author-heading" class="heading-section" style="margin-top: 10px;">Đặng Đức Việt</h2>
+            <p style="margin-top: 6px; font-size: 0.9375rem; font-weight: 500; color: var(--color-burgundy);">
+              Sinh viên ngành Hệ thống thông tin, Đại học Kinh tế Quốc dân
+            </p>
+
+            <blockquote class="author-editorial__quote">
+              “Kiên trì xây dựng tư duy tuần tự, sẽ có nền tảng vững chắc cho tương lai.”
+            </blockquote>
+
+            <p class="author-editorial__bio">
+              Với định hướng giúp học sinh học Toán có hệ thống, hiểu rõ bản chất thay vì học thuộc công thức rời rạc và từng bước phát triển năng lực tự học độc lập, tác giả Đặng Đức Việt xây dựng bộ sách FLYDO kết hợp chặt chẽ giữa trình bày sư phạm chuẩn mực trên trang giấy và hệ thống học liệu giải chi tiết theo mã ID trực tuyến.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container faq-layout">
+        <div>
+          <span class="eyebrow">Giải đáp thắc mắc</span>
+          <h2 id="faq-heading" class="heading-section" style="margin-top: 12px;">Câu hỏi thường gặp</h2>
+          <p style="margin-top: 16px; color: var(--color-text-secondary); line-height: 1.7;">
+            Những thông tin cơ bản giúp học sinh và phụ huynh lựa chọn phiên bản sách phù hợp cũng như khai thác hiệu quả hệ thống học liệu trực tuyến trên FLYDO BOOKS.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-item__question">
+              <span>Sách giấy và Ebook khác nhau như thế nào?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-item__answer">
+              Cả hai phiên bản đều có trọn vẹn 100% nội dung học thuật của cuốn sách (314 trang, 19 bài học, 38 đề tự luyện) cùng quyền truy cập hệ thống chấm điểm và tra cứu lời giải theo mã ID. Sách giấy là bản in vật lý khổ A4 kèm mã kích hoạt để học sinh đọc và ghi chép trên giấy; trong khi Ebook cho phép đọc trực tuyến ngay trên nền tảng sau khi hoàn tất thanh toán mà không cần chờ vận chuyển.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Tôi có thể tìm mã kích hoạt ở đâu?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-item__answer">
+              Đối với phiên bản Sách giấy, mã kích hoạt gồm 16 ký tự được đặt tại khu vực hướng dẫn ở mặt trong bìa sách. Đối với phiên bản Ebook mua trực tiếp trên website, quyền sử dụng sách và học liệu đi kèm được cấp trực tiếp vào tài khoản của bạn.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Làm thế nào để xem lời giải chi tiết?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-item__answer">
+              Sau khi kích hoạt sách vào tài khoản, bạn chỉ cần truy cập mục <strong>Tra cứu ID</strong> trên thanh điều hướng, nhập mã ID của đề tự luyện hoặc mã ID của từng câu hỏi được in trong sách (hoặc chọn trực tiếp theo Chương – Bài học – Câu hỏi) để xem gợi ý, đáp án và lời giải từng bước.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Tôi có thể đọc sách trên điện thoại không?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-item__answer">
+              Có. Giao diện trình đọc Ebook, phiếu nhập đáp án chấm điểm và trang chi tiết lời giải của FLYDO BOOKS đều được tối ưu hóa cho cả máy tính, máy tính bảng và màn hình điện thoại di động, ưu tiên diện tích hiển thị công thức toán học rõ nét.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__question">
+              <span>Tôi có thể sử dụng sách trên nhiều thiết bị không?</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-item__answer">
+              Quyền sở hữu sách và tiến độ học tập được gắn liền với tài khoản cá nhân của học sinh trên FLYDO BOOKS, giúp bạn thuận tiện đăng nhập để đọc sách, tra cứu ID lời giải hoặc xem lại lịch sử luyện đề trên các thiết bị học tập cá nhân của mình.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main><footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        
+        <div>
+          <a href="index.html" class="brand-wordmark">
+            <span class="brand-wordmark__flydo">FLYDO</span>
+            <span class="brand-wordmark__books">BOOKS</span>
+          </a>
+          <p class="site-footer__slogan">“Từ nền tảng đến làm chủ kiến thức.”</p>
+          <p class="site-footer__desc">
+            Hệ thống sách tham khảo Toán THCS &amp; THPT, Ebook và nền tảng lời giải chi tiết trực tuyến hỗ trợ học sinh tự học.
+          </p>
+        </div>
+
+        
+        <div>
+          <h3 class="site-footer__heading">Danh mục sách</h3>
+          <ul class="site-footer__list">
+            <li><a href="catalog.html" class="site-footer__link">Tủ sách FLYDO</a></li>
+            <li><a href="product.html" class="site-footer__link">FOUNDATION – Toán 8 – Tập 2</a></li>
+            <li><a href="catalog.html#lo-trinh" class="site-footer__link">Dòng sách FLYDO MASTERY</a></li>
+            <li><a href="activation.html" class="site-footer__link">Hướng dẫn kích hoạt</a></li>
+            <li><a href="lookup.html" class="site-footer__link">Tra cứu mã ID</a></li>
+          </ul>
+        </div>
+
+        
+        <div>
+          <h3 class="site-footer__heading">Chính sách &amp; Quy định</h3>
+          <ul class="site-footer__list">
+            <li><a href="product.html#quy-dinh" class="site-footer__link">Chính sách mua hàng</a></li>
+            <li><a href="product.html#quy-dinh" class="site-footer__link">Chính sách bảo mật</a></li>
+            <li><a href="product.html#quy-dinh" class="site-footer__link">Điều khoản sử dụng</a></li>
+          </ul>
+        </div>
+
+        
+        <div>
+          <h3 class="site-footer__heading">Liên hệ</h3>
+          <ul class="site-footer__list">
+            <li>
+              
+            </li>
+            <li>
+              <span class="site-footer__link">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+                <span>Dang Duc Viet</span>
+              </span>
+            </li>
+          </ul>
+          <div class="social-links" style="margin-top: 16px;" aria-label="Mạng xã hội">
+            <a href="#top" class="social-link" aria-label="Facebook Dang Duc Viet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>© FLYDO BOOKS. Bản quyền nội dung thuộc thương hiệu FLYDO &amp; tác giả Đặng Đức Việt.</p>
+        <p>Thiết kế theo định hướng Modern Editorial · Premium Education</p>
+      </div>
+    </div>
+  </footer>
+
+  
+  </body></html>
