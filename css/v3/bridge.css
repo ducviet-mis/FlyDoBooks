@@ -1,0 +1,19 @@
+.mobile-status,.account-popover__title{overflow-wrap:anywhere}
+.id-search-form__field,.id-search-form__input{min-width:0}
+.user-avatar svg{width:17px;height:17px}
+.eyebrow{color:var(--color-burgundy);font-size:var(--text-sm);font-weight:600}
+.study .sheet,.study .lesson{border-radius:var(--radius-md);border-color:var(--color-border)}
+.study .lesson{gap:10px;align-items:center}
+.study .btn{height:auto;min-height:42px;white-space:normal}
+.study .sheet input:focus{outline:2px solid var(--color-burgundy)}
+.study:has(#auth),.study:has(#activate){max-width:580px}
+.study .score{bottom:12px}
+body:has(.sample-modal:target),body:has(.mobile-account-sheet:target){overflow:hidden}
+@media(max-width:768px){
+.study .score{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+.sample-modal__header{gap:8px;flex-wrap:wrap}
+.site-header__inner,.header-actions{gap:8px}
+.mobile-account-sheet__panel{max-height:90dvh;overflow:auto}
+.id-search-form__input{font-size:16px}
+}
+@media(max-width:420px){.id-search-form{flex-wrap:wrap}.id-search-form__field,.id-search-form__btn{flex-basis:100%}}

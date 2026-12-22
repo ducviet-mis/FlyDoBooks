@@ -119,6 +119,9 @@ async function start(){
  user=session.data.session?.user
  if(user){
   $('.account-popover__title').textContent=user.email
+  const accountLabel=$('.user-avatar-name'), mobileStatus=$('.mobile-status')
+  if(accountLabel)accountLabel.textContent='Tài khoản'
+  if(mobileStatus)mobileStatus.textContent=user.email
   $('.account-popover__sub').textContent='Tài khoản độc giả'
   document.querySelectorAll('a[href="login.html"]').forEach(a=>{a.textContent='Tài khoản'})
   document.querySelectorAll('a[href="register.html"]').forEach(a=>a.hidden=true)

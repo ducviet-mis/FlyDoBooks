@@ -6,189 +6,47 @@
   <title>Sách của tôi · FLYDO BOOKS</title>
   <meta name="description" content="FLYDO BOOKS — Hệ thống sách tham khảo Toán THCS & THPT, Ebook và nền tảng tra cứu lời giải chi tiết theo mã ID đồng hành cùng học sinh tự học.">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/v3/variables.css">
+  <link rel="stylesheet" href="css/v3/global.css">
+  <link rel="stylesheet" href="css/v3/components.css">
+  <link rel="stylesheet" href="css/v3/responsive.css">
 <link rel="stylesheet" href="css/study.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
 <script defer src="app.js"></script>
+<link rel="stylesheet" href="css/v3/bridge.css">
 </head>
-<body>
-  <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
 
-  
-  <header class="site-header">
-    <input type="checkbox" id="mobile-nav-toggle" class="mobile-nav-toggle" aria-hidden="true">
-    <div class="container site-header__inner">
-      
-      <a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
+<body>
+<a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+<header class="site-header"><div class="container site-header__inner"><a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
         <span class="brand-wordmark__flydo">FLYDO</span>
         <span class="brand-wordmark__books">BOOKS</span>
       </a>
-
-      
-      <nav class="primary-nav" aria-label="Điều hướng chính">
-        <a href="index.html" class="primary-nav__link">Trang chủ</a>
-        <a href="catalog.html" class="primary-nav__link">Kho sách</a>
-        <a href="library.html" class="primary-nav__link primary-nav__link--active" aria-current="page">Sách của tôi</a>
-        <a href="lookup.html" class="primary-nav__link">Tra cứu ID</a>
-      </nav>
-
-      
-      <div class="header-actions">
-        <a href="activation.html" class="btn btn--sm btn--outline-brand header-activate-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
-          </svg>
-          <span>Kích hoạt sách</span>
-        </a>
-
-        <a href="cart.html" class="icon-btn" aria-label="Giỏ hàng">
+<nav class="primary-nav" aria-label="Điều hướng chính"><a href="catalog.html" class="primary-nav__link">Khám phá</a><a href="lookup.html" class="primary-nav__link">Tra cứu ID</a><a href="activation.html" class="primary-nav__link">Kích hoạt sách</a></nav>
+<div class="header-actions"><a class="mobile-header-activate" href="activation.html">Kích hoạt</a><a href="cart.html" class="icon-btn" aria-label="Giỏ hàng">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
             <line x1="3" y1="6" x2="21" y2="6"/>
             <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
         </a>
+<details class="account-dropdown"><summary class="user-avatar-trigger" aria-label="Tài khoản"><span class="user-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 1 1 16 0"/></svg></span><span class="user-avatar-name">Đăng nhập</span></summary>
+<div class="account-popover"><div class="account-popover__header"><b class="account-popover__title">Tài khoản FLYDO</b><p class="account-popover__sub">Khách chưa đăng nhập</p></div><a class="account-popover__link" href="login.html">Đăng nhập</a><a class="account-popover__link" href="register.html">Đăng ký</a><a class="account-popover__link" href="activation.html">Kích hoạt sách bằng mã</a><a class="account-popover__link" href="library.html">Mở Tủ sách</a><a class="account-popover__link" href="tel:0965193026">Hỗ trợ 0965 193 026</a></div></details>
+</div></div></header><p id="notice" role="alert"></p>
+<main id="main-content"><div class="study" id="workspace" aria-live="polite">Đang tải…</div></main>
 
-        
-        <details class="account-dropdown">
-          <summary class="icon-btn" aria-label="Tài khoản">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
-          </summary>
-          <div class="account-popover">
-            <div class="account-popover__header">
-              <p class="account-popover__title">Tài khoản độc giả</p>
-              <p class="account-popover__sub">Đăng nhập để lưu tiến độ học tập</p>
-            </div>
-            <a href="login.html" class="account-popover__link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
-                <polyline points="10 17 15 12 10 7"/>
-                <line x1="15" y1="12" x2="3" y2="12"/>
-              </svg>
-              <span>Đăng nhập</span>
-            </a>
-            <a href="register.html" class="account-popover__link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                <circle cx="8.5" cy="7" r="4"/>
-                <line x1="20" y1="8" x2="20" y2="14"/>
-                <line x1="23" y1="11" x2="17" y2="11"/>
-              </svg>
-              <span>Đăng ký tài khoản</span>
-            </a>
-            <div class="account-popover__divider"></div>
-            <a href="activation.html" class="account-popover__link">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-              </svg>
-              <span>Kích hoạt mã sách</span>
-            </a>
-          </div>
-        </details>
-
-        
-        <label for="mobile-nav-toggle" class="mobile-nav-btn" aria-label="Mở menu điều hướng">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="7" x2="21" y2="7"/>
-            <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="17" x2="21" y2="17"/>
-          </svg>
-        </label>
-      </div>
-    </div>
-
-    
-    <div class="mobile-drawer">
-      <nav class="mobile-drawer__nav" aria-label="Điều hướng di động">
-        <a href="index.html" class="mobile-drawer__link mobile-drawer__link--active">Trang chủ</a>
-        <a href="catalog.html" class="mobile-drawer__link">Kho sách</a>
-        <a href="library.html" class="mobile-drawer__link">Sách của tôi</a>
-        <a href="lookup.html" class="mobile-drawer__link">Tra cứu ID</a>
-      </nav>
-      <div class="mobile-drawer__actions">
-        <a href="activation.html" class="btn btn--sm btn--primary">Kích hoạt sách</a>
-        <a href="login.html" class="btn btn--sm btn--secondary">Đăng nhập</a>
-      </div>
-    </div>
-  </header>
-
-  <p id="notice" role="alert"></p><main id="main-content"><div class="study" id="workspace" aria-live="polite">Đang tải…</div></main><footer class="site-footer">
-    <div class="container">
-      <div class="site-footer__grid">
-        
-        <div>
-          <a href="index.html" class="brand-wordmark">
-            <span class="brand-wordmark__flydo">FLYDO</span>
-            <span class="brand-wordmark__books">BOOKS</span>
-          </a>
-          <p class="site-footer__slogan">“Từ nền tảng đến làm chủ kiến thức.”</p>
-          <p class="site-footer__desc">
-            Hệ thống sách tham khảo Toán THCS &amp; THPT, Ebook và nền tảng lời giải chi tiết trực tuyến hỗ trợ học sinh tự học.
-          </p>
-        </div>
-
-        
-        <div>
-          <h3 class="site-footer__heading">Danh mục sách</h3>
-          <ul class="site-footer__list">
-            <li><a href="catalog.html" class="site-footer__link">Tủ sách FLYDO</a></li>
-            <li><a href="product.html" class="site-footer__link">FOUNDATION – Toán 8 – Tập 2</a></li>
-            <li><a href="catalog.html#lo-trinh" class="site-footer__link">Dòng sách FLYDO MASTERY</a></li>
-            <li><a href="activation.html" class="site-footer__link">Hướng dẫn kích hoạt</a></li>
-            <li><a href="lookup.html" class="site-footer__link">Tra cứu mã ID</a></li>
-          </ul>
-        </div>
-
-        
-        <div>
-          <h3 class="site-footer__heading">Chính sách &amp; Quy định</h3>
-          <ul class="site-footer__list">
-            <li><a href="product.html#quy-dinh" class="site-footer__link">Chính sách mua hàng</a></li>
-            <li><a href="product.html#quy-dinh" class="site-footer__link">Chính sách bảo mật</a></li>
-            <li><a href="product.html#quy-dinh" class="site-footer__link">Điều khoản sử dụng</a></li>
-          </ul>
-        </div>
-
-        
-        <div>
-          <h3 class="site-footer__heading">Liên hệ</h3>
-          <ul class="site-footer__list">
-            <li>
-              
-            </li>
-            <li>
-              <span class="site-footer__link">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-                </svg>
-                <span>Dang Duc Viet</span>
-              </span>
-            </li>
-          </ul>
-          <div class="social-links" style="margin-top: 16px;" aria-label="Mạng xã hội">
-            <a href="#top" class="social-link" aria-label="Facebook Dang Duc Viet">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-              </svg>
-            </a>
-            
-          </div>
-        </div>
-      </div>
-
-      <div class="site-footer__bottom">
-        <p>© FLYDO BOOKS. Bản quyền nội dung thuộc thương hiệu FLYDO &amp; tác giả Đặng Đức Việt.</p>
-        <p>Thiết kế theo định hướng Modern Editorial · Premium Education</p>
-      </div>
-    </div>
-  </footer></body></html>
+<footer class="site-footer"><div class="container"><div class="site-footer__grid">
+<div><a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
+        <span class="brand-wordmark__flydo">FLYDO</span>
+        <span class="brand-wordmark__books">BOOKS</span>
+      </a><p class="site-footer__slogan">“Từ nền tảng đến làm chủ kiến thức.”</p></div>
+<div><h2 class="site-footer__heading">Khám phá</h2><ul class="site-footer__list"><li><a class="site-footer__link" href="product.html">FOUNDATION – Toán 8 – Tập 2</a></li><li><a class="site-footer__link" href="catalog.html">Danh mục sách</a></li><li><a class="site-footer__link" href="library.html">Tủ sách</a></li></ul></div>
+<div><h2 class="site-footer__heading">Học tập</h2><ul class="site-footer__list"><li><a class="site-footer__link" href="lookup.html">Tra cứu ID</a></li><li><a class="site-footer__link" href="activation.html">Kích hoạt sách</a></li><li><a class="site-footer__link" href="index.html#doc-thu">Đề tự luyện mẫu</a></li></ul></div>
+<div><h2 class="site-footer__heading">Liên hệ</h2><ul class="site-footer__list"><li><a href="tel:0965193026" class="site-footer__link">0965 193 026</a></li><li>Facebook: Dang Duc Viet</li></ul></div></div>
+<div class="site-footer__bottom">© FLYDO BOOKS · Tác giả Đặng Đức Việt.</div></div></footer>
+<nav class="mobile-bottom-nav" aria-label="Điều hướng di động"><a class="mobile-bottom-nav__item" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Trang chủ</a><a class="mobile-bottom-nav__item mobile-bottom-nav__item--active" aria-current="page" href="library.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tủ sách</a><a class="mobile-bottom-nav__item" href="lookup.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg>Tra cứu</a><a class="mobile-bottom-nav__item" href="#tai-khoan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 1 1 16 0"/></svg>Tài khoản</a></nav>
+<section class="mobile-account-sheet" id="tai-khoan" aria-label="Tài khoản"><div class="mobile-account-sheet__panel"><div class="mobile-account-sheet__head"><div><b>Tài khoản FLYDO</b><p class="mobile-status">Khách chưa đăng nhập</p></div><a href="#" class="btn btn--sm btn--secondary">Đóng</a></div><div class="mobile-account-sheet__list"><a class="mobile-account-sheet__item" href="login.html">Đăng nhập</a><a class="mobile-account-sheet__item" href="register.html">Đăng ký</a><a class="mobile-account-sheet__item" href="activation.html">Kích hoạt sách bằng mã</a><a class="mobile-account-sheet__item" href="library.html">Mở Tủ sách</a><a class="mobile-account-sheet__item" href="tel:0965193026">Hỗ trợ 0965 193 026</a></div></div></section>
+</body></html>
