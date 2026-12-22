@@ -2,7 +2,7 @@
 const db = window.supabase.createClient('https://ambboneaqcawdlwqipep.supabase.co','sb_publishable_8iCLHn-rBpQc7IS6EGkqzw_oBZUIjEu')
 
 const $=s=>document.querySelector(s)
-const host=$('#workspace'), page=location.pathname.split('/').pop().split('.')[0]
+const host=$('#workspace'), page=location.pathname.split('/').filter(Boolean).pop()?.split('.')[0]||'index'
 const params=new URLSearchParams(location.search)
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const link=(to,label)=>'<a class="btn btn--secondary" href="'+esc(to)+'">'+esc(label)+'</a>'
@@ -48,7 +48,7 @@ const answer=a=>typeof a==='object'&&a!==null?Object.entries(a).map(([k,v])=>k+'
 function explanation(r){
  let s=r.solution
  const section=(h,a)=>a?.length?'<h3>'+h+'</h3>'+a.map(t=>'<p>'+esc(t)+'</p>').join(''):''
- return section('Kiến thức',s.knowledge)+section('Hướng giải',[s.analysis])+section('Lời giải',s.solution_steps)+(r.statements?Object.entries(r.statements).map(([k,v])=>'<p><b>'+k+') '+(v.correct_answer?'Đúng':'Sai')+'.</b> '+esc(v.solution)+'</p>').join(''):'')+(s.solution_assets||[]).map(x=>image(x)).join('')+section('Kết quả',[answer(s.final_answer)])+section('Lỗi thường gặp',s.common_mistakes)+section('Cách khác',s.alternative_solution)
+ return section('Kiến thức',s.knowledge)+section('Hướng giải',[s.analysis])+section('Lời giải',s.solution_steps)+section('Phân tích phương án',Object.values(r.explanations||{}))+(r.statements?Object.entries(r.statements).map(([k,v])=>'<p><b>'+k+') '+(v.correct_answer?'Đúng':'Sai')+'.</b> '+esc(v.solution)+'</p>').join(''):'')+(s.solution_assets||[]).map(x=>image(x)).join('')+section('Kết quả',[answer(s.final_answer)])+section('Lỗi thường gặp',s.common_mistakes)+section('Cách khác',s.alternative_solution)
 }
 async function grade(form){
  let data=new FormData(form),inputs={}
@@ -167,6 +167,13 @@ if(page==='catalog'){
  }
  document.addEventListener('change',apply);apply()
 }
+document.addEventListener('change',event=>{
+ if(event.target.closest('#answers')){
+  const mark=$('#m'+event.target.name.slice(0,6))
+  if(mark)mark.textContent=''
+  $('#total').textContent='Đáp án đã thay đổi. Hãy kiểm tra lại.'
+ }
+})
 start().catch(error)
 
 if(location.hash==='#quy-dinh') {const tab=document.querySelector('#tab-benefits');if(tab)tab.checked=true}

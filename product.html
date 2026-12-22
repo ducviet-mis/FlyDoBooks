@@ -127,7 +127,145 @@
       
       <div class="product-hero">
         
-        <div class="product-gallery"><img src="assets/cover.svg" style="width:75%;margin:auto" alt="FOUNDATION Toán 8 – Tập 2"></div><div class="product-info">
+        <div class="product-gallery" aria-label="Hình ảnh và mockup 3D cuốn sách">
+          <input type="radio" name="product-gallery" id="gal-3d" class="gallery-radio" checked>
+          <input type="radio" name="product-gallery" id="gal-front" class="gallery-radio">
+          <input type="radio" name="product-gallery" id="gal-back" class="gallery-radio">
+          <input type="radio" name="product-gallery" id="gal-spine" class="gallery-radio">
+          <input type="radio" name="product-gallery" id="gal-3d-back" class="gallery-radio">
+          <input type="radio" name="product-gallery" id="gal-interior" class="gallery-radio">
+
+          <div class="product-gallery__stage">
+            
+            <div class="gallery-panel gallery-panel--3d">
+              <div class="book-stage">
+                <div class="book-3d">
+                  <div class="book-3d__front">
+                    <img src="assets/books/foundation-toan8-t2-front.png" alt="Mockup 3D mặt trước sách FOUNDATION Toán 8 Tập 2" width="1082" height="1620">
+                  </div>
+                  <div class="book-3d__spine">
+                    <img src="assets/books/foundation-toan8-t2-spine.png" alt="" aria-hidden="true" width="105" height="1620">
+                  </div>
+                  <div class="book-3d__pages" aria-hidden="true"></div>
+                  <div class="book-3d__pages-top" aria-hidden="true"></div>
+                  <div class="book-3d__back">
+                    <img src="assets/books/foundation-toan8-t2-back.png" alt="" aria-hidden="true" width="1080" height="1620">
+                  </div>
+                </div>
+                <div class="book-stage__shadow" aria-hidden="true"></div>
+              </div>
+              <p class="gallery-caption">Mockup 3D · Góc nhìn bìa trước, gáy sách và độ dày 314 trang khổ A4</p>
+            </div>
+
+            
+            <div class="gallery-panel gallery-panel--front">
+              <img src="assets/books/foundation-toan8-t2-front.png" alt="Bìa trước thực tế sách FOUNDATION Toán 8 Tập 2" class="gallery-flat-img" width="1082" height="1620">
+              <p class="gallery-caption">Bìa trước · FOUNDATION – Toán 8 – Tập 2</p>
+            </div>
+
+            
+            <div class="gallery-panel gallery-panel--back">
+              <img src="assets/books/foundation-toan8-t2-back.png" alt="Bìa sau thực tế sách FOUNDATION Toán 8 Tập 2" class="gallery-flat-img" width="1080" height="1620">
+              <p class="gallery-caption">Bìa sau · Thông điệp học tập &amp; thông tin liên hệ</p>
+            </div>
+
+            
+            <div class="gallery-panel gallery-panel--spine">
+              <img src="assets/books/foundation-toan8-t2-spine.png" alt="Gáy sách FOUNDATION Toán 8 Tập 2" class="gallery-flat-img gallery-flat-img--spine" width="105" height="1620">
+              <p class="gallery-caption">Gáy sách · Định lượng 314 trang in khổ A4</p>
+            </div>
+
+            
+            <div class="gallery-panel gallery-panel--3d-back">
+              <div class="book-stage">
+                <div class="book-3d book-3d--back-pose">
+                  <div class="book-3d__front">
+                    <img src="assets/books/foundation-toan8-t2-front.png" alt="" aria-hidden="true" width="1082" height="1620">
+                  </div>
+                  <div class="book-3d__spine">
+                    <img src="assets/books/foundation-toan8-t2-spine.png" alt="" aria-hidden="true" width="105" height="1620">
+                  </div>
+                  <div class="book-3d__pages" aria-hidden="true"></div>
+                  <div class="book-3d__pages-top" aria-hidden="true"></div>
+                  <div class="book-3d__back">
+                    <img src="assets/books/foundation-toan8-t2-back.png" alt="Mockup 3D mặt sau và mép giấy cuốn sách" width="1080" height="1620">
+                  </div>
+                </div>
+                <div class="book-stage__shadow" aria-hidden="true"></div>
+              </div>
+              <p class="gallery-caption">Mockup 3D góc sau · Hiển thị bìa sau và cạnh giấy 314 trang</p>
+            </div>
+
+            
+            <div class="gallery-panel gallery-panel--interior">
+              <img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="Trang ruột sách Bài 39 Hình chóp tứ giác đều" class="gallery-flat-img gallery-flat-img--page" width="1191" height="1684">
+              <p class="gallery-caption">Trang ruột mẫu · Bài 39: Hình chóp tứ giác đều (Trang 293)</p>
+            </div>
+          </div>
+
+          
+          <div class="product-thumbs" role="group" aria-label="Chọn góc xem hình ảnh sách">
+            <label for="gal-3d" class="thumb-label">
+              <span class="thumb-label__preview">
+                <img src="assets/books/foundation-toan8-t2-front.png" alt="" aria-hidden="true">
+              </span>
+              <span class="thumb-label__text">Mockup 3D</span>
+            </label>
+
+            <label for="gal-front" class="thumb-label">
+              <span class="thumb-label__preview">
+                <img src="assets/books/foundation-toan8-t2-front.png" alt="" aria-hidden="true">
+              </span>
+              <span class="thumb-label__text">Bìa trước</span>
+            </label>
+
+            <label for="gal-back" class="thumb-label">
+              <span class="thumb-label__preview">
+                <img src="assets/books/foundation-toan8-t2-back.png" alt="" aria-hidden="true">
+              </span>
+              <span class="thumb-label__text">Bìa sau</span>
+            </label>
+
+            <label for="gal-spine" class="thumb-label">
+              <span class="thumb-label__preview">
+                <img src="assets/books/foundation-toan8-t2-spine.png" alt="" aria-hidden="true">
+              </span>
+              <span class="thumb-label__text">Gáy sách</span>
+            </label>
+
+            <label for="gal-3d-back" class="thumb-label">
+              <span class="thumb-label__preview">
+                <img src="assets/books/foundation-toan8-t2-back.png" alt="" aria-hidden="true">
+              </span>
+              <span class="thumb-label__text">3D Mặt sau</span>
+            </label>
+
+            <label for="gal-interior" class="thumb-label">
+              <span class="thumb-label__preview">
+                <img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="" aria-hidden="true">
+              </span>
+              <span class="thumb-label__text">Ruột sách</span>
+            </label>
+          </div>
+
+          
+          <div class="product-gallery__sample-bar">
+            <div>
+              <p style="font-size: var(--text-sm); font-weight: 600; color: var(--color-text-primary);">Xem trước bản đọc thử</p>
+              <p style="font-size: var(--text-xs); color: var(--color-text-secondary);">Mục lục, lý thuyết Bài 21, đề tự luyện &amp; hình học không gian</p>
+            </div>
+            <a href="#doc-thu" class="btn btn--sm btn--secondary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+              <span>Đọc thử</span>
+            </a>
+          </div>
+        </div>
+
+        
+        <div class="product-info">
           <nav class="breadcrumb" aria-label="Đường dẫn trang">
             <a href="index.html">Trang chủ</a>
             <span class="breadcrumb__sep" aria-hidden="true">/</span>
@@ -229,7 +367,7 @@
 
             
             <div class="ebook-delivery-note">
-              <strong>Phiên bản Ebook điện tử:</strong> Sách và toàn bộ học liệu đi kèm được kích hoạt trực tiếp vào mục <em>Sách của tôi</em> ngay sau khi xác nhận đơn hàng, không phát sinh phí và thời gian giao vận.
+              <strong>Phiên bản Ebook điện tử:</strong> Khi đơn hàng được xác nhận, bạn nhận mã để kích hoạt tại mục <em>Sách của tôi</em>.
             </div>
 
             
@@ -578,7 +716,52 @@
           </div>
 
           
-          <div class="product-tab-panel panel-preview"><h2>38 đề tự luyện theo 19 bài học</h2><p>Mỗi đề gồm 18 câu chọn một đáp án, 4 câu đúng sai với 16 ý độc lập và 6 câu trả lời ngắn. Chọn mục lục để xem danh sách bài học.</p></div><div id="quy-dinh" class="product-tab-panel panel-benefits">
+          <div class="product-tab-panel panel-preview">
+            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap: 16px; margin-bottom: 28px;">
+              <div>
+                <span class="eyebrow">Trích đoạn trang ruột thực tế</span>
+                <h2 class="heading-subsection" style="margin-top: 8px;">Trình bày học thuật, thoáng mắt trên khổ giấy A4</h2>
+              </div>
+              <a href="#doc-thu" class="btn btn--sm btn--primary">Mở chế độ đọc thử lớn</a>
+            </div>
+
+            <div class="preview-pages-grid">
+              <figure class="preview-sheet">
+                <img src="assets/books/foundation-toan8-t2-page-mucluc.png" alt="Trang Mục lục sách FOUNDATION Toán 8 Tập 2" loading="lazy">
+                <figcaption class="preview-sheet__caption">
+                  <span>Mục lục tổng thể 19 bài học</span>
+                  <span class="tabular-nums">Trang 03</span>
+                </figcaption>
+              </figure>
+
+              <figure class="preview-sheet">
+                <img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt="Trang Kiến thức nền tảng Bài 21 Phân thức đại số" loading="lazy">
+                <figcaption class="preview-sheet__caption">
+                  <span>Bài 21 · Hệ thống kiến thức nền tảng</span>
+                  <span class="tabular-nums">Trang 05</span>
+                </figcaption>
+              </figure>
+
+              <figure class="preview-sheet">
+                <img src="assets/books/foundation-toan8-t2-page-detuluyen-b21.png" alt="Trang Đề tự luyện số 1 Bài 21 Phân thức đại số" loading="lazy">
+                <figcaption class="preview-sheet__caption">
+                  <span>Bài 21 · Đề tự luyện số 1 (Phân mức nhận thức)</span>
+                  <span class="tabular-nums">Trang 07</span>
+                </figcaption>
+              </figure>
+
+              <figure class="preview-sheet">
+                <img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="Trang Bài 39 Hình chóp tứ giác đều" loading="lazy">
+                <figcaption class="preview-sheet__caption">
+                  <span>Bài 39 · Hình chóp tứ giác đều &amp; hình khai triển</span>
+                  <span class="tabular-nums">Trang 293</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          
+          <div id="quy-dinh" class="product-tab-panel panel-benefits">
             <span class="eyebrow">Giá trị đi kèm ấn phẩm</span>
             <h2 class="heading-subsection" style="margin-top: 8px; margin-bottom: 24px;">Quyền lợi học tập dành cho độc giả sở hữu sách</h2>
 
@@ -623,7 +806,7 @@
                   <span class="badge badge--foundation tabular-nums">02</span>
                   <div>
                     <strong style="display:block; margin-bottom: 4px;">Lấy mã kích hoạt ở mặt trong bìa sách</strong>
-                    <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Với Sách giấy, tìm dãy mã định dạng <code class="tabular-nums" style="background: var(--color-ivory); padding: 2px 6px; border-radius: 4px;">Mã kích hoạt</code> ở mặt trong bìa sách. (Với Ebook, nhà sách cấp mã sau khi xác nhận).</p>
+                    <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Với Sách giấy, tìm <code class="tabular-nums" style="background: var(--color-ivory); padding: 2px 6px; border-radius: 4px;">mã kích hoạt</code> ở mặt trong bìa sách. (Với Ebook, nhà sách cấp mã sau khi xác nhận).</p>
                   </div>
                 </li>
                 <li style="display:flex; gap: 16px; align-items:flex-start;">
@@ -748,4 +931,29 @@
   </footer>
 
   
-  </body></html>
+  <div id="doc-thu" class="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title">
+    <div class="sample-modal__dialog">
+      <div class="sample-modal__header">
+        <div>
+          <span class="badge badge--foundation">Đọc thử ấn phẩm</span>
+          <strong id="sample-modal-title" style="margin-left: 10px; font-size: 0.9375rem;">FOUNDATION – Toán 8 – Tập 2 (4 trang mẫu)</strong>
+        </div>
+        <a href="#main-content" class="btn btn--sm btn--secondary" aria-label="Đóng cửa sổ đọc thử">Đóng cửa sổ</a>
+      </div>
+      <div class="sample-modal__body">
+        <figure class="sample-modal__page">
+          <img src="assets/books/foundation-toan8-t2-page-mucluc.png" alt="Trang Mục lục sách FOUNDATION Toán 8 Tập 2" loading="lazy">
+        </figure>
+        <figure class="sample-modal__page">
+          <img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt="Trang Kiến thức nền tảng Bài 21 Phân thức đại số" loading="lazy">
+        </figure>
+        <figure class="sample-modal__page">
+          <img src="assets/books/foundation-toan8-t2-page-detuluyen-b21.png" alt="Trang Đề tự luyện số 1 Bài 21 Phân thức đại số" loading="lazy">
+        </figure>
+        <figure class="sample-modal__page">
+          <img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="Trang Bài 39 Hình chóp tứ giác đều" loading="lazy">
+        </figure>
+      </div>
+    </div>
+  </div>
+</body></html>
