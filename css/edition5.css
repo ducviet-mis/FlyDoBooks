@@ -284,3 +284,20 @@ body[data-page=lookup] .lookup-center{max-width:760px}
 .study .review-line a:hover{text-decoration:underline}
 .study .library-book__actions:has(>a:only-child) a{width:auto}
 @media(max-width:768px){.study .library-book__actions:has(>a:only-child) a{width:100%}.study .library-book__actions{display:flex}.study .grade-tf-subrow .grade-opt{flex:none}.lookup-center .id-search-form__field,.quick-tools .id-search-form__field{display:flex;min-height:44px}}
+
+/* Private book illustrations, rendered only after an authorized lookup */
+.book-figure{margin:20px auto;text-align:center;max-width:100%}
+.book-figure button[data-zoom-figure]{display:grid;justify-items:center;gap:12px;cursor:zoom-in;width:100%;padding:15px 10px 9px;border:1px solid var(--edge);border-radius:14px;background:white;color:var(--wine);font:500 13px var(--font-sans)}
+.book-figure button[data-zoom-figure]:hover{border-color:var(--brass)}
+.study .book-figure .diagram{width:auto;max-width:100%;height:auto;max-height:390px;object-fit:contain;margin:0}
+.figure-tool{display:flex;gap:6px;align-items:center}
+.book-figure figcaption{margin:7px 0;color:#5f5c57;font-size:13px}
+body:has(dialog.figure-viewer[open]){overflow:hidden}
+.figure-viewer{margin:auto;border:0;background:white;border-radius:16px;width:min(94vw,920px);max-width:96vw;padding:0;overflow:hidden}
+.figure-viewer::backdrop{background:#071727c9}
+.figure-viewer header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #ebe4da}
+.figure-viewer button{font:600 16px var(--font-sans);color:var(--wine);padding:8px 14px;border-radius:9px;border:1px solid var(--edge);background:white;min-height:44px;cursor:pointer}
+.figure-viewer button:disabled{opacity:.45}
+.figure-viewer [data-close]{margin-left:auto;font-size:14px}
+.figure-scroll{overflow:auto;max-height:calc(88dvh - 70px);overscroll-behavior:contain;padding:8px}
+.figure-scroll img{display:block;max-width:none;max-height:none;height:auto}

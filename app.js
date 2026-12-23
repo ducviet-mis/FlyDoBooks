@@ -92,9 +92,164 @@ function basket(){
  '<section class="checkout-card"><div class="checkout-summary-total">Tạm tính <strong>'+cost+'</strong></div><p>Nhà sách sẽ liên hệ qua email tài khoản để xác nhận giá và giao hàng. Chưa thu tiền trực tuyến.</p>'+
  (page==='cart'?link('checkout.html','Tiếp tục đặt sách'):user?'<p>'+esc(user.email)+'</p>'+btn('order','Gửi yêu cầu mua'):link('login.html?next=checkout','Đăng nhập để đặt sách'))+'</section></div>')
 }
-function image(x,p){
- if(x.svg)return '<img class="diagram" alt="'+esc(x.alt)+'" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x.svg)+'">'
+// Parse the book's geometry commands only. Unknown TikZ fails closed.
+function bookDiagram(source){
+ if(typeof source!=='string'||source.length>50000)return null
+ const ink='#202b3d',red='#991d36',r=Math.PI/180
+ const num=n=>{if(!Number.isFinite(n)||Math.abs(n)>100000)throw Error('coordinate');return +n.toFixed(2)}
+ const add=([a,b],[c,d])=>[a+c,b+d],polar=(deg,rad)=>[rad*Math.cos(deg*r),rad*Math.sin(deg*r)]
+ const points=new Map(),lines=[],dots=[],texts=[],boxes=[]
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+ function bound([x,y],w=0,h=w){x0=Math.min(x0,x-w);x1=Math.max(x1,x+w);y0=Math.min(y0,y-h);y1=Math.max(y1,y+h);return [num(x),num(y)]}
+ const options=s=>Object.fromEntries((s||'').split(',').map(k=>k.trim().split('=')))
+ const unit=s=>parseFloat(s)*(String(s).endsWith('pt')?1.5:44)
+ let scope={}
+ const transform=([x,y],opt={})=>{
+  const scale=+(scope.scale||1),a=(+(scope.rotate||0)+ +(opt.rotate||0))*r
+  const u=scale*(x*Math.cos(a)-y*Math.sin(a)),v=scale*(x*Math.sin(a)+y*Math.cos(a))
+  return [unit(scope.xshift||0)+44*u*(scope.xscale||1),-44*v]
+ }
+ function label(p,optionsText,raw,point=false){
+  let opt=options(optionsText),[x,y]=p
+  const text=raw.replace(/\\textbf\{([^}]+)\}/g,'$1').replace(/\\dfrac\{(\d+)\}\{(\d+)\}/g,'$1/$2').replace(/\\sqrt\{(\d+)\}/g,'√$1').replaceAll('{,}',',').replaceAll('\\colon',':').replaceAll('^\\circ','°').replaceAll('$','').replaceAll("'",'′')
+  if(/[\\{}]/.test(text))throw Error('unknown label')
+  const dx=/left/.test(optionsText)?-1:/right/.test(optionsText)?1:0,dy=/above/.test(optionsText)?-1:/below/.test(optionsText)?1:0
+  const angle=-(+opt.rotate||0),a=angle*r
+  const width=(point?11:8)*text.length+3,h=16
+  const bx=dx*(width/2+4+unit(opt.left||0)),by=dy*(h/2+3)
+  x+=bx*Math.cos(a)-by*Math.sin(a)+unit(opt.xshift||0)
+  y+=by*Math.cos(a)+bx*Math.sin(a)-unit(opt.yshift||0)
+  const w2=(Math.abs(width*Math.cos(a))+Math.abs(h*Math.sin(a)))/2,h2=(Math.abs(h*Math.cos(a))+Math.abs(width*Math.sin(a)))/2
+  const overlaps=(u,v)=>boxes.some(b=>Math.abs(u-b.x)<w2+b.w-1&&Math.abs(v-b.y)<h2+b.h-1)
+  if(overlaps(x,y))for(const k of [6,-6,12,-12,18,-18,24,-24]){
+   let u=x+(dx?0:k),v=y+(dx?k:0)
+   if(!overlaps(u,v)){x=u;y=v;break}
+  }
+  boxes.push({x,y,w:w2,h:h2})
+  bound([x,y],w2,h2)
+  const style=point?'font-family="Georgia,serif" font-style="italic" font-size="17"':'font-family="Arial,sans-serif" font-size="14" font-weight="500"'
+  const safe=text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+  texts.push('<text transform="translate('+num(x)+' '+num(y)+') rotate('+num(angle)+')" text-anchor="middle" dy=".34em" '+style+' fill="'+(optionsText.includes('ghichu')?red:ink)+'" stroke="white" stroke-width="3" paint-order="stroke">'+safe+'</text>')
+ }
+ function path(cmd,keys,body){
+  const opts=options(keys),style=keys.split(',')[0],width=unit(opts['line width']||(style==='phu'?'.6pt':'.85pt'))
+  let color=cmd==='path'?'none':ink,fill='none'
+  if(style==='vung'){color=red;fill='#f9dee4'}
+  if(style==='vungnuoc'){fill='#bfeef7';color='#8493a2'}
+  if(style==='vungxanh'||style==='vungxam'){color='none';fill=style==='vungxanh'?'#d1f1d4':'#e0e3e7'}
+  if(style.startsWith('mui'))color=red
+  if('fill' in opts)fill=ink
+  let d='',pos,prev,connect=false
+  const xy=p=>bound(p).join(' ')
+  const get=t=>{if(points.has(t))return points.get(t);let v=t.split(',').map(Number);if(v.length!==2||!v.every(Number.isFinite))throw Error('point '+t);return v}
+  const move=(p,line=false)=>{d+=(line?'L':'M')+xy(transform(p,opts));prev=pos;pos=p}
+  let rest=body.trim()
+  while(rest){
+   const eat=re=>{let m=rest.match(re);if(m)rest=rest.slice(m[0].length).trimStart();return m}
+   let m
+   if(eat(/^--/)){connect=true;continue}
+   if(eat(/^cycle/)){d+='Z';connect=false;continue}
+   if(m=eat(/^\(([^()]+)\)/)){move(get(m[1]),connect);connect=false;continue}
+   if(m=eat(/^\+\+\(([-.\d]+):([-.\d]+)\)/)){move(add(pos,polar(+m[1],+m[2])));continue}
+   if(m=eat(/^arc\s*(?:\(([-.\d]+):([-.\d]+):([-.\d]+)\)|\[start angle=([-.\d]+),end angle=([-.\d]+),radius=([-.\d]+)\])/)){
+    const start=+(m[1]||m[4]),end=+(m[2]||m[5]),rad=+(m[3]||m[6]),c=add(pos,polar(start,-rad))
+    for(let i=1;i<=24;i++)move(add(c,polar(start+(end-start)*i/24,rad)),true)
+    continue
+   }
+   if(m=eat(/^rectangle\s*\(([^()]+)\)/)){
+    const [x,y]=pos,[X,Y]=get(m[1]);move([X,y],true);move([X,Y],true);move([x,Y],true);d+='Z';continue
+   }
+   if(m=eat(/^grid\s*\(([^()]+)\)/)){
+    let [x,y]=pos,[X,Y]=get(m[1]),step=unit(opts.step)/44
+    if(!(step>0)||Math.max(Math.abs(X-x),Math.abs(Y-y))/step>300)throw Error('grid')
+    for(let i=Math.ceil(x/step-1e-6);i*step<=X+.00001;i++){move([i*step,y]);move([i*step,Y],true)}
+    for(let i=Math.ceil(y/step-1e-6);i*step<=Y+.00001;i++){move([x,i*step]);move([X,i*step],true)}
+    continue
+   }
+   if(m=eat(/^circle\s*\(([\d.]+(?:pt)?)\)/)){
+    const radius=unit(m[1])*(scope.scale||1),[x,y]=bound(transform(pos,opts),radius)
+    lines.push('<circle cx="'+x+'" cy="'+y+'" r="'+num(radius)+'" fill="'+fill+'" stroke="'+color+'" stroke-width="'+num(width)+'"/>');continue
+   }
+   if(m=eat(/^\.\.\s*controls\s*\(([^)]+)\)\s*and\s*\(([^)]+)\)\s*\.\.\s*\(([^)]+)\)/)){
+    d+='C'+m.slice(1).map(t=>xy(transform(get(t),opts))).join(' ');pos=get(m[3]);continue
+   }
+   if(m=eat(/^node\[([^\]]+)\]\s*\{([^]*)\}$/)){
+    label(transform([(prev[0]+pos[0])/2,(prev[1]+pos[1])/2],opts),m[1],m[2]);continue
+   }
+   throw Error('path '+rest.slice(0,60))
+  }
+  const dash=style==='phu'&&!('solid' in opts)?' stroke-dasharray="5 4"':''
+  const arrows=style.startsWith('mui')?' marker-end="url(#arr)"'+(style==='muihai'?' marker-start="url(#arr)"':''):''
+  if(color!=='none'||fill!=='none')lines.push('<path d="'+d+'" stroke="'+color+'" fill="'+fill+'" stroke-width="'+num(width)+'" opacity="'+num(+(opts.opacity||1))+'"'+dash+arrows+'/>')
+ }
+
+ let src=source.trim()
+ while(src){
+  const eat=re=>{let m=src.match(re);if(m)src=src.slice(m[0].length).trimStart();return m}
+  let m
+  if(m=eat(/^\\begin\{tikzpicture\}(?:\[scale=([.\d]+)\])?/)){scope={scale:Number(m[1]||1)};continue}
+  if(eat(/^\\end\{tikzpicture\}/))continue
+  if(m=eat(/^\\begin\{scope\}\[([^\]]+)\]/)){scope=options(m[1]);continue}
+  if(eat(/^\\end\{scope\}/)){scope={};continue}
+  if(m=eat(/^\\coordinate\s*\(([^)]+)\)\s*at\s*\(([^)]+)\);/)){points.set(m[1],m[2].split(',').map(Number));continue}
+  if(m=eat(/^\\nhandiem\{([^}]+)\}\{([^}]+)\}/)){
+   const p=transform(points.get(m[1])),[x,y]=bound(p,2.2)
+   dots.push('<circle cx="'+x+'" cy="'+y+'" r="2.2" fill="'+ink+'"/>')
+   label(p,m[2],m[1],true);continue
+  }
+  if(m=eat(/^\\daubang\{([^}]+)\}\{([^}]+)\}\{([123])\}/)){
+   const [x,y]=transform(points.get(m[1])),[X,Y]=transform(points.get(m[2])),a=Math.atan2(Y-y,X-x)/r
+   for(let i=0;i<+m[3];i++){
+    const center=add([(x+X)/2,(y+Y)/2],polar(a,3.8*(i-(+m[3]-1)/2)))
+    dots.push('<path stroke="'+ink+'" d="M'+bound(add(center,polar(a+90,5))).join(' ')+'L'+bound(add(center,polar(a-90,5))).join(' ')+'" stroke-width="1.4"/>')
+   }
+   continue
+  }
+  if(m=eat(/^\\node(?:\[([^\]]*)\])?\s*at\s*\(([^)]+)\)\s*\{([^;]*)\}\s*;/)){
+   const p=points.get(m[2])||m[2].split(',').map(Number)
+   label(transform(p),m[1]||'',m[3]);continue
+  }
+  if(m=eat(/^\\(draw|path)(?:\[([^\]]*)\])?\s*([^;]*);/)){path(m[1],m[2]||'',m[3]);continue}
+  throw Error('TikZ '+src.slice(0,60))
+ }
+ const w=Math.ceil(x1-x0+24),h=Math.ceil(y1-y0+24)
+ if(!(w>0&&h>0)||!lines.length)throw Error('empty')
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+[num(x0-12),num(y0-12),w,h].join(' ')+'" stroke-linejoin="round" stroke-linecap="round"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="'+red+'" d="M0 0L10 5 0 10 2 5Z"/></marker></defs>'+lines.join('')+dots.join('')+texts.join('')+'</svg>'
+}
+function image(x,p,caption=''){
+ let svg=x.svg
+ const raw=x.original_tikz||x.tikz
+ if(!svg&&raw){
+  try{svg=bookDiagram(raw)}catch{svg=null}
+ }
+ if(svg){
+  const alt=esc(x.alt||x.alt_text||caption||'Hình minh họa')
+  return '<figure class="book-figure"><button type="button" data-zoom-figure aria-label="Phóng to '+alt+'"><img class="diagram" alt="'+alt+'" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"><span class="figure-tool"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M6 10h8M10 6v8"/></svg>Phóng to</span></button>'+(caption?'<figcaption>'+esc(caption)+'</figcaption>':'')+'</figure>'
+ }
  return '<p class="picnote">'+(p&&state.pdf?link('reader.html?page='+Number(p),'Xem hình trang '+p):esc(x.alt||x.alt_text||'Hình minh họa')+' · '+(p?'Xem trang '+Number(p)+' trong sách.':'Hình đang được xử lý.'))+'</p>'
+}
+function enlargeFigure(button){
+ const dialog=document.createElement('dialog')
+ dialog.className='figure-viewer'
+ dialog.setAttribute('aria-label','Hình minh họa phóng to')
+ dialog.innerHTML='<header><button type="button" data-minus aria-label="Thu nhỏ">−</button><output aria-live="polite">100%</output><button type="button" data-plus aria-label="Phóng to">+</button><button type="button" data-close>Đóng ×</button></header><div class="figure-scroll"></div>'
+ const img=button.querySelector('img').cloneNode()
+ img.removeAttribute('class')
+ const frame=dialog.querySelector('.figure-scroll')
+ frame.append(img)
+ const adjust=delta=>{
+  const n=Math.min(400,Math.max(100,Number.parseInt(dialog.querySelector('output').textContent)+delta))
+  img.style.width=n+'%'
+  dialog.querySelector('output').textContent=n+'%'
+  dialog.querySelector('[data-minus]').disabled=n===100
+  dialog.querySelector('[data-plus]').disabled=n===400
+ }
+ dialog.querySelector('[data-plus]').onclick=()=>adjust(50)
+ dialog.querySelector('[data-minus]').onclick=()=>adjust(-50)
+ dialog.querySelector('[data-close]').onclick=()=>dialog.close()
+ dialog.onclose=()=>{dialog.remove();button.focus({preventScroll:true})}
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+ document.body.append(dialog);adjust(0);dialog.showModal()
 }
 function problem(q){
  const id=q.id,tf=q.type==='true_false'
@@ -164,7 +319,8 @@ function explanation(r,instant=false){
   const body=steps?'<ol class="steps">'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':items.map(t=>'<p>'+esc(t)+'</p>').join('')
   return '<details class="solution-fold'+(h==='Lỗi thường gặp'?' caution':'')+'" open><summary class="solution-fold__head">'+h+'</summary><div class="solution-fold__body">'+body+'</div></details>'
  }
- return section('Kiến thức',s.knowledge)+section('Hướng giải',[s.analysis])+section('Lời giải chi tiết',s.solution_steps)+section('Phân tích phương án',Object.values(r.explanations||{}))+(r.statements?Object.entries(r.statements).map(([k,v])=>'<p><b>'+k+') '+(v.correct_answer?'Đúng':'Sai')+'.</b> '+esc(v.solution)+'</p>').join(''):'')+(s.solution_assets||[]).map(x=>image(x)).join('')+(instant?'':section('Kết quả',[answer(s.final_answer)]))+section('Lỗi thường gặp',s.common_mistakes)+section('Cách khác',s.alternative_solution)
+ const figures=(s.solution_assets||[]).map((x,i)=>image(x,null,i?'Hình phụ':'Hình minh họa lời giải')).join('')
+ return section('Kiến thức',s.knowledge)+section('Hướng giải',[s.analysis])+figures+section('Lời giải chi tiết',s.solution_steps)+section('Phân tích phương án',Object.values(r.explanations||{}))+(r.statements?Object.entries(r.statements).map(([k,v])=>'<p><b>'+k+') '+(v.correct_answer?'Đúng':'Sai')+'.</b> '+esc(v.solution)+'</p>').join(''):'')+(instant?'':section('Kết quả',[answer(s.final_answer)]))+section('Lỗi thường gặp',s.common_mistakes)+section('Cách khác',s.alternative_solution)
 }
 function completedExams(id){
  try{
@@ -341,6 +497,7 @@ document.addEventListener('submit',async event=>{
 document.addEventListener('click',async event=>{
  let a=event.target.closest('a,button')
  if(!a)return
+ if(a.hasAttribute('data-zoom-figure'))return enlargeFigure(a)
  if(a.matches('.qty-stepper__btn')){
   let n=$('.qty-stepper__val')
   n.textContent=Math.max(1,Math.min(20,+n.textContent+(a.dataset.action==='qty-inc'?1:-1)))
