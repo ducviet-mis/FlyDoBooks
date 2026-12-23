@@ -9,7 +9,7 @@
 .study .solution-fold__head{cursor:pointer}
 .study .checkout-card{overflow-wrap:anywhere}
 .study .result-summary-card{margin:16px 0}
-.study .score{bottom:10px}
+
 #key .answer-key-cell,#results .answer-key-cell{gap:12px;margin:6px 0}
 #notice:empty{display:none}
 #notice:not(:empty){position:relative;z-index:1}
@@ -19,7 +19,7 @@ body:has(.sample-modal:target){overflow:hidden}
 .code-input{letter-spacing:.06em}
 @media(max-width:768px){
 .study{padding:24px 14px}
-.study .score{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+
 .study .solution-sheet{padding:16px}
 .study .exam-tab-btn{padding:10px 4px;font-size:13px;white-space:normal}
 .study .auth-card,.study .activation-box{padding:24px 16px}
@@ -41,3 +41,20 @@ body:has(.sample-modal:target){overflow:hidden}
 @media(min-width:769px) and (max-width:1060px){.site-header .primary-nav{gap:12px}.site-header .site-header__inner{gap:10px}.primary-nav__link{font-size:13px}.header-actions{gap:6px}}
 .study .grade-row .btn--text{font-size:var(--text-sm)}
 .study .solution-sheet p[id^=m]{color:var(--color-burgundy);font-weight:600}
+.study .instant-answer,.study .hint-box,.activation-result{margin:18px 0;padding:16px 20px;border-radius:var(--radius-md);overflow-wrap:anywhere}
+.instant-answer{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--color-burgundy-soft);color:var(--color-burgundy)}
+.instant-answer strong{font-size:1.18rem}
+.hint-box,.activation-result{background:var(--color-navy-soft);color:var(--color-navy)}
+.study .hint-box h2{font-size:1.1rem;margin:0}.study .hint-box p{margin:6px 0 0}
+.study .solution-topbar,.submit-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center}
+.study .solution-topbar{margin-bottom:20px}
+.submit-row{position:static;margin-block:22px}
+.study .answer-key-grid{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.study .answer-key-grid.group-1{grid-template-columns:1fr}
+.study .answer-key-cell{gap:8px;flex-wrap:wrap;padding:12px}
+.study .answer-key-cell strong{color:var(--color-burgundy);overflow-wrap:anywhere}
+.study .answer-key-cell:hover{border-color:var(--color-burgundy)}
+.study .solution-fold__body .problem{margin:0}
+.study .activation-result .btn{margin:0}
+.study .activation-result p{margin:0 0 10px}
+@media(max-width:540px){.submit-row .btn{width:100%}.study .answer-key-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.study .answer-key-cell{padding:10px 8px}}

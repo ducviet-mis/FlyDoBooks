@@ -96,13 +96,18 @@ function image(x,p){
  if(x.svg)return '<img class="diagram" alt="'+esc(x.alt)+'" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(x.svg)+'">'
  return '<p class="picnote">'+(p&&state.pdf?link('reader.html?page='+Number(p),'Xem hình trang '+p):esc(x.alt||x.alt_text||'Hình minh họa')+' · '+(p?'Xem trang '+Number(p)+' trong sách.':'Hình đang được xử lý.'))+'</p>'
 }
+function problem(q){
+ const id=q.id,tf=q.type==='true_false'
+ const content='<div class="problem"><small>MĐ'+esc(q.level)+' · ID '+id+' · Trang '+esc(q.page)+'</small><p>'+esc(q.content)+'</p>'+(q.images||[]).map(x=>image(x,q.page)).join('')+Object.entries(q.parts||{}).map(([k,t])=>'<p><b>'+esc(k)+(tf?')':'.')+'</b> '+esc(t)+'</p>').join('')+'</div>'
+ return content
+}
 function question(q){
  const id=q.id,tf=q.type==='true_false'
  const opt=(name,value,label)=>'<label class="grade-opt"><input type="radio" name="'+name+'" value="'+value+'" aria-label="Câu '+q.number+' '+(tf?name.slice(-1)+' ':'')+label+'"><span>'+label+'</span></label>'
  const inputs=q.type==='short_answer'?'<input class="grade-short-input" aria-label="Trả lời câu '+q.number+'" name="'+id+'" autocomplete="off" placeholder="Nhập kết quả">':
  tf?Object.keys(q.parts).map(k=>'<div class="grade-tf-subrow"><b>'+esc(k)+')</b><div class="grade-options">'+opt(id+k,'0','Đúng')+opt(id+k,'1','Sai')+'</div></div>').join(''):
  '<div class="grade-options">'+Object.keys(q.parts).map(k=>opt(id,esc(k),esc(k))).join('')+'</div>'
- const content='<div class="problem"><small>MĐ'+esc(q.level)+' · ID '+id+' · Trang '+esc(q.page)+'</small><p>'+esc(q.content)+'</p>'+(q.images||[]).map(x=>image(x,q.page)).join('')+Object.entries(q.parts||{}).map(([k,t])=>'<p><b>'+esc(k)+(tf?')':'.')+'</b> '+esc(t)+'</p>').join('')+'</div>'
+ const content=problem(q)
  return '<article class="solution-sheet" id="q'+id+'"><div class="grade-row"><b class="grade-q-label">Câu '+q.number+'</b>'+(active.length===4?'<button type="button" class="btn--text" data-do="view-'+id+'" aria-expanded="false">Xem đề</button>':'')+'</div>'+content+inputs+'<p id="m'+id+'" aria-live="polite"></p><div class="help">'+btn('hint-'+id,'Gợi ý')+btn('solution-'+id,'Lời giải')+'<div class="explain" id="s'+id+'"></div></div></article>'
 }
 const validID=id=>/^8(2[1-9]|3[0-9])[12](0[1-9]|1\d|2[0-8])?$/.test(id)
@@ -124,22 +129,36 @@ async function lookup(id){
  historyList(id)
  document.title=(id.length===4?'Đề ':'Câu ')+id+' · FLYDO BOOKS'
  const intro='<a class="inline-link" href="book-detail.html#de-tu-luyen">← Mục lục sách</a><header class="exam-header">'+title('FOUNDATION · Toán 8 – Tập 2','Bài '+id.slice(1,3)+' · Đề '+id[3])+'<p>ID '+id+' · '+qs.length+' câu hỏi</p></header>'
- const form='<form id="answers" class="'+(id.length===4?'compact':'full')+'" method="post">'+qs.map(question).join('')+'<div class="score"><button type="submit" class="btn btn--primary">Kiểm tra bài</button> <output id="total" aria-live="polite"></output></div><div id="results"></div></form>'
  if(id.length===6){
   const n=Number(id.slice(4)),exam=id.slice(0,4),go=i=>idURL(exam+String(i).padStart(2,'0'))
-  return show(intro+form+'<div class="solution-pager">'+(n>1?link(go(n-1),'← Câu trước'):'')+link(idURL(exam),'Xem cả đề')+(n<28?link(go(n+1),'Câu sau →'):'')+'</div>')
+  const data=await rpc('solution',id),s=data?.solution
+  if(!s)return show(intro+'<p>Lời giải đang được cập nhật.</p>'+link(idURL(exam),'Xem cả đề'))
+  const retry=params.get('mode')==='retry'
+  const questionHead='<div class="solution-topbar"><a class="inline-link" href="'+idURL(exam)+'">← Đề 0'+exam[3]+'</a><a class="inline-link" href="lookup.html">Tra cứu khác</a></div>'+title('Bài '+id.slice(1,3)+' · Đề 0'+exam[3]+' · ID '+id,'Câu '+n)
+  const detail='<div class="instant-answer"><span>Đáp án</span><strong>'+esc(answer(s.final_answer))+'</strong></div>'+
+   (s.hint?'<section class="hint-box"><h2>Gợi ý</h2><p>'+esc(s.hint)+'</p></section>':'')+
+   '<details class="solution-fold"><summary class="solution-fold__head">Xem đề bài</summary><div class="solution-fold__body">'+problem(qs[0])+'</div></details><div class="solution-sections">'+explanation(data,true)+'</div>'
+  const pager='<div class="solution-pager">'+(n>1?link(go(n-1),'← Câu trước'):'')+link(idURL(exam),'Xem cả đề')+(n<28?link(go(n+1),'Câu sau →'):'')+'</div>'
+  return show(retry?questionHead+answerForm()+pager:'<article class="solution-sheet">'+questionHead+detail+pager+'</article>')
  }
+ const form=answerForm()
+ const key=await rpc('key',id)
+ const cells=key.map(x=>'<a class="answer-key-cell" href="'+idURL(x.id)+'"><span>Câu '+Number(x.id.slice(-2))+'</span><strong>'+esc(answer(x.answer))+'</strong></a>')
+ const table=['Trắc nghiệm','Đúng / Sai','Trả lời ngắn'].map((h,i)=>'<section class="answer-section"><h2 class="answer-section__title">'+h+'</h2><div class="answer-key-grid group-'+i+'">'+cells.slice([0,18,22][i],[18,22,28][i]).join('')+'</div></section>').join('')
  const tabs=['key','grade','solutions']
- const radios=tabs.map(x=>'<input class="exam-tab-radio" type="radio" name="panel" id="exam-tab-'+x+'" '+(x==='grade'?'checked':'')+'>').join('')
+ const radios=tabs.map(x=>'<input class="exam-tab-radio" type="radio" name="panel" id="exam-tab-'+x+'" '+(x===(location.hash==='#cham-diem'?'grade':'key')?'checked':'')+'>').join('')
  const nav=tabs.map((x,i)=>'<label class="exam-tab-btn" for="exam-tab-'+x+'">'+['Đáp án nhanh','Tự chấm điểm','Lời giải chi tiết'][i]+'</label>').join('')
  const grid=qs.map(q=>'<a class="q-btn" href="'+idURL(q.id)+'">'+q.number+'</a>').join('')
- show('<div class="exam-shell">'+intro+'<div class="exam-tabs-wrap">'+radios+'<div class="exam-tabs-nav">'+nav+'</div><div class="exam-tab-panel exam-tab-panel--key">'+btn('key','Xem đáp án')+'<div id="key"></div></div><div class="exam-tab-panel exam-tab-panel--grade">'+form+'</div><div class="exam-tab-panel exam-tab-panel--solutions"><p>Chọn câu để xem gợi ý và lời giải.</p><div class="question-grid">'+grid+'</div></div></div></div>')
+ show('<div class="exam-shell">'+intro+'<div class="exam-tabs-wrap">'+radios+'<div class="exam-tabs-nav">'+nav+'</div><div class="exam-tab-panel exam-tab-panel--key">'+table+'</div><div class="exam-tab-panel exam-tab-panel--grade">'+form+'</div><div class="exam-tab-panel exam-tab-panel--solutions"><p>Chọn câu để xem gợi ý và lời giải.</p><div class="question-grid">'+grid+'</div></div></div></div>')
 }
-const answer=a=>typeof a==='object'&&a!==null?Object.entries(a).map(([k,v])=>k+') '+(v?'Đúng':'Sai')).join(' · '):String(a).replace('.',',')
-function explanation(r){
+function answerForm(){
+ return '<form id="answers" class="'+(active.length===4?'compact':'full')+'" method="post">'+qs.map(question).join('')+'<div class="submit-row"><button type="submit" class="btn btn--primary">Chấm điểm</button> <output id="total" aria-live="polite"></output></div><div id="results"></div></form>'
+}
+const answer=a=>a==null?'Đang cập nhật':typeof a==='object'&&a!==null?Object.entries(a).map(([k,v])=>k+') '+(v?'Đúng':'Sai')).join(' · '):String(a).replace('.',',')
+function explanation(r,instant=false){
  let s=r.solution
  const section=(h,a)=>a?.length?'<details class="solution-fold" open><summary class="solution-fold__head">'+h+'</summary><div class="solution-fold__body">'+(Array.isArray(a)?a:[a]).map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></details>':''
- return section('Kiến thức',s.knowledge)+section('Hướng giải',[s.analysis])+section('Lời giải',s.solution_steps)+section('Phân tích phương án',Object.values(r.explanations||{}))+(r.statements?Object.entries(r.statements).map(([k,v])=>'<p><b>'+k+') '+(v.correct_answer?'Đúng':'Sai')+'.</b> '+esc(v.solution)+'</p>').join(''):'')+(s.solution_assets||[]).map(x=>image(x)).join('')+section('Kết quả',[answer(s.final_answer)])+section('Lỗi thường gặp',s.common_mistakes)+section('Cách khác',s.alternative_solution)
+ return section('Kiến thức',s.knowledge)+section('Hướng giải',[s.analysis])+section('Lời giải chi tiết',s.solution_steps)+section('Phân tích phương án',Object.values(r.explanations||{}))+(r.statements?Object.entries(r.statements).map(([k,v])=>'<p><b>'+k+') '+(v.correct_answer?'Đúng':'Sai')+'.</b> '+esc(v.solution)+'</p>').join(''):'')+(s.solution_assets||[]).map(x=>image(x)).join('')+(instant?'':section('Kết quả',[answer(s.final_answer)]))+section('Lỗi thường gặp',s.common_mistakes)+section('Cách khác',s.alternative_solution)
 }
 async function grade(form){
  let data=new FormData(form),inputs={}
@@ -158,6 +177,31 @@ async function grade(form){
 
 function accessLinks(){
  return user?link('activation.html','Kích hoạt sách')+link('login.html','Tài khoản'):link('login.html?next='+page+'&id='+encodeURIComponent(params.get('id')||''),'Đăng nhập')+link('register.html','Đăng ký')
+}
+async function shelf(){
+ const {data,error}=await db.rpc('flydo_shelf')
+ if(error)throw error
+ return data||[]
+}
+function activation(owned=false,message=''){
+ show(layout())
+ if(owned)$('#workspace h1').textContent='Kích hoạt thêm sách'
+ if(!user){
+  $('#activate button').textContent='Đăng nhập để kích hoạt'
+  $('#activation-code').required=false
+  $('#activate').insertAdjacentHTML('beforebegin','<p>Đăng nhập trước khi nhập mã. Mã chưa được lưu.</p>')
+  $('#activation-code').readOnly=true
+ }
+ if(message||owned)$('#activate').insertAdjacentHTML('beforebegin','<div class="activation-result" role="status">'+(message?'<p>'+esc(message)+'</p>':'')+link('library.html','Mở Tủ sách')+'</div>')
+}
+async function redeem(code){
+ const {data:r,error}=await db.rpc('flydo_redeem',{code_id:code.trim()})
+ if(error)throw error
+ if(r?.status==='ACTIVATED'||r?.status==='OWNED'){
+  $('#notice').textContent=''
+  return activation(true,(r.status==='OWNED'?'Bạn đã sở hữu sách này. Không trừ thêm mã. ':'Kích hoạt thành công. ')+r.title)
+ }
+ say(r==='LIMIT'?'Thử lại sau 15 phút.':r==='IN_REVIEW'?'Sách đang được duyệt. Mã chưa bị sử dụng.':'Mã không hợp lệ, đã dùng hoặc đã hết hạn.')
 }
 async function start(){
  const session=await db.auth.getSession()
@@ -183,10 +227,16 @@ async function start(){
   if(user)historyList()
   return
  }
+ if(page==='activation')return activation(user?(await shelf()).length>0:false)
  if(!user)return show('<div class="auth-card">'+title('FLYDO BOOKS','Đăng nhập để sử dụng sách')+accessLinks()+'</div>')
  if(page==='account')return location.hash==='#change'?passwordForm():account()
  state=await rpc('status')
- if(page==='activation')return show(state.access?title('Tủ sách','Sách đã được kích hoạt')+link('library.html','Mở Tủ sách'):layout())
+ let extras=''
+ if(page==='library'){
+  const books=await shelf()
+  extras=books.filter(b=>b.book!=='toan-8-tap-2').map(b=>'<article class="sheet"><span class="eyebrow">Đã kích hoạt</span><h2>'+esc(b.title)+'</h2></article>').join('')
+  if(!state.access&&extras)return show(title('FLYDO BOOKS','Tủ sách')+link('activation.html','Kích hoạt thêm sách')+extras)
+ }
  if(!state.access)return show('<div class="state-box">'+title('Tủ sách','Bạn chưa mở khóa sách')+accessLinks()+link('product.html','Xem sách')+'</div>')
  if(['exam','solution','result'].includes(page))return lookup(id||'')
  if(page==='book-detail'){
@@ -203,7 +253,7 @@ async function start(){
    return show(link('library.html','Thư viện')+link(src,'Mở PDF')+'<iframe title="Toán 8 – Tập 2" src="'+esc(src)+'" width="100%" style="height:78vh"></iframe>')
  }
  const [wrong,editor]=await Promise.all([rpc('wrong'),db.rpc('flydo_editor')])
- show(layout()+(wrong.length?'<section class="sheet"><h2>Làm lại '+wrong.length+' câu sai</h2>'+wrong.map(id=>link(idURL(id),id)).join('')+'</section>':'')+
+ show(layout()+extras+(wrong.length?'<section class="sheet"><h2>Làm lại '+wrong.length+' câu sai</h2>'+wrong.map(id=>link(idURL(id)+'&mode=retry',id)).join('')+'</section>':'')+
  (editor.data&&!state.pdf?'<form id="pdf" class="sheet"><label>Bản PDF chính thức<input required type="file" accept="application/pdf" name="book"></label><button class="btn btn--primary">Tải lên kho riêng</button></form>':''))
  if(!state.pdf)$('[data-action="continue-reading"]').replaceWith('Bản PDF đang được cập nhật')
 }
@@ -241,8 +291,8 @@ document.addEventListener('submit',async event=>{
    if(r.error)return say(authMessages[r.error.code]||'Chưa đổi được mật khẩu. Hãy kiểm tra liên kết và thử lại.')
    account();say('Đã đổi mật khẩu.')
   }else if(f.id==='activate'){
-    const r=await rpc('activate',data.code)
-    if(r===true)location.replace('library.html');else say(r==='LIMIT'?'Thử lại sau 15 phút.':'Mã không hợp lệ, đã dùng hoặc đã hết hạn.')
+    if(!user)return location.assign('login.html?next=activation')
+    await redeem(data.code)
   }else if(f.id==='answers')await grade(f)
   else if(f.id==='pdf'){
    let {error}=await db.storage.from('flydo-books').upload('toan-8-tap-2/book.pdf',data.book,{upsert:false,contentType:'application/pdf'})
@@ -285,11 +335,7 @@ document.addEventListener('click',async event=>{
    let el=$('#s'+id),r=await rpc(cmd,id)
    el.innerHTML=cmd==='hint'?'<p>'+esc(r)+'</p>':explanation(r);math(el)
   }
-  if(cmd==='key'){
-   const el=$('#key')
-   if(el.innerHTML){el.innerHTML='';a.textContent='Xem đáp án'}
-   else{const r=await rpc('key',active);el.innerHTML=r.map(x=>'<a class="answer-key-cell" href="'+idURL(x.id)+'"><b>'+x.id+'</b> '+esc(answer(x.answer))+'</a>').join('');a.textContent='Ẩn đáp án'}
-  }
+
  }catch(e){error(e)}finally{a.disabled=false}
 })
 document.addEventListener('keydown',event=>{
