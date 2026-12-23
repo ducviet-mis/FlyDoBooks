@@ -128,7 +128,7 @@ async function lookup(id){
  if(qs.length!==(id.length===4?28:1))return show(title('Tra cứu','Chưa đủ dữ liệu')+link('lookup.html','Tra cứu lại'))
  historyList(id)
  document.title=(id.length===4?'Đề ':'Câu ')+id+' · FLYDO BOOKS'
- const intro='<a class="inline-link" href="book-detail.html#de-tu-luyen">← Mục lục sách</a><header class="exam-header">'+title('FOUNDATION · Toán 8 – Tập 2','Bài '+id.slice(1,3)+' · Đề '+id[3])+'<p>ID '+id+' · '+qs.length+' câu hỏi</p></header>'
+ const intro='<a class="inline-link" href="book-detail.html#de-tu-luyen">← Mục lục sách</a><header class="exam-header">'+title('FOUNDATION · Toán 8 – Tập 2','Bài '+id.slice(1,3)+' · Đề 0'+id[3])+'<p>ID '+id+' · '+qs.length+' câu hỏi</p></header>'
  if(id.length===6){
   const n=Number(id.slice(4)),exam=id.slice(0,4),go=i=>idURL(exam+String(i).padStart(2,'0'))
   const data=await rpc('solution',id),s=data?.solution
@@ -157,8 +157,36 @@ function answerForm(){
 const answer=a=>a==null?'Đang cập nhật':typeof a==='object'&&a!==null?Object.entries(a).map(([k,v])=>k+') '+(v?'Đúng':'Sai')).join(' · '):String(a).replace('.',',')
 function explanation(r,instant=false){
  let s=r.solution
- const section=(h,a)=>a?.length?'<details class="solution-fold" open><summary class="solution-fold__head">'+h+'</summary><div class="solution-fold__body">'+(Array.isArray(a)?a:[a]).map(t=>'<p>'+esc(t)+'</p>').join('')+'</div></details>':''
+ const section=(h,values)=>{
+  const items=(Array.isArray(values)?values:[values]).filter(t=>t!=null&&String(t).trim())
+  if(!items.length)return ''
+  const steps=h==='Lời giải chi tiết'&&items.length>1
+  const body=steps?'<ol class="steps">'+items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol>':items.map(t=>'<p>'+esc(t)+'</p>').join('')
+  return '<details class="solution-fold'+(h==='Lỗi thường gặp'?' caution':'')+'" open><summary class="solution-fold__head">'+h+'</summary><div class="solution-fold__body">'+body+'</div></details>'
+ }
  return section('Kiến thức',s.knowledge)+section('Hướng giải',[s.analysis])+section('Lời giải chi tiết',s.solution_steps)+section('Phân tích phương án',Object.values(r.explanations||{}))+(r.statements?Object.entries(r.statements).map(([k,v])=>'<p><b>'+k+') '+(v.correct_answer?'Đúng':'Sai')+'.</b> '+esc(v.solution)+'</p>').join(''):'')+(s.solution_assets||[]).map(x=>image(x)).join('')+(instant?'':section('Kết quả',[answer(s.final_answer)]))+section('Lỗi thường gặp',s.common_mistakes)+section('Cách khác',s.alternative_solution)
+}
+function completedExams(id){
+ try{
+  const key='flydo.completed.'+user.id
+  const entries=JSON.parse(localStorage.getItem(key)||'[]')
+  const done=new Set(entries.filter(x=>typeof x==='string'&&x.length===4&&validID(x)))
+  if(id){done.add(id);localStorage.setItem(key,JSON.stringify([...done]))}
+  return [...done]
+ }catch{return []}
+}
+function summary(marks,ok,all,empty){
+ const wrong=all-ok-empty,percent=Math.round(ok*100/all)
+ const counts=[['right','Đúng',ok],['wrong','Sai',wrong],['blank','Bỏ trống',empty]]
+ const stats='<section class="report"><div class="donut" style="--right:'+(ok*100/all)+'%;--marked:'+((all-empty)*100/all)+'%"><strong>'+percent+'%</strong><small>tỉ lệ đúng</small></div><div><h2>Kết quả tự chấm</h2><div class="legend">'+counts.map(([cls,name,n])=>'<div class="'+cls+'"><b>'+n+'</b><span>'+name+'</span></div>').join('')+'</div></div></section>'
+ const records=marks.map(({id,marks:m})=>{
+  const keys=qs.find(q=>q.id===id)?.type==='true_false'?[...'abcd']:['answer']
+  const status=keys.map(k=>m[k]===true?'right':m[k]===false?'wrong':'blank')
+  const tags=keys.map((k,i)=>'<span class="tag '+status[i]+'">'+(k==='answer'?'':k+') ')+counts.find(x=>x[0]===status[i])[1]+'</span>').join('')
+  return '<div class="review-line" data-status="'+(status.includes('wrong')?'wrong ':'')+(status.includes('blank')?'blank':'')+'"><a href="#q'+id+'">Câu '+Number(id.slice(-2))+'</a><div>'+tags+'</div><a href="'+idURL(id)+'">Lời giải →</a></div>'
+ }).join('')
+ const filters=marks.length>1?'<div class="report-filter" role="group" aria-label="Lọc kết quả"><button type="button" data-filter="all" aria-pressed="true">Tất cả</button>'+(wrong?'<button type="button" data-filter="wrong" aria-pressed="false">Có ý sai</button>':'')+(empty?'<button type="button" data-filter="blank" aria-pressed="false">Còn bỏ trống</button>':'')+'</div>':''
+ return stats+filters+records
 }
 async function grade(form){
  let data=new FormData(form),inputs={}
@@ -171,7 +199,10 @@ async function grade(form){
   let keys=inputs[id]&&typeof inputs[id]==='object'?[...'abcd']:['answer']
   $('#m'+id).textContent=keys.map(k=>{all++;if(m[k]===true)ok++;if(m[k]==null)empty++;return (k==='answer'?'':k+') ')+(m[k]==null?'Bỏ trống':m[k]?'Đúng':'Sai')}).join(' · ')
  }
- $('#results').innerHTML='<section class="result-summary-card"><div class="result-score-box"><strong class="result-score-box__val">'+ok+'</strong> / '+all+' ý đúng</div><div class="result-counters"><span>'+(all-ok-empty)+' sai</span><span>'+empty+' bỏ trống</span></div></section>'+marks.map(({id,marks:m})=>'<a class="answer-key-cell" href="#q'+id+'">Câu '+Number(id.slice(4))+' <span>'+esc($('#m'+id).textContent)+'</span></a>').join('')
+ if(!all)return say('Chưa nhận được kết quả. Vui lòng thử lại.')
+ if(all===40&&!empty&&active.length===4)completedExams(active)
+ $('#results').innerHTML=summary(marks,ok,all,empty)
+ $('#results').scrollIntoView({block:'start'})
  $('#total').textContent=ok+'/'+all+' ý đúng · '+(all-ok-empty)+' sai · '+empty+' bỏ trống'
 }
 
@@ -208,7 +239,7 @@ async function start(){
  user=session.data.session?.user
  if(user){
   const menu=$('.primary-nav')
-  if(menu?.insertAdjacentHTML&&!menu.querySelector('a[href="library.html"]'))menu.insertAdjacentHTML('beforeend','<a href="library.html" class="primary-nav__link">Tủ sách</a>')
+  if(menu?.insertAdjacentHTML&&!menu.querySelector('a[href="library.html"]'))menu.insertAdjacentHTML('beforeend','<a href="library.html" class="primary-nav__link'+(['library','book-detail','reader'].includes(page)?' primary-nav__link--active" aria-current="page':'')+'">Tủ sách</a>')
   document.querySelectorAll('a[href="login.html"]').forEach(a=>{a.href='account.html';(a.querySelector('span')||a).textContent='Tài khoản'})
   if(recovering){
    if(!host){location.replace('account.html#change');return}
@@ -237,7 +268,7 @@ async function start(){
   extras=books.filter(b=>b.book!=='toan-8-tap-2').map(b=>'<article class="sheet"><span class="eyebrow">Đã kích hoạt</span><h2>'+esc(b.title)+'</h2></article>').join('')
   if(!state.access&&extras)return show(title('FLYDO BOOKS','Tủ sách')+link('activation.html','Kích hoạt thêm sách')+extras)
  }
- if(!state.access)return show('<div class="state-box">'+title('Tủ sách','Bạn chưa mở khóa sách')+accessLinks()+link('product.html','Xem sách')+'</div>')
+ if(!state.access)return show('<div class="state-box">'+title('Tủ sách','Bạn chưa mở khóa sách')+'<p>Nhập mã đi kèm sách để xem lời giải và tự chấm điểm.</p>'+accessLinks()+link('product.html','Xem sách')+'</div>')
  if(['exam','solution','result'].includes(page))return lookup(id||'')
  if(page==='book-detail'){
   show(layout())
@@ -255,7 +286,13 @@ async function start(){
  const [wrong,editor]=await Promise.all([rpc('wrong'),db.rpc('flydo_editor')])
  show(layout()+extras+(wrong.length?'<section class="sheet"><h2>Làm lại '+wrong.length+' câu sai</h2>'+wrong.map(id=>link(idURL(id)+'&mode=retry',id)).join('')+'</section>':'')+
  (editor.data&&!state.pdf?'<form id="pdf" class="sheet"><label>Bản PDF chính thức<input required type="file" accept="application/pdf" name="book"></label><button class="btn btn--primary">Tải lên kho riêng</button></form>':''))
- if(!state.pdf)$('[data-action="continue-reading"]').replaceWith('Bản PDF đang được cập nhật')
+ const displayName=user.user_metadata?.full_name
+ $('#welcome').textContent=typeof displayName==='string'&&displayName.trim()?'Xin chào, '+displayName.trim():'Góc tự học'
+ historyList()
+ if(!state.pdf)$('[data-action="continue-reading"]').remove()
+ const done=completedExams()
+ const cover=$('.library-book__actions')
+ if(done.length)cover.insertAdjacentHTML('beforebegin','<div class="done-track"><span>Đã trả lời đủ trên thiết bị này</span><b>'+done.length+' / 38 đề</b><progress max="38" value="'+done.length+'" aria-label="Số đề đã trả lời đủ"></progress></div>')
 }
 document.addEventListener('submit',async event=>{
  let f=event.target
@@ -312,6 +349,12 @@ document.addEventListener('click',async event=>{
   localStorage.setItem('flydo.ed',$('#ed-ebook').checked?'ebook':'print')
   localStorage.setItem('flydo.n',$('#ed-ebook').checked?'1':$('.qty-stepper__val').textContent.trim())
  }
+ if(a.dataset.filter){
+  const filter=a.dataset.filter
+  document.querySelectorAll('#results [data-filter]').forEach(el=>el.setAttribute('aria-pressed',String(el===a)))
+  document.querySelectorAll('#results [data-status]').forEach(el=>el.hidden=filter!=='all'&&!el.dataset.status.split(' ').includes(filter))
+  return
+ }
  if(!a.dataset.do)return
  let [cmd,id]=a.dataset.do.split('-')
  a.disabled=true
@@ -349,6 +392,6 @@ document.addEventListener('change',event=>{
   $('#total').textContent='Đáp án đã thay đổi. Hãy kiểm tra lại.'
  }
 })
-start().catch(e=>{if(host&&host.textContent.trim()==='Đang tải…')host.textContent='';error(e)})
+start().catch(e=>{if(host&&host.textContent.trim()==='Đang tải…')host.innerHTML='<div class="state-box"><h2>Chưa tải được nội dung</h2>'+link(location.pathname+location.search,'Thử lại')+'</div>';error(e)})
 
 if(location.hash==='#quy-dinh') {const tab=document.querySelector('#tab-benefits');if(tab)tab.checked=true}

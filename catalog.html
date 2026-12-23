@@ -15,21 +15,23 @@
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=5"></script>
 
 <link rel="stylesheet" href="css/v4/live.css">
+<link rel="stylesheet" href="css/edition5.css">
 </head>
 
 <body id="top" data-page="catalog"><a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
 <header class="site-header" data-component="header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
-        <span class="brand-wordmark__flydo">FLYDO</span>
+        <svg class="flydo-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#700d21" d="M2 6 18 12V36L2 29ZM38 6 22 12V36L38 29Z"/><path fill="#b89055" d="M7 2 20 7 33 2 20 10Z"/><path fill="none" stroke="#fff8eb" stroke-width="1.7" d="m7 13 7 3m-7 3 7 3m12-6 7-3m-7 9 7-3"/></svg><span class="brand-wordmark__flydo">FLYDO</span>
         <span class="brand-wordmark__books">BOOKS</span>
       </a>
 
       <nav class="primary-nav" aria-label="Điều hướng chính">
-        <a href="index.html" class="primary-nav__link primary-nav__link--active" aria-current="page">Khám phá</a>
+        <a href="index.html" class="primary-nav__link">Khám phá</a>
+        <a href="catalog.html" class="primary-nav__link primary-nav__link--active" aria-current="page">Danh mục</a>
         <a href="lookup.html" class="primary-nav__link">Tra cứu ID</a>
         <a href="activation.html" class="primary-nav__link">Kích hoạt sách</a>
       </nav>
@@ -45,7 +47,7 @@
           </svg>
         </a>
 
-        <a href="login.html" class="btn btn--sm btn--secondary header-desktop-only" data-action="login">Đăng nhập</a>
+        <a href="login.html" class="btn btn--sm btn--primary header-desktop-only" data-action="login">Đăng nhập</a>
       </div>
     </div>
   </header>
@@ -85,7 +87,7 @@
       <div class="site-footer__grid">
         <div>
           <a href="index.html" class="brand-wordmark">
-            <span class="brand-wordmark__flydo">FLYDO</span>
+            <svg class="flydo-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#700d21" d="M2 6 18 12V36L2 29ZM38 6 22 12V36L38 29Z"/><path fill="#b89055" d="M7 2 20 7 33 2 20 10Z"/><path fill="none" stroke="#fff8eb" stroke-width="1.7" d="m7 13 7 3m-7 3 7 3m12-6 7-3m-7 9 7-3"/></svg><span class="brand-wordmark__flydo">FLYDO</span>
             <span class="brand-wordmark__books">BOOKS</span>
           </a>
           <p class="site-footer__slogan">“Từ nền tảng đến làm chủ kiến thức.”</p>

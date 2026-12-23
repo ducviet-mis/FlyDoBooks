@@ -15,21 +15,23 @@
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=5"></script>
 
 <link rel="stylesheet" href="css/v4/live.css">
+<link rel="stylesheet" href="css/edition5.css">
 </head>
 
 <body id="top" data-page="activation"><a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
 <header class="site-header" data-component="header">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
-        <span class="brand-wordmark__flydo">FLYDO</span>
+        <svg class="flydo-mark" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#700d21" d="M2 6 18 12V36L2 29ZM38 6 22 12V36L38 29Z"/><path fill="#b89055" d="M7 2 20 7 33 2 20 10Z"/><path fill="none" stroke="#fff8eb" stroke-width="1.7" d="m7 13 7 3m-7 3 7 3m12-6 7-3m-7 9 7-3"/></svg><span class="brand-wordmark__flydo">FLYDO</span>
         <span class="brand-wordmark__books">BOOKS</span>
       </a>
 
       <nav class="primary-nav" aria-label="Điều hướng chính">
         <a href="index.html" class="primary-nav__link">Khám phá</a>
+        <a href="catalog.html" class="primary-nav__link">Danh mục</a>
         <a href="lookup.html" class="primary-nav__link">Tra cứu ID</a>
         <a href="activation.html" class="primary-nav__link primary-nav__link--active" aria-current="page">Kích hoạt sách</a>
       </nav>
@@ -45,20 +47,16 @@
           </svg>
         </a>
 
-        <a href="login.html" class="btn btn--sm btn--secondary header-desktop-only" data-action="login">Đăng nhập</a>
+        <a href="login.html" class="btn btn--sm btn--primary header-desktop-only" data-action="login">Đăng nhập</a>
       </div>
     </div>
   </header>
 <p id="notice" role="alert"></p>
-<main id="main-content"><div class="study" id="workspace" aria-live="polite">Đang tải…</div></main>
+<main id="main-content"><div class="study" id="workspace" aria-live="polite"><div class="loading-book" role="status">Đang tải…</div></div></main>
 <template id="layout">
     <div class="container">
       <div class="activation-box">
-        <span class="state-box__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
-          </svg>
-        </span>
+        <span class="auth-symbol"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M14 12a5.5 5.5 0 1 0-2-2L2 20v2h4l2-2v-2h2l4-6ZM17 6h.1"/></svg></span>
 
         <h1 class="heading-section">Kích hoạt sách của bạn</h1>
         <p style="margin-top: 10px; color: var(--color-text-secondary); font-size: var(--text-sm);">
