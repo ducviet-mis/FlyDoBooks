@@ -3,814 +3,344 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FOUNDATION Toán 8 – Tập 2 · FLYDO BOOKS</title>
-  <meta name="description" content="FLYDO BOOKS — Hệ thống sách tham khảo Toán THCS & THPT, Ebook và nền tảng tra cứu lời giải chi tiết theo mã ID đồng hành cùng học sinh tự học.">
+  <title>FOUNDATION – Toán 8 – Tập 2 · FLYDO BOOKS</title>
+  <meta name="description" content="FLYDO BOOKS · FOUNDATION Toán 8 – Tập 2. Tra cứu lời giải và tự chấm điểm theo mã ID.">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/v3/variables.css">
-  <link rel="stylesheet" href="css/v3/global.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet" href="css/v3/responsive.css">
+  <link rel="stylesheet" href="css/v4/variables.css">
+  <link rel="stylesheet" href="css/v4/global.css">
+  <link rel="stylesheet" href="css/v4/components.css">
+  <link rel="stylesheet" href="css/v4/responsive.css">
 <link rel="stylesheet" href="css/study.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
 <script defer src="app.js"></script>
-<link rel="stylesheet" href="css/v3/bridge.css">
+
+<link rel="stylesheet" href="css/v4/live.css">
 </head>
 
-<body>
-<a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
-<header class="site-header"><div class="container site-header__inner"><a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
+<body id="top" data-page="product"><a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+<header class="site-header" data-component="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
         <span class="brand-wordmark__flydo">FLYDO</span>
         <span class="brand-wordmark__books">BOOKS</span>
       </a>
-<nav class="primary-nav" aria-label="Điều hướng chính"><a href="catalog.html" class="primary-nav__link primary-nav__link--active" aria-current="page">Khám phá</a><a href="lookup.html" class="primary-nav__link">Tra cứu ID</a><a href="activation.html" class="primary-nav__link">Kích hoạt sách</a></nav>
-<div class="header-actions"><a class="mobile-header-activate" href="activation.html">Kích hoạt</a><a href="cart.html" class="icon-btn" aria-label="Giỏ hàng">
+
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="primary-nav__link primary-nav__link--active" aria-current="page">Khám phá</a>
+        <a href="lookup.html" class="primary-nav__link">Tra cứu ID</a>
+        <a href="activation.html" class="primary-nav__link">Kích hoạt sách</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="activation.html" class="mobile-header-activate">Kích hoạt</a>
+
+        <a href="cart.html" class="icon-btn" aria-label="Đơn hàng và thanh toán" data-slot="cart-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
             <line x1="3" y1="6" x2="21" y2="6"/>
             <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
         </a>
-<details class="account-dropdown"><summary class="user-avatar-trigger" aria-label="Tài khoản"><span class="user-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 1 1 16 0"/></svg></span><span class="user-avatar-name">Đăng nhập</span></summary>
-<div class="account-popover"><div class="account-popover__header"><b class="account-popover__title">Tài khoản FLYDO</b><p class="account-popover__sub">Khách chưa đăng nhập</p></div><a class="account-popover__link" href="login.html">Đăng nhập</a><a class="account-popover__link" href="register.html">Đăng ký</a><a class="account-popover__link" href="activation.html">Kích hoạt sách bằng mã</a><a class="account-popover__link" href="library.html">Mở Tủ sách</a><a class="account-popover__link" href="tel:0965193026">Hỗ trợ 0965 193 026</a></div></details>
-</div></div></header><p id="notice" role="alert"></p>
-<main id="main-content" class="section section--compact">
-    <div class="container">
-      
-      <div class="product-hero">
-        
-        <div class="product-gallery" aria-label="Hình ảnh và mockup 3D cuốn sách">
-          <input type="radio" name="product-gallery" id="gal-3d" class="gallery-radio" checked>
-          <input type="radio" name="product-gallery" id="gal-front" class="gallery-radio">
-          <input type="radio" name="product-gallery" id="gal-back" class="gallery-radio">
-          <input type="radio" name="product-gallery" id="gal-spine" class="gallery-radio">
-          <input type="radio" name="product-gallery" id="gal-3d-back" class="gallery-radio">
-          <input type="radio" name="product-gallery" id="gal-interior" class="gallery-radio">
 
-          <div class="product-gallery__stage">
-            
-            <div class="gallery-panel gallery-panel--3d">
-              <div class="book-stage">
-                <div class="book-3d">
-                  <div class="book-3d__front">
-                    <img src="assets/books/foundation-toan8-t2-front.png" alt="Mockup 3D mặt trước sách FOUNDATION Toán 8 Tập 2" width="1082" height="1620">
+        <a href="login.html" class="btn btn--sm btn--secondary header-desktop-only" data-action="login">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+<p id="notice" role="alert"></p>
+<main id="main-content">
+    <section aria-labelledby="product-title">
+      <div class="container">
+        <div class="product-hero">
+          <!-- Cột trái: Ảnh sách & Đọc thử -->
+          <div class="product-gallery">
+            <input type="radio" name="gallery-view" id="gal-3d" class="gallery-radio" checked>
+            <input type="radio" name="gallery-view" id="gal-front" class="gallery-radio">
+            <input type="radio" name="gallery-view" id="gal-back" class="gallery-radio">
+            <input type="radio" name="gallery-view" id="gal-spine" class="gallery-radio">
+            <input type="radio" name="gallery-view" id="gal-interior" class="gallery-radio">
+
+            <div class="product-gallery__stage">
+              <div class="gallery-panel gallery-panel--3d">
+                <div class="book-stage" role="img" aria-label="Mockup 3D sách FOUNDATION Toán 8 Tập 2">
+                  <div class="book-3d">
+                    <div class="book-3d__front"><img src="assets/books/foundation-toan8-t2-front.png" alt="Bìa trước FOUNDATION Toán 8 Tập 2" width="1082" height="1620"></div>
+                    <div class="book-3d__spine"><img src="assets/books/foundation-toan8-t2-spine.png" alt="" aria-hidden="true" width="105" height="1620"></div>
+                    <div class="book-3d__pages" aria-hidden="true"></div>
+                    <div class="book-3d__pages-top" aria-hidden="true"></div>
+                    <div class="book-3d__back"><img src="assets/books/foundation-toan8-t2-back.png" alt="" aria-hidden="true" width="1080" height="1620"></div>
                   </div>
-                  <div class="book-3d__spine">
-                    <img src="assets/books/foundation-toan8-t2-spine.png" alt="" aria-hidden="true" width="105" height="1620">
-                  </div>
-                  <div class="book-3d__pages" aria-hidden="true"></div>
-                  <div class="book-3d__pages-top" aria-hidden="true"></div>
-                  <div class="book-3d__back">
-                    <img src="assets/books/foundation-toan8-t2-back.png" alt="" aria-hidden="true" width="1080" height="1620">
-                  </div>
+                  <div class="book-stage__shadow" aria-hidden="true"></div>
                 </div>
-                <div class="book-stage__shadow" aria-hidden="true"></div>
               </div>
-              <p class="gallery-caption">Mockup 3D · Góc nhìn bìa trước, gáy sách và độ dày 314 trang khổ A4</p>
+              <div class="gallery-panel gallery-panel--front"><img src="assets/books/foundation-toan8-t2-front.png" alt="Bìa trước" class="gallery-flat-img" width="1082" height="1620"></div>
+              <div class="gallery-panel gallery-panel--back"><img src="assets/books/foundation-toan8-t2-back.png" alt="Bìa sau" class="gallery-flat-img" width="1080" height="1620"></div>
+              <div class="gallery-panel gallery-panel--spine"><img src="assets/books/foundation-toan8-t2-spine.png" alt="Gáy sách" class="gallery-flat-img" width="105" height="1620"></div>
+              <div class="gallery-panel gallery-panel--interior"><img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt="Trang ruột mẫu" class="gallery-flat-img gallery-flat-img--page"></div>
             </div>
 
-            
-            <div class="gallery-panel gallery-panel--front">
-              <img src="assets/books/foundation-toan8-t2-front.png" alt="Bìa trước thực tế sách FOUNDATION Toán 8 Tập 2" class="gallery-flat-img" width="1082" height="1620">
-              <p class="gallery-caption">Bìa trước · FOUNDATION – Toán 8 – Tập 2</p>
+            <div class="product-thumbs" role="radiogroup" aria-label="Góc xem sách">
+              <label for="gal-3d" class="thumb-label"><span class="thumb-label__preview"><img src="assets/books/foundation-toan8-t2-front.png" alt=""></span><span class="thumb-label__text">3D</span></label>
+              <label for="gal-front" class="thumb-label"><span class="thumb-label__preview"><img src="assets/books/foundation-toan8-t2-front.png" alt=""></span><span class="thumb-label__text">Bìa trước</span></label>
+              <label for="gal-back" class="thumb-label"><span class="thumb-label__preview"><img src="assets/books/foundation-toan8-t2-back.png" alt=""></span><span class="thumb-label__text">Bìa sau</span></label>
+              <label for="gal-spine" class="thumb-label"><span class="thumb-label__preview"><img src="assets/books/foundation-toan8-t2-spine.png" alt=""></span><span class="thumb-label__text">Gáy sách</span></label>
+              <label for="gal-interior" class="thumb-label"><span class="thumb-label__preview"><img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt=""></span><span class="thumb-label__text">Ruột sách</span></label>
             </div>
 
-            
-            <div class="gallery-panel gallery-panel--back">
-              <img src="assets/books/foundation-toan8-t2-back.png" alt="Bìa sau thực tế sách FOUNDATION Toán 8 Tập 2" class="gallery-flat-img" width="1080" height="1620">
-              <p class="gallery-caption">Bìa sau · Thông điệp học tập &amp; thông tin liên hệ</p>
-            </div>
-
-            
-            <div class="gallery-panel gallery-panel--spine">
-              <img src="assets/books/foundation-toan8-t2-spine.png" alt="Gáy sách FOUNDATION Toán 8 Tập 2" class="gallery-flat-img gallery-flat-img--spine" width="105" height="1620">
-              <p class="gallery-caption">Gáy sách · Định lượng 314 trang in khổ A4</p>
-            </div>
-
-            
-            <div class="gallery-panel gallery-panel--3d-back">
-              <div class="book-stage">
-                <div class="book-3d book-3d--back-pose">
-                  <div class="book-3d__front">
-                    <img src="assets/books/foundation-toan8-t2-front.png" alt="" aria-hidden="true" width="1082" height="1620">
-                  </div>
-                  <div class="book-3d__spine">
-                    <img src="assets/books/foundation-toan8-t2-spine.png" alt="" aria-hidden="true" width="105" height="1620">
-                  </div>
-                  <div class="book-3d__pages" aria-hidden="true"></div>
-                  <div class="book-3d__pages-top" aria-hidden="true"></div>
-                  <div class="book-3d__back">
-                    <img src="assets/books/foundation-toan8-t2-back.png" alt="Mockup 3D mặt sau và mép giấy cuốn sách" width="1080" height="1620">
-                  </div>
-                </div>
-                <div class="book-stage__shadow" aria-hidden="true"></div>
-              </div>
-              <p class="gallery-caption">Mockup 3D góc sau · Hiển thị bìa sau và cạnh giấy 314 trang</p>
-            </div>
-
-            
-            <div class="gallery-panel gallery-panel--interior">
-              <img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="Trang ruột sách Bài 39 Hình chóp tứ giác đều" class="gallery-flat-img gallery-flat-img--page" width="1191" height="1684">
-              <p class="gallery-caption">Trang ruột mẫu · Bài 39: Hình chóp tứ giác đều (Trang 293)</p>
-            </div>
+            <a href="#doc-thu" class="btn btn--secondary product-sample-trigger">Đọc thử</a>
           </div>
 
-          
-          <div class="product-thumbs" role="group" aria-label="Chọn góc xem hình ảnh sách">
-            <label for="gal-3d" class="thumb-label">
-              <span class="thumb-label__preview">
-                <img src="assets/books/foundation-toan8-t2-front.png" alt="" aria-hidden="true">
-              </span>
-              <span class="thumb-label__text">Mockup 3D</span>
-            </label>
-
-            <label for="gal-front" class="thumb-label">
-              <span class="thumb-label__preview">
-                <img src="assets/books/foundation-toan8-t2-front.png" alt="" aria-hidden="true">
-              </span>
-              <span class="thumb-label__text">Bìa trước</span>
-            </label>
-
-            <label for="gal-back" class="thumb-label">
-              <span class="thumb-label__preview">
-                <img src="assets/books/foundation-toan8-t2-back.png" alt="" aria-hidden="true">
-              </span>
-              <span class="thumb-label__text">Bìa sau</span>
-            </label>
-
-            <label for="gal-spine" class="thumb-label">
-              <span class="thumb-label__preview">
-                <img src="assets/books/foundation-toan8-t2-spine.png" alt="" aria-hidden="true">
-              </span>
-              <span class="thumb-label__text">Gáy sách</span>
-            </label>
-
-            <label for="gal-3d-back" class="thumb-label">
-              <span class="thumb-label__preview">
-                <img src="assets/books/foundation-toan8-t2-back.png" alt="" aria-hidden="true">
-              </span>
-              <span class="thumb-label__text">3D Mặt sau</span>
-            </label>
-
-            <label for="gal-interior" class="thumb-label">
-              <span class="thumb-label__preview">
-                <img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="" aria-hidden="true">
-              </span>
-              <span class="thumb-label__text">Ruột sách</span>
-            </label>
-          </div>
-
-          
-          <div class="product-gallery__sample-bar">
-            <div>
-              <p style="font-size: var(--text-sm); font-weight: 600; color: var(--color-text-primary);">Xem trước bản đọc thử</p>
-              <p style="font-size: var(--text-xs); color: var(--color-text-secondary);">Mục lục, lý thuyết Bài 21, đề tự luyện &amp; hình học không gian</p>
-            </div>
-            <a href="#doc-thu" class="btn btn--sm btn--secondary">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-              </svg>
-              <span>Đọc thử</span>
-            </a>
-          </div>
-        </div>
-
-        
-        <div class="product-info">
-          <nav class="breadcrumb" aria-label="Đường dẫn trang">
-            <a href="index.html">Trang chủ</a>
-            <span class="breadcrumb__sep" aria-hidden="true">/</span>
-            <a href="catalog.html">Kho sách</a>
-            <span class="breadcrumb__sep" aria-hidden="true">/</span>
-            <span aria-current="page">Toán 8 – Tập 2</span>
-          </nav>
-
+          <!-- Cột phải: Chọn phiên bản, quyền lợi tương ứng & Mua ngay -->
           <div>
-            <span class="badge badge--foundation">FLYDO FOUNDATION</span>
-          </div>
+            <nav class="breadcrumb" aria-label="Đường dẫn">
+              <a href="index.html">Khám phá</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">Toán 8 – Tập 2</span>
+            </nav>
 
-          <h1 class="product-info__title">Toán 8 – Tập 2</h1>
-          <p class="product-info__subtitle">FOUNDATION · Hệ thống kiến thức và bài tập sáng tạo nâng cao năng lực học sinh</p>
+            <span class="series-kicker">FLYDO FOUNDATION</span>
+            <h1 id="product-title" class="product-info__title" data-field="book-title">Toán 8 – Tập 2</h1>
+            <p class="product-info__author">Tác giả: <span data-field="book-author">Đặng Đức Việt</span></p>
 
-          <div class="product-info__meta-line">
-            <span>Tác giả: <strong>Đặng Đức Việt</strong></span>
-            <span>Chương trình: <strong>GDPT 2018</strong></span>
-            <span>Định hướng: <strong>Kết nối tri thức với cuộc sống</strong></span>
-          </div>
+            <p class="product-info__summary">
+              Hệ thống kiến thức trọng tâm học kỳ II lớp 8 (19 bài học) kèm 38 đề tự luyện cấu trúc mới và lời giải chi tiết theo mã ID.
+            </p>
 
-          <p style="margin-top: 18px; color: var(--color-text-secondary); line-height: 1.72;">
-            Ấn phẩm bao trọn học kỳ II môn Toán lớp 8 từ Chương VI đến Chương X. Mỗi bài học dẫn dắt học sinh đi từ định nghĩa, điều kiện xác định và ví dụ mẫu tường minh đến hai đề tự luyện cấu trúc mới (Trắc nghiệm nhiều lựa chọn, Đúng/Sai và Trả lời ngắn), tích hợp mã ID tra cứu lời giải chi tiết và chấm điểm trực tuyến.
-          </p>
+            <div class="purchase-box" data-component="edition-selector">
+              <input type="radio" name="edition" id="ed-print" value="print" class="edition-radio" checked>
+              <input type="radio" name="edition" id="ed-ebook" value="ebook" class="edition-radio">
 
-          
-          <div class="product-specs-bar" aria-label="Thông số kỹ thuật cuốn sách">
-            <div class="product-specs-bar__item">
-              <p class="product-specs-bar__num">314</p>
-              <p class="product-specs-bar__label">Trang khổ A4</p>
-            </div>
-            <div class="product-specs-bar__item">
-              <p class="product-specs-bar__num">19</p>
-              <p class="product-specs-bar__label">Bài học (5 chương)</p>
-            </div>
-            <div class="product-specs-bar__item">
-              <p class="product-specs-bar__num">38</p>
-              <p class="product-specs-bar__label">Đề tự luyện</p>
-            </div>
-            <div class="product-specs-bar__item">
-              <p class="product-specs-bar__num">1.064</p>
-              <p class="product-specs-bar__label">Câu hỏi (1.520 ý)</p>
-            </div>
-          </div>
-
-          
-          <div class="purchase-box">
-            <input type="radio" name="book-edition" id="ed-print" class="edition-radio" checked>
-            <input type="radio" name="book-edition" id="ed-ebook" class="edition-radio">
-
-            <div class="price-display">
-              <div>
-                <span style="display:block; font-size: var(--text-xs); color: var(--color-text-secondary); margin-bottom: 2px;">Giá bán minh họa</span>
-                <span class="price-display__value price-display__value--print">149.000đ</span>
-                <span class="price-display__value price-display__value--ebook">79.000đ</span>
+              <!-- Chỉ 1 mức giá chính nổi bật theo phiên bản đang chọn -->
+              <div class="purchase-price-display" aria-live="polite" data-slot="active-price">
+                <span class="purchase-price-val purchase-price-val--print" data-price-print>149.000đ</span>
+                <span class="purchase-price-val purchase-price-val--ebook" data-price-ebook>79.000đ</span>
+                <span class="purchase-price-caption purchase-price-caption--print">Phiên bản Sách giấy</span>
+                <span class="purchase-price-caption purchase-price-caption--ebook">Phiên bản Ebook</span>
               </div>
-              <span class="price-display__note">Đã bao gồm quyền tra cứu lời giải ID</span>
-            </div>
 
-            
-            <div class="edition-options" role="radiogroup" aria-label="Chọn phiên bản sản phẩm">
-              <label for="ed-print" class="edition-card">
-                <div class="edition-card__head">
-                  <span class="edition-card__title">Sách giấy</span>
-                  <span class="edition-card__price">149.000đ</span>
+              <div class="edition-options" role="radiogroup" aria-label="Chọn phiên bản">
+                <label for="ed-print" class="edition-card" data-edition="print">
+                  <span class="edition-card__name">Sách giấy</span>
+                  <span class="edition-card__note">Bản in A4 · Kèm mã kích hoạt</span>
+                </label>
+                <label for="ed-ebook" class="edition-card" data-edition="ebook">
+                  <span class="edition-card__name">Ebook</span>
+                  <span class="edition-card__note">Đọc trực tuyến · Không vận chuyển</span>
+                </label>
+              </div>
+
+              <!-- Khu vực quyền lợi thay đổi trực tiếp theo phiên bản đang chọn -->
+              <div class="edition-benefits" data-slot="edition-benefits">
+                <div class="edition-benefits__panel edition-benefits__panel--print">
+                  <p class="edition-benefits__title">Quyền lợi phiên bản Sách giấy</p>
+                  <ul class="edition-benefits__list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Hình thức nhận sách:</strong> Bản in vật lý khổ A4 giao tận nơi, kèm mã kích hoạt ở mặt trong bìa.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Đọc sách trực tuyến:</strong> Mở trong Tủ sách sau khi kích hoạt và khi bản PDF đã sẵn sàng.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Tra cứu lời giải &amp; Tự chấm điểm:</strong> Truy cập trọn bộ 1.064 lời giải ID và phiếu chấm 38 đề.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Thời hạn sử dụng:</strong> Gắn cố định theo tài khoản đã kích hoạt.</span></li>
+                  </ul>
                 </div>
-                <ul class="edition-card__perks">
-                  <li>Bản in vật lý khổ A4</li>
-                  <li>Giao hàng tận nơi</li>
-                  <li>Kèm mã kích hoạt trực tuyến</li>
-                </ul>
-              </label>
 
-              <label for="ed-ebook" class="edition-card">
-                <div class="edition-card__head">
-                  <span class="edition-card__title">Ebook</span>
-                  <span class="edition-card__price">79.000đ</span>
+                <div class="edition-benefits__panel edition-benefits__panel--ebook">
+                  <p class="edition-benefits__title">Quyền lợi phiên bản Ebook</p>
+                  <ul class="edition-benefits__list">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Hình thức nhận sách:</strong> Nhận hướng dẫn qua email sau khi xác nhận đơn, không cần vận chuyển.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Đọc sách trực tuyến:</strong> Bản PDF đang được cập nhật.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Tra cứu lời giải &amp; Tự chấm điểm:</strong> Truy cập trọn bộ 1.064 lời giải ID và phiếu chấm 38 đề.</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Thời hạn sử dụng:</strong> Gắn cố định theo tài khoản sở hữu.</span></li>
+                  </ul>
                 </div>
-                <ul class="edition-card__perks">
-                  <li>Đọc trực tuyến trên nền tảng</li>
-                  <li>Mở khóa bằng mã sau khi xác nhận</li>
-                  <li>Không cần vận chuyển</li>
-                </ul>
-              </label>
-            </div>
-
-            
-            <div class="quantity-row">
-              <div>
-                <p class="quantity-row__label">Số lượng sách giấy</p>
-                <p class="quantity-row__sub">Mỗi cuốn đi kèm 01 mã kích hoạt riêng</p>
               </div>
-              <div class="qty-stepper" aria-label="Chọn số lượng">
-                <button type="button" class="qty-stepper__btn" aria-label="Giảm số lượng">−</button>
-                <input type="text" value="1" readonly class="qty-stepper__input" aria-label="Số lượng hiện tại">
-                <button type="button" class="qty-stepper__btn" aria-label="Tăng số lượng">+</button>
+
+              <div class="quantity-row" data-slot="quantity-control">
+                <span>Số lượng</span>
+                <div class="qty-stepper" aria-label="Chọn số lượng sách giấy">
+                  <button type="button" class="qty-stepper__btn" data-action="qty-dec" aria-label="Giảm số lượng">−</button>
+                  <span class="qty-stepper__val" data-field="qty-value">1</span>
+                  <button type="button" class="qty-stepper__btn" data-action="qty-inc" aria-label="Tăng số lượng">+</button>
+                </div>
               </div>
-            </div>
 
-            
-            <div class="ebook-delivery-note">
-              <strong>Phiên bản Ebook điện tử:</strong> Khi đơn hàng được xác nhận, bạn nhận mã để kích hoạt tại mục <em>Sách của tôi</em>.
-            </div>
-
-            
-            <div class="purchase-actions">
-              <a href="cart.html" class="btn btn--lg btn--outline-brand">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
-                  <line x1="3" y1="6" x2="21" y2="6"/>
-                  <path d="M16 10a4 4 0 0 1-8 0"/>
-                </svg>
-                <span>Thêm vào giỏ hàng</span>
-              </a>
-              <a href="checkout.html" class="btn btn--lg btn--primary">
-                <span>Mua ngay</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="5" y1="12" x2="19" y2="12"/>
-                  <polyline points="12 5 19 12 12 19"/>
-                </svg>
-              </a>
+              <div class="purchase-actions">
+                <a href="checkout.html" class="btn btn--lg btn--primary" data-action="buy-now">Mua ngay</a>
+                <a href="cart.html" class="btn btn--lg btn--secondary" data-action="add-to-cart">Thêm vào giỏ hàng</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      
-      <section class="product-tabs-wrap" aria-label="Thông tin chuyên sâu về cuốn sách">
-        <input type="radio" name="product-detail-tab" id="tab-intro" class="tab-radio" checked>
-        <input type="radio" name="product-detail-tab" id="tab-toc" class="tab-radio">
-        <input type="radio" name="product-detail-tab" id="tab-preview" class="tab-radio">
-        <input type="radio" name="product-detail-tab" id="tab-benefits" class="tab-radio">
-        <input type="radio" name="product-detail-tab" id="tab-activation" class="tab-radio">
-        <input type="radio" name="product-detail-tab" id="tab-faq" class="tab-radio">
+    <!-- 2. NỘI DUNG CHI TIẾT DẠNG TAB -->
+    <section class="product-tabs-section" aria-label="Thông tin chi tiết sách">
+      <div class="container">
+        <input type="radio" name="product-tab" id="tab-overview" class="tab-radio" checked>
+        <input type="radio" name="product-tab" id="tab-toc" class="tab-radio">
+        <input type="radio" name="product-tab" id="tab-benefits" class="tab-radio">
+        <input type="radio" name="product-tab" id="tab-author" class="tab-radio">
 
-        
         <div class="product-tabs-nav" role="tablist">
-          <label for="tab-intro" class="product-tab-label" role="tab">Giới thiệu sách</label>
-          <label for="tab-toc" class="product-tab-label" role="tab">Mục lục (5 chương · 19 bài)</label>
-          <label for="tab-preview" class="product-tab-label" role="tab">Xem trước nội dung</label>
-          <label for="tab-benefits" class="product-tab-label" role="tab">Quyền lợi khi mua</label>
-          <label for="tab-activation" class="product-tab-label" role="tab">Hướng dẫn kích hoạt</label>
-          <label for="tab-faq" class="product-tab-label" role="tab">Câu hỏi thường gặp</label>
+          <label for="tab-overview" class="product-tab-label" role="tab">Giới thiệu &amp; Thông tin</label>
+          <label for="tab-toc" class="product-tab-label" role="tab">Mục lục (19 bài)</label>
+          <label for="tab-benefits" class="product-tab-label" role="tab">Hướng dẫn kích hoạt</label>
+          <label for="tab-author" class="product-tab-label" role="tab">Về tác giả</label>
         </div>
 
-        <div class="product-tab-panels">
-          
-          <div class="product-tab-panel panel-intro">
-            <div class="intro-split">
-              <div>
-                <span class="eyebrow">Phương pháp biên soạn</span>
-                <h2 class="heading-subsection" style="margin-top: 10px;">Xây dựng tư duy Toán học tuần tự từ bản chất đến vận dụng</h2>
-                <p style="margin-top: 16px; color: var(--color-text-secondary); line-height: 1.75;">
-                  <strong>FOUNDATION – Toán 8 – Tập 2</strong> được thiết kế đồng hành sát sao cùng học sinh lớp 8 xuyên suốt học kỳ II theo chương trình GDPT 2018 (bám sát bộ sách <em>Kết nối tri thức với cuộc sống</em>). Thay vì đưa ngay các dạng bài mẹo giải nhanh, cuốn sách tập trung giúp học sinh đặt đúng câu hỏi về điều kiện xác định, bản chất phép biến đổi và ý nghĩa hình học của từng đại lượng.
-                </p>
+        <div class="tab-panel tab-panel--overview">
+          <p style="color: var(--color-text-secondary); line-height: 1.75;">
+            Cuốn sách bám sát chương trình GDPT 2018 (bộ <em>Kết nối tri thức với cuộc sống</em>). Mỗi bài học gồm hệ thống kiến thức trọng tâm, ví dụ mẫu từng bước và hai đề tự luyện phân hóa 4 mức độ nhận thức theo định dạng Trắc nghiệm, Đúng/Sai và Trả lời ngắn.
+          </p>
+          <dl class="specs-grid">
+            <div><dt>Số trang &amp; Khổ giấy</dt><dd class="tabular-nums">314 trang · Khổ A4</dd></div>
+            <div><dt>Chương trình</dt><dd>GDPT 2018 · Kết nối tri thức</dd></div>
+            <div><dt>Cấu trúc bài học</dt><dd class="tabular-nums">5 chương · 19 bài (Bài 21–39)</dd></div>
+            <div><dt>Hệ thống câu hỏi</dt><dd class="tabular-nums">38 đề · 1.064 câu (1.520 ý)</dd></div>
+          </dl>
+        </div>
 
-                <div style="margin-top: 28px; display: grid; gap: 16px;">
-                  <div style="padding: 20px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
-                    <h3 style="font-size: 1rem; font-weight: 600; color: var(--color-burgundy);">1. Kiến thức nền tảng &amp; Ví dụ mẫu có phân tích</h3>
-                    <p style="margin-top: 6px; font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.68;">
-                      Mỗi bài học mở đầu bằng hệ thống định nghĩa, tính chất và lưu ý những điều dễ nhầm lẫn. Các ví dụ mẫu được trình bày từng bước rõ ràng để học sinh có thể tự che lời giải, thử viết bước đầu tiên rồi mới đối chiếu.
-                    </p>
-                  </div>
-
-                  <div style="padding: 20px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
-                    <h3 style="font-size: 1rem; font-weight: 600; color: var(--color-burgundy);">2. Hai Đề tự luyện chuẩn cấu trúc đánh giá mới cho mỗi bài</h3>
-                    <p style="margin-top: 6px; font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.68;">
-                      Mỗi đề gồm 28 câu hỏi (40 ý trả lời độc lập): <strong>Phần I</strong> (18 câu trắc nghiệm nhiều phương án), <strong>Phần II</strong> (4 câu trắc nghiệm Đúng/Sai với 16 mệnh đề tư duy) và <strong>Phần III</strong> (6 câu trả lời ngắn rèn kỹ năng tính toán chính xác).
-                    </p>
-                  </div>
-
-                  <div style="padding: 20px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-md);">
-                    <h3 style="font-size: 1rem; font-weight: 600; color: var(--color-burgundy);">3. Phân hóa 4 mức độ nhận thức rõ ràng</h3>
-                    <p style="margin-top: 6px; font-size: 0.9375rem; color: var(--color-text-secondary); line-height: 1.68;">
-                      Toàn bộ 1.064 câu hỏi đều được gắn nhãn <strong>[MĐ1] Nhận biết</strong>, <strong>[MĐ2] Thông hiểu</strong>, <strong>[MĐ3] Vận dụng</strong> và <strong>[MĐ4] Vận dụng cao</strong>, phù hợp cho cả mục tiêu nắm chắc kiến thức lớp 8 lẫn tạo đà ôn thi vào lớp 10.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              
-              <div class="intro-aside-card">
-                <h3 style="font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid var(--color-border);">
-                  Thông tin ấn phẩm
-                </h3>
-                <dl style="margin-top: 16px; display: grid; gap: 12px; font-size: var(--text-sm);">
-                  <div style="display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--color-border-subtle);">
-                    <dt style="color: var(--color-text-secondary);">Tên ấn phẩm</dt>
-                    <dd style="font-weight: 600;">FOUNDATION – Toán 8 – Tập 2</dd>
-                  </div>
-                  <div style="display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--color-border-subtle);">
-                    <dt style="color: var(--color-text-secondary);">Thương hiệu</dt>
-                    <dd style="font-weight: 600;">FLYDO BOOKS</dd>
-                  </div>
-                  <div style="display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--color-border-subtle);">
-                    <dt style="color: var(--color-text-secondary);">Tác giả</dt>
-                    <dd style="font-weight: 600;">Đặng Đức Việt</dd>
-                  </div>
-                  <div style="display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--color-border-subtle);">
-                    <dt style="color: var(--color-text-secondary);">Chương trình</dt>
-                    <dd style="font-weight: 600;">GDPT 2018 (Kết nối tri thức)</dd>
-                  </div>
-                  <div style="display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--color-border-subtle);">
-                    <dt style="color: var(--color-text-secondary);">Khổ sách &amp; Số trang</dt>
-                    <dd class="tabular-nums" style="font-weight: 600;">Khổ A4 (210 × 297 mm) · 314 trang</dd>
-                  </div>
-                  <div style="display:flex; justify-content:space-between; padding-bottom:10px; border-bottom:1px solid var(--color-border-subtle);">
-                    <dt style="color: var(--color-text-secondary);">Dung lượng câu hỏi</dt>
-                    <dd class="tabular-nums" style="font-weight: 600;">38 đề · 1.064 câu · 1.520 ý</dd>
-                  </div>
-                  <div style="display:flex; justify-content:space-between;">
-                    <dt style="color: var(--color-text-secondary);">Học liệu số đi kèm</dt>
-                    <dd style="font-weight: 600; color: var(--color-burgundy);">Tra cứu ID &amp; Chấm điểm online</dd>
-                  </div>
-                </dl>
-              </div>
+        <div class="tab-panel tab-panel--toc">
+          <details class="toc-chapter" open>
+            <summary class="toc-chapter__head"><span>Chương VI. Phân thức đại số</span><span class="toc-chapter__meta">4 bài</span></summary>
+            <div class="toc-lessons">
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 21. Phân thức đại số</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 22. Tính chất cơ bản của phân thức đại số</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 23. Phép cộng và phép trừ phân thức đại số</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 24. Phép nhân và phép chia phân thức đại số</span><span class="toc-chapter__meta"></span></div>
             </div>
-          </div>
-
-          
-          <div class="product-tab-panel panel-toc">
-            <div style="max-width: 920px;">
-              <div style="margin-bottom: 24px;">
-                <span class="eyebrow">Cấu trúc 5 chương · 19 bài học</span>
-                <h2 class="heading-subsection" style="margin-top: 8px;">Mục lục chi tiết ấn phẩm</h2>
-                <p style="margin-top: 6px; font-size: var(--text-sm); color: var(--color-text-secondary);">
-                  Mỗi bài học bao gồm phần Kiến thức nền tảng, Ví dụ mẫu, Đề tự luyện số 1 và Đề tự luyện số 2.
-                </p>
-              </div>
-
-              
-              <details class="toc-chapter" open>
-                <summary class="toc-chapter__head">
-                  <div>
-                    <span class="toc-chapter__num">Chương VI</span>
-                    <h3 class="toc-chapter__title">Phân thức đại số</h3>
-                  </div>
-                  <span class="toc-chapter__meta tabular-nums">04 bài học · 08 đề · Trang 4 – 55</span>
-                </summary>
-                <div class="toc-lessons">
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 21.</strong> Phân thức đại số</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 5</span>
-                      <span class="toc-pill">Đề 1: Tr. 7</span>
-                      <span class="toc-pill">Đề 2: Tr. 12</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 22.</strong> Tính chất cơ bản của phân thức đại số</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 18</span>
-                      <span class="toc-pill">Đề 1: Tr. 19</span>
-                      <span class="toc-pill">Đề 2: Tr. 25</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 23.</strong> Phép cộng và phép trừ phân thức đại số</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 31</span>
-                      <span class="toc-pill">Đề 1: Tr. 32</span>
-                      <span class="toc-pill">Đề 2: Tr. 38</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 24.</strong> Phép nhân và phép chia phân thức đại số</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 44</span>
-                      <span class="toc-pill">Đề 1: Tr. 45</span>
-                      <span class="toc-pill">Đề 2: Tr. 50</span>
-                    </div>
-                  </div>
-                </div>
-              </details>
-
-              
-              <details class="toc-chapter">
-                <summary class="toc-chapter__head">
-                  <div>
-                    <span class="toc-chapter__num">Chương VII</span>
-                    <h3 class="toc-chapter__title">Phương trình bậc nhất và hàm số bậc nhất</h3>
-                  </div>
-                  <span class="toc-chapter__meta tabular-nums">05 bài học · 10 đề · Trang 56 – 134</span>
-                </summary>
-                <div class="toc-lessons">
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 25.</strong> Phương trình bậc nhất một ẩn</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 57</span>
-                      <span class="toc-pill">Đề 1: Tr. 58</span>
-                      <span class="toc-pill">Đề 2: Tr. 63</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 26.</strong> Giải bài toán bằng cách lập phương trình</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 68</span>
-                      <span class="toc-pill">Đề 1: Tr. 70</span>
-                      <span class="toc-pill">Đề 2: Tr. 76</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 27.</strong> Khái niệm hàm số và đồ thị của hàm số</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 82</span>
-                      <span class="toc-pill">Đề 1: Tr. 84</span>
-                      <span class="toc-pill">Đề 2: Tr. 91</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 28.</strong> Hàm số bậc nhất và đồ thị của hàm số bậc nhất</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 99</span>
-                      <span class="toc-pill">Đề 1: Tr. 101</span>
-                      <span class="toc-pill">Đề 2: Tr. 108</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 29.</strong> Hệ số góc của đường thẳng</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 116</span>
-                      <span class="toc-pill">Đề 1: Tr. 118</span>
-                      <span class="toc-pill">Đề 2: Tr. 127</span>
-                    </div>
-                  </div>
-                </div>
-              </details>
-
-              
-              <details class="toc-chapter">
-                <summary class="toc-chapter__head">
-                  <div>
-                    <span class="toc-chapter__num">Chương VIII</span>
-                    <h3 class="toc-chapter__title">Mở đầu về tính xác suất của biến cố</h3>
-                  </div>
-                  <span class="toc-chapter__meta tabular-nums">03 bài học · 06 đề · Trang 135 – 188</span>
-                </summary>
-                <div class="toc-lessons">
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 30.</strong> Kết quả có thể và kết quả thuận lợi</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 136</span>
-                      <span class="toc-pill">Đề 1: Tr. 138</span>
-                      <span class="toc-pill">Đề 2: Tr. 146</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 31.</strong> Cách tính xác suất của biến cố bằng tỉ số</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 154</span>
-                      <span class="toc-pill">Đề 1: Tr. 156</span>
-                      <span class="toc-pill">Đề 2: Tr. 164</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 32.</strong> Mối liên hệ giữa xác suất thực nghiệm với xác suất và ứng dụng</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 171</span>
-                      <span class="toc-pill">Đề 1: Tr. 173</span>
-                      <span class="toc-pill">Đề 2: Tr. 181</span>
-                    </div>
-                  </div>
-                </div>
-              </details>
-
-              
-              <details class="toc-chapter">
-                <summary class="toc-chapter__head">
-                  <div>
-                    <span class="toc-chapter__num">Chương IX</span>
-                    <h3 class="toc-chapter__title">Tam giác đồng dạng</h3>
-                  </div>
-                  <span class="toc-chapter__meta tabular-nums">05 bài học · 10 đề · Trang 189 – 272</span>
-                </summary>
-                <div class="toc-lessons">
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 33.</strong> Hai tam giác đồng dạng</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 190</span>
-                      <span class="toc-pill">Đề 1: Tr. 192</span>
-                      <span class="toc-pill">Đề 2: Tr. 199</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 34.</strong> Ba trường hợp đồng dạng của hai tam giác</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 206</span>
-                      <span class="toc-pill">Đề 1: Tr. 208</span>
-                      <span class="toc-pill">Đề 2: Tr. 215</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 35.</strong> Định lí Pythagore và ứng dụng</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 223</span>
-                      <span class="toc-pill">Đề 1: Tr. 225</span>
-                      <span class="toc-pill">Đề 2: Tr. 232</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 36.</strong> Các trường hợp đồng dạng của hai tam giác vuông</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 239</span>
-                      <span class="toc-pill">Đề 1: Tr. 241</span>
-                      <span class="toc-pill">Đề 2: Tr. 249</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 37.</strong> Hình đồng dạng</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 257</span>
-                      <span class="toc-pill">Đề 1: Tr. 259</span>
-                      <span class="toc-pill">Đề 2: Tr. 266</span>
-                    </div>
-                  </div>
-                </div>
-              </details>
-
-              
-              <details class="toc-chapter">
-                <summary class="toc-chapter__head">
-                  <div>
-                    <span class="toc-chapter__num">Chương X</span>
-                    <h3 class="toc-chapter__title">Một số hình khối trong thực tiễn</h3>
-                  </div>
-                  <span class="toc-chapter__meta tabular-nums">02 bài học · 04 đề · Trang 273 – 311</span>
-                </summary>
-                <div class="toc-lessons">
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 38.</strong> Hình chóp tam giác đều</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 274</span>
-                      <span class="toc-pill">Đề 1: Tr. 276</span>
-                      <span class="toc-pill">Đề 2: Tr. 285</span>
-                    </div>
-                  </div>
-                  <div class="toc-lesson">
-                    <span class="toc-lesson__name"><strong>Bài 39.</strong> Hình chóp tứ giác đều</span>
-                    <div class="toc-lesson__pages">
-                      <span class="toc-pill">Lý thuyết: Tr. 293</span>
-                      <span class="toc-pill">Đề 1: Tr. 295</span>
-                      <span class="toc-pill">Đề 2: Tr. 303</span>
-                    </div>
-                  </div>
-                </div>
-              </details>
+          </details>
+          <details class="toc-chapter">
+            <summary class="toc-chapter__head"><span>Chương VII. Phương trình bậc nhất và hàm số bậc nhất</span><span class="toc-chapter__meta">5 bài</span></summary>
+            <div class="toc-lessons">
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 25. Phương trình bậc nhất một ẩn</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 26. Giải bài toán bằng cách lập phương trình</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 27. Khái niệm hàm số và đồ thị của hàm số</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 28. Hàm số bậc nhất và đồ thị</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 29. Hệ số góc của đường thẳng</span><span class="toc-chapter__meta"></span></div>
             </div>
-          </div>
-
-          
-          <div class="product-tab-panel panel-preview">
-            <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap: 16px; margin-bottom: 28px;">
-              <div>
-                <span class="eyebrow">Trích đoạn trang ruột thực tế</span>
-                <h2 class="heading-subsection" style="margin-top: 8px;">Trình bày học thuật, thoáng mắt trên khổ giấy A4</h2>
-              </div>
-              <a href="#doc-thu" class="btn btn--sm btn--primary">Mở chế độ đọc thử lớn</a>
+          </details>
+          <details class="toc-chapter">
+            <summary class="toc-chapter__head"><span>Chương VIII. Mở đầu về tính xác suất của biến cố</span><span class="toc-chapter__meta">3 bài</span></summary>
+            <div class="toc-lessons">
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 30. Kết quả có thể và kết quả thuận lợi</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 31. Cách tính xác suất của biến cố bằng tỉ số</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 32. Xác suất thực nghiệm và xác suất</span><span class="toc-chapter__meta"></span></div>
             </div>
-
-            <div class="preview-pages-grid">
-              <figure class="preview-sheet">
-                <img src="assets/books/foundation-toan8-t2-page-mucluc.png" alt="Trang Mục lục sách FOUNDATION Toán 8 Tập 2" loading="lazy">
-                <figcaption class="preview-sheet__caption">
-                  <span>Mục lục tổng thể 19 bài học</span>
-                  <span class="tabular-nums">Trang 03</span>
-                </figcaption>
-              </figure>
-
-              <figure class="preview-sheet">
-                <img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt="Trang Kiến thức nền tảng Bài 21 Phân thức đại số" loading="lazy">
-                <figcaption class="preview-sheet__caption">
-                  <span>Bài 21 · Hệ thống kiến thức nền tảng</span>
-                  <span class="tabular-nums">Trang 05</span>
-                </figcaption>
-              </figure>
-
-              <figure class="preview-sheet">
-                <img src="assets/books/foundation-toan8-t2-page-detuluyen-b21.png" alt="Trang Đề tự luyện số 1 Bài 21 Phân thức đại số" loading="lazy">
-                <figcaption class="preview-sheet__caption">
-                  <span>Bài 21 · Đề tự luyện số 1 (Phân mức nhận thức)</span>
-                  <span class="tabular-nums">Trang 07</span>
-                </figcaption>
-              </figure>
-
-              <figure class="preview-sheet">
-                <img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="Trang Bài 39 Hình chóp tứ giác đều" loading="lazy">
-                <figcaption class="preview-sheet__caption">
-                  <span>Bài 39 · Hình chóp tứ giác đều &amp; hình khai triển</span>
-                  <span class="tabular-nums">Trang 293</span>
-                </figcaption>
-              </figure>
+          </details>
+          <details class="toc-chapter">
+            <summary class="toc-chapter__head"><span>Chương IX. Tam giác đồng dạng</span><span class="toc-chapter__meta">5 bài</span></summary>
+            <div class="toc-lessons">
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 33. Hai tam giác đồng dạng</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 34. Ba trường hợp đồng dạng của hai tam giác</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 35. Định lí Pythagore và ứng dụng</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 36. Các trường hợp đồng dạng của tam giác vuông</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 37. Hình đồng dạng</span><span class="toc-chapter__meta"></span></div>
             </div>
-          </div>
-
-          
-          <div id="quy-dinh" class="product-tab-panel panel-benefits">
-            <span class="eyebrow">Giá trị đi kèm ấn phẩm</span>
-            <h2 class="heading-subsection" style="margin-top: 8px; margin-bottom: 24px;">Quyền lợi học tập dành cho độc giả sở hữu sách</h2>
-
-            <div class="experience-steps">
-              <div class="roadmap-panel roadmap-panel--burgundy">
-                <h3 style="font-family: var(--font-serif); font-size: 1.2rem;">Tra cứu 1.064 lời giải chi tiết theo mã ID</h3>
-                <p style="color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.7;">
-                  Mỗi đề tự luyện và từng câu hỏi đều có mã ID định danh. Học sinh có thể xem gợi ý tư duy trước khi mở đáp án và lời giải từng bước kèm mục phân tích các sai lầm thường gặp.
-                </p>
-              </div>
-
-              <div class="roadmap-panel roadmap-panel--burgundy">
-                <h3 style="font-family: var(--font-serif); font-size: 1.2rem;">Phiếu nhập đáp án &amp; chấm điểm trực tuyến</h3>
-                <p style="color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.7;">
-                  Hỗ trợ nhập nhanh đáp án làm trên giấy cho cả 3 phần (18 câu A/B/C/D, 4 câu Đúng/Sai 16 ý, 6 câu trả lời ngắn) để nhận điểm quy đổi thang 10 và lọc riêng những câu làm sai để ôn lại.
-                </p>
-              </div>
-
-              <div class="roadmap-panel roadmap-panel--burgundy">
-                <h3 style="font-family: var(--font-serif); font-size: 1.2rem;">Lưu tiến độ trong Tủ sách điện tử cá nhân</h3>
-                <p style="color: var(--color-text-secondary); font-size: 0.9375rem; line-height: 1.7;">
-                  Quản lý danh sách đề đã hoàn thành, đánh dấu các câu vận dụng cao cần xem lại và đọc trực tuyến bản Ebook sắc nét trên máy tính, máy tính bảng hoặc điện thoại.
-                </p>
-              </div>
+          </details>
+          <details class="toc-chapter">
+            <summary class="toc-chapter__head"><span>Chương X. Một số hình khối trong thực tiễn</span><span class="toc-chapter__meta">2 bài</span></summary>
+            <div class="toc-lessons">
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 38. Hình chóp tam giác đều</span><span class="toc-chapter__meta"></span></div>
+              <div class="toc-lesson-row"><span class="toc-lesson-row__name">Bài 39. Hình chóp tứ giác đều</span><span class="toc-chapter__meta"></span></div>
             </div>
-          </div>
+          </details>
+        </div>
 
-          
-          <div class="product-tab-panel panel-activation">
-            <div style="max-width: 820px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 36px;">
-              <span class="eyebrow">Mở khóa học liệu trực tuyến</span>
-              <h2 class="heading-subsection" style="margin-top: 10px;">Ba bước kích hoạt sách trên FLYDO BOOKS</h2>
-              <ol style="margin-top: 24px; display: grid; gap: 20px;">
-                <li style="display:flex; gap: 16px; align-items:flex-start;">
-                  <span class="badge badge--foundation tabular-nums">01</span>
-                  <div>
-                    <strong style="display:block; margin-bottom: 4px;">Đăng nhập tài khoản học sinh</strong>
-                    <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Đăng ký hoặc đăng nhập vào tài khoản cá nhân của bạn trên FLYDO BOOKS để hệ thống gắn quyền sở hữu sách vĩnh viễn theo tài khoản.</p>
-                  </div>
-                </li>
-                <li style="display:flex; gap: 16px; align-items:flex-start;">
-                  <span class="badge badge--foundation tabular-nums">02</span>
-                  <div>
-                    <strong style="display:block; margin-bottom: 4px;">Lấy mã kích hoạt ở mặt trong bìa sách</strong>
-                    <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Với Sách giấy, tìm <code class="tabular-nums" style="background: var(--color-ivory); padding: 2px 6px; border-radius: 4px;">mã kích hoạt</code> ở mặt trong bìa sách. (Với Ebook, nhà sách cấp mã sau khi xác nhận).</p>
-                  </div>
-                </li>
-                <li style="display:flex; gap: 16px; align-items:flex-start;">
-                  <span class="badge badge--foundation tabular-nums">03</span>
-                  <div>
-                    <strong style="display:block; margin-bottom: 4px;">Nhập mã tại trang Kích hoạt sách</strong>
-                    <p style="color: var(--color-text-secondary); font-size: 0.9375rem;">Truy cập trang <a href="activation.html" style="color: var(--color-burgundy); font-weight: 600; text-decoration: underline;">Kích hoạt sách</a>, nhập mã và bắt đầu tra cứu ID, chấm điểm 38 đề tự luyện ngay lập tức.</p>
-                  </div>
-                </li>
-              </ol>
-            </div>
-          </div>
+        <div class="tab-panel tab-panel--benefits">
+          <p style="color: var(--color-text-secondary); line-height: 1.75;">
+            Với <strong style="color: var(--color-text-primary);">Sách giấy</strong>, mã kích hoạt được in ở mặt trong bìa trước. Bạn mở trang <a href="activation.html" class="btn--text">Kích hoạt sách</a>, nhập mã để đưa cuốn sách vào Tủ sách. Với <strong style="color: var(--color-text-primary);">Ebook</strong>, bạn sẽ nhận hướng dẫn kích hoạt khi đơn hàng được xác nhận.
+          </p>
+        </div>
 
-          
-          <div class="product-tab-panel panel-faq">
-            <div style="max-width: 820px;">
-              <div class="faq-list">
-                <details class="faq-item" open>
-                  <summary class="faq-item__question">
-                    <span>Mua Sách giấy có được sử dụng hệ thống tra cứu lời giải và chấm điểm trực tuyến không?</span>
-                    <span class="faq-item__icon" aria-hidden="true">+</span>
-                  </summary>
-                  <div class="faq-item__answer">
-                    Có. Mỗi cuốn Sách giấy đều đi kèm mã kích hoạt riêng để mở khóa đầy đủ quyền tra cứu lời giải chi tiết theo mã ID và phiếu chấm điểm trực tuyến cho toàn bộ 38 đề tự luyện trong sách.
-                  </div>
-                </details>
-
-                <details class="faq-item">
-                  <summary class="faq-item__question">
-                    <span>Cuốn sách này phù hợp với học sinh học bộ sách giáo khoa nào?</span>
-                    <span class="faq-item__icon" aria-hidden="true">+</span>
-                  </summary>
-                  <div class="faq-item__answer">
-                    Sách được biên soạn theo chương trình GDPT 2018 và bám sát tiến trình bài học từ Bài 21 đến Bài 39 của bộ sách <em>Kết nối tri thức với cuộc sống</em>; học sinh các bộ SGK khác vẫn có thể sử dụng hiệu quả theo từng chuyên đề tương ứng (Phân thức đại số, Phương trình &amp; Hàm số bậc nhất, Xác suất, Tam giác đồng dạng, Hình chóp đều).
-                  </div>
-                </details>
-
-                <details class="faq-item">
-                  <summary class="faq-item__question">
-                    <span>Phiên bản Ebook có cho phép tải file PDF rời về máy không?</span>
-                    <span class="faq-item__icon" aria-hidden="true">+</span>
-                  </summary>
-                  <div class="faq-item__answer">
-                    Để đồng bộ tiến độ đọc, trang đánh dấu và tính năng tra cứu nhanh lời giải ID ngay cạnh trang sách, Ebook được đọc trực tiếp trên Trình đọc chuyên dụng trong mục <em>Sách của tôi</em> trên website FLYDO BOOKS.
-                  </div>
-                </details>
-              </div>
+        <div class="tab-panel tab-panel--author">
+          <div class="author-inline">
+            <span class="author-monogram" aria-hidden="true">ĐV</span>
+            <div>
+              <h2 class="heading-subsection">Đặng Đức Việt</h2>
+              <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-top: 2px;">Sinh viên ngành Hệ thống thông tin, Đại học Kinh tế Quốc dân</p>
+              <p style="margin-top: 10px; color: var(--color-text-secondary); line-height: 1.7;">
+                Biên soạn hệ thống sách FLYDO với định hướng giúp học sinh học Toán có hệ thống, hiểu bản chất và phát triển năng lực tự học.
+              </p>
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
-<div id="doc-thu" class="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title">
+
+<div id="doc-thu" class="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-title">
     <div class="sample-modal__dialog">
       <div class="sample-modal__header">
-        <div>
-          <span class="badge badge--foundation">Đọc thử ấn phẩm</span>
-          <strong id="sample-modal-title" style="margin-left: 10px; font-size: 0.9375rem;">FOUNDATION – Toán 8 – Tập 2 (4 trang mẫu)</strong>
-        </div>
-        <a href="#main-content" class="btn btn--sm btn--secondary" aria-label="Đóng cửa sổ đọc thử">Đóng cửa sổ</a>
+        <strong id="sample-title" style="font-family: var(--font-serif); font-size: var(--text-lg);">Đọc thử · FOUNDATION – Toán 8 – Tập 2</strong>
+        <a href="#top" class="btn btn--sm btn--secondary">Đóng</a>
       </div>
       <div class="sample-modal__body">
-        <figure class="sample-modal__page">
-          <img src="assets/books/foundation-toan8-t2-page-mucluc.png" alt="Trang Mục lục sách FOUNDATION Toán 8 Tập 2" loading="lazy">
-        </figure>
-        <figure class="sample-modal__page">
-          <img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt="Trang Kiến thức nền tảng Bài 21 Phân thức đại số" loading="lazy">
-        </figure>
-        <figure class="sample-modal__page">
-          <img src="assets/books/foundation-toan8-t2-page-detuluyen-b21.png" alt="Trang Đề tự luyện số 1 Bài 21 Phân thức đại số" loading="lazy">
-        </figure>
-        <figure class="sample-modal__page">
-          <img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="Trang Bài 39 Hình chóp tứ giác đều" loading="lazy">
-        </figure>
+        <figure class="sample-modal__page"><img src="assets/books/foundation-toan8-t2-page-mucluc.png" alt="Mục lục sách" loading="lazy"></figure>
+        <figure class="sample-modal__page"><img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt="Trang lý thuyết Bài 21" loading="lazy"></figure>
+        <figure class="sample-modal__page"><img src="assets/books/foundation-toan8-t2-page-detuluyen-b21.png" alt="Trang đề tự luyện Bài 21" loading="lazy"></figure>
+        <figure class="sample-modal__page"><img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="Trang Bài 39 Hình chóp tứ giác đều" loading="lazy"></figure>
       </div>
     </div>
   </div>
 
-<footer class="site-footer"><div class="container"><div class="site-footer__grid">
-<div><a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
-        <span class="brand-wordmark__flydo">FLYDO</span>
-        <span class="brand-wordmark__books">BOOKS</span>
-      </a><p class="site-footer__slogan">“Từ nền tảng đến làm chủ kiến thức.”</p></div>
-<div><h2 class="site-footer__heading">Khám phá</h2><ul class="site-footer__list"><li><a class="site-footer__link" href="product.html">FOUNDATION – Toán 8 – Tập 2</a></li><li><a class="site-footer__link" href="catalog.html">Danh mục sách</a></li><li><a class="site-footer__link" href="library.html">Tủ sách</a></li></ul></div>
-<div><h2 class="site-footer__heading">Học tập</h2><ul class="site-footer__list"><li><a class="site-footer__link" href="lookup.html">Tra cứu ID</a></li><li><a class="site-footer__link" href="activation.html">Kích hoạt sách</a></li><li><a class="site-footer__link" href="index.html#doc-thu">Đề tự luyện mẫu</a></li></ul></div>
-<div><h2 class="site-footer__heading">Liên hệ</h2><ul class="site-footer__list"><li><a href="tel:0965193026" class="site-footer__link">0965 193 026</a></li><li>Facebook: Dang Duc Viet</li></ul></div></div>
-<div class="site-footer__bottom">© FLYDO BOOKS · Tác giả Đặng Đức Việt.</div></div></footer>
-<nav class="mobile-bottom-nav" aria-label="Điều hướng di động"><a class="mobile-bottom-nav__item" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Trang chủ</a><a class="mobile-bottom-nav__item" href="library.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tủ sách</a><a class="mobile-bottom-nav__item" href="lookup.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg>Tra cứu</a><a class="mobile-bottom-nav__item" href="#tai-khoan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 1 1 16 0"/></svg>Tài khoản</a></nav>
-<section class="mobile-account-sheet" id="tai-khoan" aria-label="Tài khoản"><div class="mobile-account-sheet__panel"><div class="mobile-account-sheet__head"><div><b>Tài khoản FLYDO</b><p class="mobile-status">Khách chưa đăng nhập</p></div><a href="#" class="btn btn--sm btn--secondary">Đóng</a></div><div class="mobile-account-sheet__list"><a class="mobile-account-sheet__item" href="login.html">Đăng nhập</a><a class="mobile-account-sheet__item" href="register.html">Đăng ký</a><a class="mobile-account-sheet__item" href="activation.html">Kích hoạt sách bằng mã</a><a class="mobile-account-sheet__item" href="library.html">Mở Tủ sách</a><a class="mobile-account-sheet__item" href="tel:0965193026">Hỗ trợ 0965 193 026</a></div></div></section>
+  <!-- FOOTER -->
+  
+<footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a href="index.html" class="brand-wordmark">
+            <span class="brand-wordmark__flydo">FLYDO</span>
+            <span class="brand-wordmark__books">BOOKS</span>
+          </a>
+          <p class="site-footer__slogan">“Từ nền tảng đến làm chủ kiến thức.”</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Khám phá</h3>
+          <ul class="site-footer__list">
+            <li><a href="product.html" class="site-footer__link">FOUNDATION – Toán 8 – Tập 2</a></li>
+            <li><a href="catalog.html" class="site-footer__link">Danh mục sách</a></li>
+            <li><a href="library.html" class="site-footer__link">Tủ sách</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Học tập</h3>
+          <ul class="site-footer__list">
+            <li><a href="lookup.html" class="site-footer__link">Tra cứu ID</a></li>
+            <li><a href="activation.html" class="site-footer__link">Kích hoạt sách</a></li>
+            <li><a href="index.html#doc-thu" class="site-footer__link">Đề tự luyện mẫu</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Liên hệ</h3>
+          <ul class="site-footer__list">
+            <li><a href="tel:0965193026" class="site-footer__link tabular-nums">0965 193 026</a></li>
+            <li><span class="site-footer__link">Facebook: Dang Duc Viet</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© FLYDO BOOKS · Tác giả Đặng Đức Việt.</p>
+      </div>
+    </div>
+  </footer>
+<nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
+    <a href="index.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Trang chủ</span>
+    </a>
+    <a href="library.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Tủ sách</span>
+    </a>
+    <a href="lookup.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Tra cứu</span>
+    </a>
+    <a href="login.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Tài khoản</span>
+    </a>
+  </nav>
 </body></html>

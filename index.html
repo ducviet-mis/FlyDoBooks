@@ -3,66 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trang chủ · FLYDO BOOKS</title>
-  <meta name="description" content="FLYDO BOOKS — Hệ thống sách tham khảo Toán THCS & THPT, Ebook và nền tảng tra cứu lời giải chi tiết theo mã ID đồng hành cùng học sinh tự học.">
+  <title>FOUNDATION Toán 8 – Tập 2 · FLYDO BOOKS</title>
+  <meta name="description" content="FLYDO BOOKS · FOUNDATION Toán 8 – Tập 2. Tra cứu lời giải và tự chấm điểm theo mã ID.">
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-  <link rel="stylesheet" href="css/v3/variables.css">
-  <link rel="stylesheet" href="css/v3/global.css">
-  <link rel="stylesheet" href="css/v3/components.css">
-  <link rel="stylesheet" href="css/v3/responsive.css">
+  <link rel="stylesheet" href="css/v4/variables.css">
+  <link rel="stylesheet" href="css/v4/global.css">
+  <link rel="stylesheet" href="css/v4/components.css">
+  <link rel="stylesheet" href="css/v4/responsive.css">
 <link rel="stylesheet" href="css/study.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
 <script defer src="app.js"></script>
-<link rel="stylesheet" href="css/v3/bridge.css">
+
+<link rel="stylesheet" href="css/v4/live.css">
 </head>
 
-<body>
-<a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
-<header class="site-header"><div class="container site-header__inner"><a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
+<body id="top" data-page="index"><a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+<header class="site-header" data-component="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
         <span class="brand-wordmark__flydo">FLYDO</span>
         <span class="brand-wordmark__books">BOOKS</span>
       </a>
-<nav class="primary-nav" aria-label="Điều hướng chính"><a href="catalog.html" class="primary-nav__link">Khám phá</a><a href="lookup.html" class="primary-nav__link">Tra cứu ID</a><a href="activation.html" class="primary-nav__link">Kích hoạt sách</a></nav>
-<div class="header-actions"><a class="mobile-header-activate" href="activation.html">Kích hoạt</a><a href="cart.html" class="icon-btn" aria-label="Giỏ hàng">
+
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="primary-nav__link primary-nav__link--active" aria-current="page">Khám phá</a>
+        <a href="lookup.html" class="primary-nav__link">Tra cứu ID</a>
+        <a href="activation.html" class="primary-nav__link">Kích hoạt sách</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="activation.html" class="mobile-header-activate">Kích hoạt</a>
+
+        <a href="cart.html" class="icon-btn" aria-label="Đơn hàng và thanh toán" data-slot="cart-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
             <line x1="3" y1="6" x2="21" y2="6"/>
             <path d="M16 10a4 4 0 0 1-8 0"/>
           </svg>
         </a>
-<details class="account-dropdown"><summary class="user-avatar-trigger" aria-label="Tài khoản"><span class="user-avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 1 1 16 0"/></svg></span><span class="user-avatar-name">Đăng nhập</span></summary>
-<div class="account-popover"><div class="account-popover__header"><b class="account-popover__title">Tài khoản FLYDO</b><p class="account-popover__sub">Khách chưa đăng nhập</p></div><a class="account-popover__link" href="login.html">Đăng nhập</a><a class="account-popover__link" href="register.html">Đăng ký</a><a class="account-popover__link" href="activation.html">Kích hoạt sách bằng mã</a><a class="account-popover__link" href="library.html">Mở Tủ sách</a><a class="account-popover__link" href="tel:0965193026">Hỗ trợ 0965 193 026</a></div></details>
-</div></div></header><p id="notice" role="alert"></p>
-<main id="main-content"><section class="hero"><div class="container hero__grid"><div class="hero__content">
-<span class="series-kicker">FLYDO FOUNDATION</span><h1 class="heading-hero hero__title">Toán 8 – Tập 2</h1><p class="hero__motto">Học chắc từng bài, vững vàng từng bước.</p>
-<div class="hero__facts"><span>38 đề tự luyện · 1.064 câu hỏi</span><span class="hero__price-inline">Từ 79.000đ</span></div><div class="hero__actions"><a class="btn btn--lg btn--primary" href="product.html">Khám phá sách</a><a class="btn btn--lg btn--secondary" href="#doc-thu">Đọc thử</a></div></div>
-<div class="hero__visual">
-          
+
+        <a href="login.html" class="btn btn--sm btn--secondary header-desktop-only" data-action="login">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+<p id="notice" role="alert"></p>
+<main id="main-content">
+    <!-- SECTION 1: HERO VÀ SẢN PHẨM CHÍNH -->
+    <section class="hero" aria-labelledby="hero-title" data-region="hero-featured-book">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="series-kicker">FLYDO FOUNDATION</span>
+          <h1 id="hero-title" class="heading-hero hero__title" data-field="book-title">Toán 8 – Tập 2</h1>
+          <p class="hero__motto">Học chắc từng bài, vững vàng từng bước.</p>
+
+          <p class="hero__facts">
+            <span data-field="book-stats">38 đề tự luyện · 1.064 câu hỏi</span>
+            <span class="hero__price-inline" data-field="price-from">Từ 79.000đ</span>
+          </p>
+
+          <div class="hero__actions">
+            <a href="product.html" class="btn btn--lg btn--primary">Khám phá sách</a>
+            <a href="#doc-thu" class="btn btn--lg btn--secondary">Đọc thử</a>
+          </div>
+        </div>
+
+        <div class="hero__visual">
           <div class="hero__geometry" aria-hidden="true">
-            <svg viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="260" cy="260" r="224" stroke="#700D21" stroke-opacity="0.1" stroke-width="1"/>
-              <circle cx="260" cy="260" r="168" stroke="#700D21" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 6"/>
-              <line x1="16" y1="260" x2="504" y2="260" stroke="#242220" stroke-opacity="0.06" stroke-width="1"/>
-              <line x1="260" y1="16" x2="260" y2="504" stroke="#242220" stroke-opacity="0.06" stroke-width="1"/>
-              
-              <polygon points="260,48 76,374 238,434 444,352" stroke="#700D21" stroke-opacity="0.13" stroke-width="1"/>
-              <line x1="260" y1="48" x2="238" y2="434" stroke="#700D21" stroke-opacity="0.1" stroke-width="1"/>
-              <line x1="76" y1="374" x2="444" y2="352" stroke="#700D21" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="3 5"/>
-              <line x1="260" y1="48" x2="253" y2="380" stroke="#242220" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="2 4"/>
-              <circle cx="260" cy="48" r="3" fill="#700D21" fill-opacity="0.24"/>
-              <circle cx="76" cy="374" r="2.5" fill="#700D21" fill-opacity="0.2"/>
-              <circle cx="444" cy="352" r="2.5" fill="#700D21" fill-opacity="0.2"/>
-              <circle cx="238" cy="434" r="2.5" fill="#700D21" fill-opacity="0.2"/>
+            <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="200" cy="200" r="172" stroke="#700D21" stroke-opacity="0.08" stroke-width="1"/>
+              <line x1="20" y1="200" x2="380" y2="200" stroke="#242220" stroke-opacity="0.05" stroke-width="1"/>
+              <line x1="200" y1="20" x2="200" y2="380" stroke="#242220" stroke-opacity="0.05" stroke-width="1"/>
+              <polygon points="200,38 64,290 186,336 340,274" stroke="#700D21" stroke-opacity="0.1" stroke-width="1"/>
             </svg>
           </div>
 
-          <div class="book-stage" role="img" aria-label="Mockup 3D sách FOUNDATION Toán 8 Tập 2 của tác giả Đặng Đức Việt">
+          <div class="book-stage" role="img" aria-label="Mockup 3D sách FOUNDATION Toán 8 Tập 2">
             <div class="book-3d">
               <div class="book-3d__front">
-                <img src="assets/books/foundation-toan8-t2-front.png" alt="Bìa trước sách FOUNDATION Toán 8 Tập 2 - Đặng Đức Việt" width="1082" height="1620">
+                <img src="assets/books/foundation-toan8-t2-front.png" alt="Bìa trước FOUNDATION Toán 8 Tập 2" width="1082" height="1620">
               </div>
               <div class="book-3d__spine">
                 <img src="assets/books/foundation-toan8-t2-spine.png" alt="" aria-hidden="true" width="105" height="1620">
@@ -75,42 +96,221 @@
             </div>
             <div class="book-stage__shadow" aria-hidden="true"></div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          </div></div></section>
-<section class="quick-tools"><div class="container"><div class="quick-tools__inner"><h2 class="heading-section">Bạn đã có sách?</h2><div class="quick-tools__form"><form class="id-search-form" action="lookup.html" method="get"><label class="id-search-form__field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg><input class="id-search-form__input" name="id" type="text" required inputmode="numeric" maxlength="6" pattern="[0-9]{4}([0-9]{2})?" title="Mã đề gồm 4 chữ số hoặc mã câu gồm 6 chữ số" aria-label="Nhập mã ID đề hoặc câu hỏi" placeholder="Nhập mã ID đề hoặc câu hỏi"></label><button type="submit" class="btn btn--primary id-search-form__btn">Tra cứu</button></form>
-<div class="id-examples"><a class="id-chip" href="lookup.html?id=8211">8211 – Đề tự luyện</a><a class="id-chip" href="lookup.html?id=821118">821118 – Câu hỏi</a></div></div><div class="quick-tools__secondary"><a href="activation.html" class="inline-link">Kích hoạt sách</a><a href="library.html" class="inline-link">Mở tủ sách</a></div></div></div></section>
-<section class="section"><div class="container"><h2 class="heading-section">Hai dòng sách FLYDO</h2><div class="series-grid">
-<article class="series-card series-card--foundation"><div><h3 class="series-card__title">FOUNDATION</h3><p class="series-card__motto">Học chắc từng bài.</p><p class="series-card__desc">Kiến thức trọng tâm và bài tập theo từng bài học.</p></div><div class="series-card__footer"><a class="inline-link" href="product.html">Khám phá →</a></div></article>
-<article class="series-card series-card--mastery"><div><h3 class="series-card__title">MASTERY</h3><p class="series-card__motto">Làm chủ từng đề.</p><p class="series-card__desc">Luyện đề tổng hợp và chuẩn bị cho các kỳ thi.</p></div><div class="series-card__footer">Sắp ra mắt</div></article></div></div></section>
-<section class="section section--white"><div class="container faq-narrow"><h2 class="heading-section">Câu hỏi thường gặp</h2><div class="faq-list"><details class="faq-item"><summary class="faq-item__question">Sách giấy và Ebook khác nhau như thế nào?<span class="faq-item__icon" aria-hidden="true">+</span></summary><p class="faq-item__answer">Cả hai phiên bản đều hỗ trợ tra cứu lời giải sau khi kích hoạt. Sách giấy được giao tận nơi. Ebook được đọc trong Tủ sách khi bản PDF đã sẵn sàng.</p></details>
-<details class="faq-item"><summary class="faq-item__question">Tìm mã kích hoạt ở đâu?<span class="faq-item__icon" aria-hidden="true">+</span></summary><p class="faq-item__answer">Với sách giấy, hãy kiểm tra mặt trong bìa. Nếu mua Ebook, bạn có thể liên hệ FlyDo Books để nhận mã sau khi đơn hàng được xác nhận.</p></details>
-<details class="faq-item"><summary class="faq-item__question">Cách xem lời giải chi tiết bằng mã ID?<span class="faq-item__icon" aria-hidden="true">+</span></summary><p class="faq-item__answer">Vào mục Tra cứu ID rồi nhập mã 4 chữ số (mở cả đề) hoặc 6 chữ số (mở thẳng câu hỏi) in trên trang sách.</p></details>
-<details class="faq-item"><summary class="faq-item__question">Có đọc và tra cứu trên điện thoại được không?<span class="faq-item__icon" aria-hidden="true">+</span></summary><p class="faq-item__answer">Có. Dùng thanh điều hướng cuối màn hình để mở Tủ sách hoặc tra cứu ID ngay trên điện thoại.</p></details></div></div></section></main>
-<div id="doc-thu" class="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title">
+    <!-- SECTION 2: KHU VỰC DÀNH CHO NGƯỜI ĐÃ CÓ SÁCH (Phân biệt rõ Tra cứu ID vs Kích hoạt) -->
+    <section class="quick-tools" aria-labelledby="quick-tools-title" data-region="quick-study-tools">
+      <div class="container">
+        <div class="quick-tools__inner">
+          <h2 id="quick-tools-title" class="heading-section">Bạn đã có sách?</h2>
+          <p style="margin-top: 8px; font-size: var(--text-sm); color: var(--color-text-secondary);">
+            Tra cứu đáp án và lời giải ngay bằng mã ID in trên đề tự luyện.
+          </p>
+
+          <form class="id-search-form quick-tools__form" action="lookup.html" method="get" role="search" data-form="id-lookup">
+            <div class="id-search-form__field">
+              <label for="home-id-input" class="sr-only">Nhập mã ID đề hoặc câu hỏi</label>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                type="search"
+                id="home-id-input"
+                name="id" required maxlength="6" pattern="[0-9]{4}([0-9]{2})?" title="Nhập 4 hoặc 6 chữ số"
+                class="id-search-form__input"
+                placeholder="Nhập mã ID đề (8211) hoặc ID câu (821118)"
+                inputmode="numeric"
+                autocomplete="off"
+                data-input="lookup-id"
+              >
+            </div>
+            <button type="submit" class="btn btn--primary id-search-form__btn">Tra cứu</button>
+          </form>
+
+          <div class="id-examples">
+            <span><a href="exam.html?id=8211" class="id-chip">8211</a> Đề tự luyện</span>
+            <span><a href="solution.html?id=821118" class="id-chip">821118</a> Một câu hỏi</span>
+            <a href="lookup.html#tim-theo-bai-hoc" class="btn--text">Tìm theo bài học →</a>
+          </div>
+
+          <!-- Phân tách trực quan 2 tác vụ khác nhau: Kích hoạt sách mới vs Mở Tủ sách -->
+          <div class="quick-tools__split-links">
+            <a href="activation.html" class="quick-action-tile">
+              <div>
+                <strong>Kích hoạt sách mới mua</strong>
+                <span>Nhập mã ở mặt trong bìa sách giấy</span>
+              </div>
+              <span aria-hidden="true" style="color: var(--color-burgundy); font-weight: 600;">→</span>
+            </a>
+
+            <a href="library.html" class="quick-action-tile">
+              <div>
+                <strong>Mở Tủ sách của bạn</strong>
+                <span>Mở mục lục và làm lại câu sai</span>
+              </div>
+              <span aria-hidden="true" style="color: var(--color-burgundy); font-weight: 600;">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: HAI DÒNG SÁCH -->
+    <section class="section" aria-labelledby="series-title">
+      <div class="container">
+        <h2 id="series-title" class="heading-section" style="margin-bottom: var(--space-8);">Hai dòng sách FLYDO</h2>
+
+        <div class="series-grid">
+          <article class="series-card series-card--foundation">
+            <div>
+              <h3 class="series-card__title">FOUNDATION</h3>
+              <p class="series-card__motto">Học chắc từng bài.</p>
+              <p class="series-card__desc">Kiến thức trọng tâm và bài tập theo từng bài học.</p>
+            </div>
+            <div class="series-card__footer">
+              <a href="product.html">Khám phá →</a>
+            </div>
+          </article>
+
+          <article class="series-card series-card--mastery">
+            <div>
+              <h3 class="series-card__title">MASTERY</h3>
+              <p class="series-card__motto">Làm chủ từng đề.</p>
+              <p class="series-card__desc">Luyện đề tổng hợp và chuẩn bị cho các kỳ thi.</p>
+            </div>
+            <div class="series-card__footer">Sắp ra mắt</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FAQ -->
+    <section class="section section--white" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="faq-narrow">
+          <h2 id="faq-title" class="heading-section">Câu hỏi thường gặp</h2>
+
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary class="faq-item__question">
+                <span>Sách giấy và Ebook khác nhau như thế nào?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-item__answer">
+                Nội dung và quyền tra cứu lời giải giống nhau. Sách giấy giao tận nơi kèm mã kích hoạt; Ebook được mở trong Tủ sách sau khi xác nhận đơn và có bản PDF.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                <span>Tìm mã kích hoạt ở đâu?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-item__answer">
+                Mã kích hoạt được in ở mặt trong bìa sách giấy.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                <span>Phân biệt mã kích hoạt và mã ID tra cứu?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-item__answer">
+                Mã kích hoạt dùng một lần để mở khóa sách vào Tủ sách; mã ID (4 số cho cả đề, 6 số cho từng câu) dùng để xem đáp án, chấm điểm và lời giải chi tiết.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-item__question">
+                <span>Có đọc sách và tra cứu trên điện thoại được không?</span>
+                <span class="faq-item__icon" aria-hidden="true">+</span>
+              </summary>
+              <div class="faq-item__answer">
+                Có. Toàn bộ giao diện đọc sách, chấm điểm và tra cứu ID được tối ưu cho thao tác một tay trên điện thoại.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<div id="doc-thu" class="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-title">
     <div class="sample-modal__dialog">
-      <div class="sample-modal__header"><strong id="sample-modal-title">Đọc thử · FOUNDATION – Toán 8 – Tập 2</strong><a class="btn btn--sm btn--secondary" href="#main-content">Đóng</a></div><div class="sample-modal__body">
-        <figure class="sample-modal__page">
-          <img src="assets/books/foundation-toan8-t2-page-mucluc.png" alt="Trang Mục lục sách FOUNDATION Toán 8 Tập 2" loading="lazy">
-        </figure>
-        <figure class="sample-modal__page">
-          <img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt="Trang Kiến thức nền tảng Bài 21 Phân thức đại số" loading="lazy">
-        </figure>
-        <figure class="sample-modal__page">
-          <img src="assets/books/foundation-toan8-t2-page-detuluyen-b21.png" alt="Trang Đề tự luyện số 1 Bài 21 Phân thức đại số" loading="lazy">
-        </figure>
+      <div class="sample-modal__header">
+        <strong id="sample-title" style="font-family: var(--font-serif); font-size: var(--text-lg);">Đọc thử · FOUNDATION – Toán 8 – Tập 2</strong>
+        <a href="#top" class="btn btn--sm btn--secondary">Đóng</a>
+      </div>
+      <div class="sample-modal__body">
+        <figure class="sample-modal__page"><img src="assets/books/foundation-toan8-t2-page-mucluc.png" alt="Mục lục sách" loading="lazy"></figure>
+        <figure class="sample-modal__page"><img src="assets/books/foundation-toan8-t2-page-lythuyet-b21.png" alt="Trang lý thuyết Bài 21" loading="lazy"></figure>
+        <figure class="sample-modal__page"><img src="assets/books/foundation-toan8-t2-page-detuluyen-b21.png" alt="Trang đề tự luyện Bài 21" loading="lazy"></figure>
+        <figure class="sample-modal__page"><img src="assets/books/foundation-toan8-t2-page-hinhchop-b39.png" alt="Trang Bài 39 Hình chóp tứ giác đều" loading="lazy"></figure>
       </div>
     </div>
   </div>
 
-<footer class="site-footer"><div class="container"><div class="site-footer__grid">
-<div><a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
-        <span class="brand-wordmark__flydo">FLYDO</span>
-        <span class="brand-wordmark__books">BOOKS</span>
-      </a><p class="site-footer__slogan">“Từ nền tảng đến làm chủ kiến thức.”</p></div>
-<div><h2 class="site-footer__heading">Khám phá</h2><ul class="site-footer__list"><li><a class="site-footer__link" href="product.html">FOUNDATION – Toán 8 – Tập 2</a></li><li><a class="site-footer__link" href="catalog.html">Danh mục sách</a></li><li><a class="site-footer__link" href="library.html">Tủ sách</a></li></ul></div>
-<div><h2 class="site-footer__heading">Học tập</h2><ul class="site-footer__list"><li><a class="site-footer__link" href="lookup.html">Tra cứu ID</a></li><li><a class="site-footer__link" href="activation.html">Kích hoạt sách</a></li><li><a class="site-footer__link" href="index.html#doc-thu">Đề tự luyện mẫu</a></li></ul></div>
-<div><h2 class="site-footer__heading">Liên hệ</h2><ul class="site-footer__list"><li><a href="tel:0965193026" class="site-footer__link">0965 193 026</a></li><li>Facebook: Dang Duc Viet</li></ul></div></div>
-<div class="site-footer__bottom">© FLYDO BOOKS · Tác giả Đặng Đức Việt.</div></div></footer>
-<nav class="mobile-bottom-nav" aria-label="Điều hướng di động"><a class="mobile-bottom-nav__item mobile-bottom-nav__item--active" aria-current="page" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 3l9 7v11h-6v-7H9v7H3Z"/></svg>Trang chủ</a><a class="mobile-bottom-nav__item" href="library.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Tủ sách</a><a class="mobile-bottom-nav__item" href="lookup.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6"/></svg>Tra cứu</a><a class="mobile-bottom-nav__item" href="#tai-khoan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 8 0 1 1 16 0"/></svg>Tài khoản</a></nav>
-<section class="mobile-account-sheet" id="tai-khoan" aria-label="Tài khoản"><div class="mobile-account-sheet__panel"><div class="mobile-account-sheet__head"><div><b>Tài khoản FLYDO</b><p class="mobile-status">Khách chưa đăng nhập</p></div><a href="#" class="btn btn--sm btn--secondary">Đóng</a></div><div class="mobile-account-sheet__list"><a class="mobile-account-sheet__item" href="login.html">Đăng nhập</a><a class="mobile-account-sheet__item" href="register.html">Đăng ký</a><a class="mobile-account-sheet__item" href="activation.html">Kích hoạt sách bằng mã</a><a class="mobile-account-sheet__item" href="library.html">Mở Tủ sách</a><a class="mobile-account-sheet__item" href="tel:0965193026">Hỗ trợ 0965 193 026</a></div></div></section>
+  <!-- FOOTER -->
+  
+<footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a href="index.html" class="brand-wordmark">
+            <span class="brand-wordmark__flydo">FLYDO</span>
+            <span class="brand-wordmark__books">BOOKS</span>
+          </a>
+          <p class="site-footer__slogan">“Từ nền tảng đến làm chủ kiến thức.”</p>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Khám phá</h3>
+          <ul class="site-footer__list">
+            <li><a href="product.html" class="site-footer__link">FOUNDATION – Toán 8 – Tập 2</a></li>
+            <li><a href="catalog.html" class="site-footer__link">Danh mục sách</a></li>
+            <li><a href="library.html" class="site-footer__link">Tủ sách</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Học tập</h3>
+          <ul class="site-footer__list">
+            <li><a href="lookup.html" class="site-footer__link">Tra cứu ID</a></li>
+            <li><a href="activation.html" class="site-footer__link">Kích hoạt sách</a></li>
+            <li><a href="index.html#doc-thu" class="site-footer__link">Đề tự luyện mẫu</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="site-footer__heading">Liên hệ</h3>
+          <ul class="site-footer__list">
+            <li><a href="tel:0965193026" class="site-footer__link tabular-nums">0965 193 026</a></li>
+            <li><span class="site-footer__link">Facebook: Dang Duc Viet</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>© FLYDO BOOKS · Tác giả Đặng Đức Việt.</p>
+      </div>
+    </div>
+  </footer>
+<nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
+    <a href="index.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Trang chủ</span>
+    </a>
+    <a href="library.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Tủ sách</span>
+    </a>
+    <a href="lookup.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Tra cứu</span>
+    </a>
+    <a href="login.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Tài khoản</span>
+    </a>
+  </nav>
 </body></html>

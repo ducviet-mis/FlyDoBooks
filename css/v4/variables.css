@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&display=swap');
+:root {
+  /* --- Color Palette (70% Warm Ivory · 20% White/Neutral · 10% Burgundy/Navy) --- */
+  --color-ivory: #FAF8F4;
+  --color-ivory-warm: #F4F0E8;
+  --color-ivory-deep: #EDE7DC;
+  --color-paper-flap: #FBF4EE;
+  --color-white: #FFFFFF;
+
+  /* Brand Primary — FLYDO FOUNDATION (Burgundy harmonized with actual book cover) */
+  --color-burgundy: #700D21;
+  --color-burgundy-dark: #520A18;
+  --color-burgundy-ink: #3B0711;
+  --color-burgundy-soft: #F7E8EB;
+  --color-burgundy-border: #E5C5CC;
+  --color-rose-cover: #F6D5DA;
+
+  /* Brand Secondary — FLYDO MASTERY (Academic Navy & Geometric Pastel Blue) */
+  --color-navy: #102A43;
+  --color-navy-dark: #0A1C2E;
+  --color-navy-soft: #ECF2F7;
+  --color-navy-border: #C5D6E5;
+  --color-pastel-blue: #BDD8E8;
+
+  /* Typography & Ink Neutrals */
+  --color-text-primary: #242220;
+  --color-text-secondary: #6E6A64; /* Tuned from #716D68 for >= 4.8:1 WCAG AA contrast on #FAF8F4 */
+  --color-text-muted: #716D68;
+  --color-text-on-dark: #FAF8F4;
+  --color-text-on-dark-muted: rgba(250, 248, 244, 0.78);
+
+  /* Hairlines & Borders */
+  --color-border: #E7E2DB;
+  --color-border-strong: #D3CCC2;
+  --color-border-subtle: #EFECE6;
+
+  /* Semantic Status Colors (prepared for Activation, Grading & Result pages) */
+  --color-success: #1F6A4A;
+  --color-success-bg: #EDF6F1;
+  --color-error: #A61C2E;
+  --color-error-bg: #FCF0F2;
+  --color-neutral-tag: #F0ECE5;
+
+  /* --- Typography Scale (2 Families Only) --- */
+  --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-md: 1.0625rem;    /* 17px */
+  --text-lg: 1.1875rem;    /* 19px */
+  --text-xl: 1.375rem;     /* 22px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: 2.25rem;     /* 36px */
+  --text-4xl: 2.875rem;    /* 46px */
+  --text-hero: clamp(2.375rem, 3.8vw, 3.5rem); /* 38px -> 56px */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.32;
+  --leading-normal: 1.65;
+  --leading-relaxed: 1.75;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.08em;
+  --tracking-eyebrow: 0.14em;
+
+  /* --- Layout & 8px Spacing System --- */
+  --container-max: 1240px;
+  --container-gutter: 40px;
+  --header-height: 72px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-28: 112px;
+
+  /* --- Restrained Editorial Radii (6-12px strictly) --- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* --- Natural Publishing Shadows (No heavy SaaS glow) --- */
+  --shadow-xs: 0 1px 2px rgba(36, 34, 32, 0.04);
+  --shadow-sm: 0 4px 14px rgba(36, 34, 32, 0.05);
+  --shadow-md: 0 12px 32px rgba(36, 34, 32, 0.07);
+  --shadow-book-flat: 0 18px 38px -10px rgba(36, 22, 24, 0.22), 0 4px 12px rgba(36, 22, 24, 0.1);
+  --shadow-popover: 0 16px 40px -8px rgba(36, 34, 32, 0.14), 0 2px 6px rgba(36, 34, 32, 0.06);
+
+  /* --- Motion Tokens --- */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-normal: 260ms;
+  --duration-slow: 520ms;
+}

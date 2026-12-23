@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thông tin tài khoản · FLYDO BOOKS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/v4/variables.css">
+  <link rel="stylesheet" href="css/v4/global.css">
+  <link rel="stylesheet" href="css/v4/components.css">
+  <link rel="stylesheet" href="css/v4/responsive.css">
+<link rel="stylesheet" href="css/study.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+<script defer src="app.js"></script>
+
+<link rel="stylesheet" href="css/v4/live.css">
+</head>
+
+<body id="top" data-page="account"><a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+<header class="site-header" data-component="header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand-wordmark" aria-label="FLYDO BOOKS - Trang chủ">
+        <span class="brand-wordmark__flydo">FLYDO</span>
+        <span class="brand-wordmark__books">BOOKS</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="primary-nav__link">Khám phá</a>
+        <a href="lookup.html" class="primary-nav__link">Tra cứu ID</a>
+        <a href="activation.html" class="primary-nav__link">Kích hoạt sách</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="activation.html" class="mobile-header-activate">Kích hoạt</a>
+
+        <a href="cart.html" class="icon-btn" aria-label="Đơn hàng và thanh toán" data-slot="cart-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </a>
+
+        <a href="login.html" class="btn btn--sm btn--secondary header-desktop-only" data-action="login">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+<p id="notice" role="alert"></p>
+<main id="main-content"><div class="study" id="workspace" aria-live="polite">Đang tải…</div></main>
+
+
+
+<nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
+    <a href="index.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Trang chủ</span>
+    </a>
+    <a href="library.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Tủ sách</span>
+    </a>
+    <a href="lookup.html" class="mobile-bottom-nav__item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Tra cứu</span>
+    </a>
+    <a href="login.html" class="mobile-bottom-nav__item mobile-bottom-nav__item--active" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Tài khoản</span>
+    </a>
+  </nav>
+</body></html>
