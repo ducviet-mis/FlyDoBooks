@@ -25,9 +25,10 @@ body{color:var(--ink);background:#fbf9f4}
 .hero{padding:clamp(38px,5vw,72px) 0;overflow:hidden;position:relative;background:radial-gradient(ellipse at 79% 50%,#f6dfd64d,transparent 50%),linear-gradient(115deg,#fffdf8,#f8f2e9);border:0}
 .hero .hero__grid{display:grid;grid-template-columns:1.06fr 1fr;gap:20px;align-items:center}
 .hero__content,.hero__visual{min-width:0;max-width:none}
-.hero .hero__title{font-size:clamp(44px,5vw,72px);line-height:1.2;letter-spacing:-.025em;margin:18px 0 0;font-weight:600}
-.hero__title em{color:var(--wine);font-weight:500;white-space:nowrap}
-.hero .hero__motto{font-family:var(--font-serif);font-size:clamp(18px,1.65vw,24px);margin-top:15px;font-weight:500;color:var(--ink)}
+.hero #hero-title,.hero #hero-title + .hero__motto{font-family:"Be Vietnam Pro",sans-serif}
+.hero .hero__title{font-size:clamp(40px,4.5vw,64px);line-height:1.24;letter-spacing:-.035em;margin:18px 0 0;font-weight:700}
+.hero__title em{color:var(--wine);font-style:normal;font-weight:inherit;white-space:nowrap}
+.hero .hero__motto{line-height:1.55;font-size:clamp(17px,1.45vw,21px);margin-top:15px;font-weight:500;color:var(--ink)}
 .hero__lead{max-width:490px;color:#525760;font-size:15px;line-height:1.85;margin:14px 0 24px}
 .numbers{display:flex;gap:0;margin:0;font-variant-numeric:tabular-nums}
 .numbers div{display:flex;flex-direction:column-reverse;line-height:1.2;padding:0 clamp(14px,2.3vw,32px);border-left:1px solid #dbcfbf}
@@ -210,7 +211,7 @@ body[data-page=lookup] .lookup-center{max-width:760px}
  .hero .hero__grid{grid-template-columns:1fr;text-align:center;gap:24px}
  .hero .hero__visual{grid-row:1;width:min(100%,340px);margin:auto}
  .hero .book-stage{--book-w:min(44vw,160px)}
- .hero .hero__title{font-size:clamp(34px,9.6vw,52px);margin-top:9px}
+ .hero .hero__title{font-size:clamp(29px,8.95vw,48px);margin-top:9px}
  .hero .hero__motto{margin-top:9px;font-size:clamp(16px,4vw,20px)}
  .hero__lead{display:none}
  .hero .folio:after{content:"";height:2px;width:32px;background:var(--brass)}
@@ -303,8 +304,10 @@ body:has(dialog.figure-viewer[open]){overflow:hidden}
 .figure-scroll img{display:block;max-width:none;max-height:none;height:auto}
 
 /* FLYDO editorial typography */
-.brand-wordmark__flydo{font-weight:750}
-.hero__title em{font-style:italic}
+.brand-wordmark__flydo,.brand-wordmark__books{font-family:"Be Vietnam Pro",sans-serif}
+.brand-wordmark__flydo{font-weight:700}
+.brand-wordmark__books{font-weight:500}
+
 .heading-section,.heading-hero,.study h1,.study h2{font-optical-sizing:auto;text-wrap:balance}
 .study .solution-sheet{font-size:1.0625rem;line-height:1.72}
 .id-search-form input,.numbers dd,.done-track b,.donut strong{font-variant-numeric:lining-nums tabular-nums}
