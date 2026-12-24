@@ -46,7 +46,7 @@ async function submitAuth(f,resend){
   return
  }
  const options={emailRedirectTo:confirmationURL}
- if(reg&&!resend&&f.elements.namedItem('name')?.value.trim())options.data={full_name:f.elements.namedItem('name').value.trim()}
+ if(reg&&!resend)options.data={full_name:cleanName(f.elements.namedItem('name').value)}
  say(resend?'Đang yêu cầu gửi lại thư…':reg?'Đang tạo tài khoản…':'Đang đăng nhập…')
  try{
   const result=resend?await db.auth.resend({type:'signup',email,options})
@@ -58,7 +58,7 @@ async function submitAuth(f,resend){
   waitUntil=Date.now()+60000
   f.elements.password.value=''
   say('Vui lòng kiểm tra Hộp thư đến và Thư rác. Mở liên kết xác nhận mới nhất, sau đó quay lại đăng nhập. Nếu đã xác nhận, bạn có thể đăng nhập ngay.')
-  if(reg){f.querySelector('button[type=submit]').hidden=true; f.elements.password.disabled=true}
+  if(reg){f.elements.confirm.value='';f.querySelector('button[type=submit]').hidden=true;f.querySelectorAll('.pf-field:not(:has([name=email]))').forEach(el=>el.hidden=true);f.elements.password.disabled=true}
  }catch(e){
   const limited=e.status===429||e.code==='over_email_send_rate_limit'
   if(limited&&sendsMail)waitUntil=Date.now()+60000
@@ -70,17 +70,238 @@ async function submitAuth(f,resend){
 function layout(){return $('#layout').innerHTML}
 function auth(){
  if(user)return account()
- show(layout())
+ show(authLayout(page))
  const form=$('#auth')
- form.elements.email.addEventListener('input',()=>{form.querySelector('button[type=submit]').hidden=false;form.elements.password.disabled=false;$('#notice').textContent=''})
+ form.elements.email.addEventListener('input',()=>{form.querySelector('button[type=submit]').hidden=false;form.elements.password.disabled=false;form.querySelectorAll('.pf-field').forEach(el=>el.hidden=false);$('#notice').textContent=''})
  form.parentElement.querySelector('a[href="register.html"],a[href="login.html"]').search=location.search
 }
-function account(){
- show('<section class="checkout-card">'+title('Tài khoản FLYDO',user.user_metadata?.full_name||'Tài khoản của bạn')+'<p>'+esc(user.email)+'</p>'+link('library.html','Tủ sách')+link('activation.html','Kích hoạt sách')+btn('password','Đổi mật khẩu')+btn('exit','Đăng xuất')+'</section>')
+// Account controls share the existing Supabase session.
+const profileIcons={
+ user:'M20 21v-2a8 6 0 0 0-16 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ mail:'M2 5h20v14H2z M2 6l10 7 10-7',
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+ eye:'M2 12Q12-3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ camera:'M3 7h4l2-3h6l2 3h4v13H3Z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ key:'M14 4h6v6l-7 7H9v4H3v-6L14 4Z M16 8h.1',
+ exit:'M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5'
+}
+function pi(key){
+ return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+profileIcons[key]+'"/></svg>'
+}
+function cleanName(s){return typeof s==='string'?s.trim().replace(/\s+/g,' ').normalize('NFC'):''}
+function profileName(){return cleanName(user.user_metadata?.full_name)}
+function initials(s){
+ const parts=cleanName(s).replace(/[^\p{L}\s]/gu,'').trim().split(/\s+/)
+ return (parts.length>1?parts[0][0]+parts.at(-1)[0]:parts[0].slice(0,2)).toLocaleUpperCase('vi')||'F'
+}
+function field(key,label,placeholder,auto,value='',extra=''){
+ const pass=key==='password'||key==='confirm',type=pass?'password':key==='email'?'email':'text'
+ return `<div class="pf-field"><label for="pf-${key}">${label}${extra}</label>
+ <div class="pf-input">${pi(pass?'lock':key==='email'?'mail':'user')}
+ <input id="pf-${key}" name="${key}" type="${type}" autocomplete="${auto}" required
+ ${key==='name'?'maxlength="80"':''} ${pass&&auto==='new-password'?'minlength="8"':''}
+ value="${esc(value)}" placeholder="${placeholder}" aria-describedby="err-${key}">
+ ${pass?'<button type="button" class="pf-eye" aria-label="Hiện mật khẩu" aria-pressed="false">'+pi('eye')+'</button>':''}</div>
+ <small role="alert" id="err-${key}"></small></div>`
+}
+function nameField(v){return field('name','Họ và tên','Nguyễn Minh Anh','name',v)}
+function newPasswords(reset=false){
+ return field('password',reset?'Mật khẩu mới':'Mật khẩu','Ít nhất 8 ký tự','new-password')+
+ field('confirm',reset?'Nhập lại mật khẩu mới':'Nhập lại mật khẩu','Nhập lại để xác nhận','new-password')
+}
+function issue(el){
+ const val=el.value
+ if(el.name==='name'&&val.length>80)return 'Họ và tên tối đa 80 ký tự.'
+ if(el.name==='name'&&!/\p{L}/u.test(cleanName(val)))return 'Vui lòng nhập họ và tên.'
+ if(el.name==='email'&&!el.validity.valid)return 'Nhập địa chỉ email hợp lệ.'
+ if(el.name==='password'&&!val)return 'Vui lòng nhập mật khẩu.'
+ if(el.name==='password'&&el.minLength===8&&val.length<8)return 'Mật khẩu cần ít nhất 8 ký tự.'
+ if(el.name==='confirm'&&(!val||val!==el.form.elements.password.value))return 'Hai mật khẩu chưa khớp. Hãy nhập lại.'
+ return ''
+}
+function checkField(el){
+ const msg=issue(el)
+ el.setAttribute('aria-invalid',String(!!msg))
+ $('#err-'+el.name).textContent=msg
+ return !msg
+}
+function checkForm(f,resend=false){
+ const fields=[...f.querySelectorAll(resend?'input[name=email]':'.pf-input input')].filter(el=>!el.disabled)
+ const invalid=fields.filter(el=>!checkField(el))
+ invalid[0]?.focus()
+ return !invalid.length
+}
+document.addEventListener('input',e=>{
+ const el=e.target
+ if(!el.matches('.pf-input input'))return
+ if(el.getAttribute('aria-invalid')==='true')checkField(el)
+ const c=el.form.elements.confirm
+ if(el.name==='password'&&c?.value)checkField(c)
+})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('.pf-eye')
+ if(!b)return
+ const input=b.previousElementSibling,visible=input.type==='password'
+ input.type=visible?'text':'password'
+ b.setAttribute('aria-pressed',String(visible))
+ b.setAttribute('aria-label',visible?'Ẩn mật khẩu':'Hiện mật khẩu')
+})
+function identityCard(title,subtitle,form,foot){
+ return `<section class="pf-auth"><img src="assets/brand/FLYDO-Books.svg" width="44" height="44" alt="">
+ <h1>${title}</h1><p>${subtitle}</p>${form}<div class="pf-foot">${foot}</div></section>`
+}
+function authLayout(mode){
+ const reg=mode==='register',forgot=mode==='forgot-password'
+ const heading=reg?'Tạo tài khoản':forgot?'Quên mật khẩu?':'Đăng nhập'
+ return identityCard(heading,reg?'Lưu sách và theo dõi tiến độ tự học của bạn.':forgot?'Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.':'Đăng nhập để tiếp tục học trong Tủ sách.',
+ `<form id="${forgot?'forgot':'auth'}" method="post" class="pf-form" novalidate>
+ ${reg?nameField(''):''}${field('email','Email','ban@example.com','email')}
+ ${forgot?'':reg?newPasswords():field('password','Mật khẩu','Nhập mật khẩu','current-password','','<a href="forgot-password.html">Quên mật khẩu?</a>')}
+ <button type="submit" class="btn btn--primary">${forgot?'Gửi liên kết':heading}</button>
+ ${forgot?'':'<button type="submit" name="resend" formnovalidate class="pf-link">Gửi lại thư xác nhận</button>'}</form>`,
+ forgot?'<a href="login.html">Quay lại đăng nhập</a>':reg?'Đã có tài khoản? <a href="login.html">Đăng nhập</a>':'Chưa có tài khoản? <a href="register.html">Đăng ký</a>')
 }
 function passwordForm(){
- show('<div class="auth-card"><h1 class="heading-section">Đặt mật khẩu mới</h1><form id="reset" class="form-stack" method="post"><label>Mật khẩu mới<input name="password" class="form-input" type="password" required minlength="8" autocomplete="new-password"></label><button class="btn btn--primary">Lưu mật khẩu</button></form></div>')
+ show(identityCard('Đặt mật khẩu mới','Dùng ít nhất 8 ký tự cho mật khẩu mới.',
+ '<form class="pf-form" novalidate id="reset" method="post">'+newPasswords(true)+'<button class="btn btn--primary">Lưu mật khẩu</button></form>',
+ '<a href="account.html">Quay lại tài khoản</a>'))
 }
+
+let portrait='',photoRevision=0
+const photos=()=>db.storage.from('flydo-avatars')
+const photoPath=()=>user.id+'/photo.jpg'
+function paintAvatar(el,url,name){
+ el.textContent=initials(name)
+ if(url){
+  const img=new Image()
+  img.alt=''
+  img.onerror=()=>{if(img.parentNode===el)el.textContent=initials(name)}
+  img.src=url
+  el.replaceChildren(img)
+ }
+}
+function navAvatar(){
+ document.querySelectorAll('.site-header a[href="account.html"][data-action="login"],.mobile-bottom-nav a[href="account.html"]').forEach(a=>{
+  const mobile=a.closest('.mobile-bottom-nav')
+  if(!mobile){a.classList.remove('btn','btn--sm','btn--primary');a.classList.add('pf-nav')}
+  a.setAttribute('aria-label','Tài khoản '+profileName())
+  a.innerHTML='<span class="pf-avatar" aria-hidden="true"></span><span></span>'
+  a.lastElementChild.textContent=mobile?'Tài khoản':profileName().split(' ').at(-1)||'Tài khoản'
+  paintAvatar(a.firstElementChild,portrait,profileName())
+ })
+}
+function setPortrait(blob){
+ if(portrait)URL.revokeObjectURL(portrait)
+ portrait=blob?URL.createObjectURL(blob):''
+ navAvatar()
+ const el=$('#pf-preview')
+ if(el&&!el.dataset.edited)paintAvatar(el,portrait,profileName())
+}
+async function loadPortrait(){
+ navAvatar()
+ const rev=photoRevision
+ try{
+  const {data,error}=await photos().list(user.id,{search:'photo.jpg',limit:1})
+  if(error)throw error
+  if(!data.some(f=>f.name==='photo.jpg'))return
+  const file=await photos().download(photoPath())
+  if(file.error)throw file.error
+  if(rev===photoRevision)setPortrait(file.data)
+ }catch{if($('#pf-status')&&rev===photoRevision)$('#pf-status').textContent='Chưa tải được ảnh đại diện. Hãy thử tải lại trang.'}
+}
+async function squarePhoto(file){
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5242880)throw Error()
+ const img=new Image(),url=URL.createObjectURL(file)
+ try{
+  img.src=url
+  await img.decode()
+  const canvas=document.createElement('canvas')
+  canvas.width=canvas.height=384
+  const ctx=canvas.getContext('2d'),s=Math.min(img.naturalWidth,img.naturalHeight)
+  ctx.fillStyle='#fff8eb';ctx.fillRect(0,0,384,384)
+  ctx.drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,384,384)
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.85))
+  if(!blob||blob.size>131072)throw Error()
+  return blob
+ }finally{URL.revokeObjectURL(url)}
+}
+function account(){
+ const name=profileName()
+ host.innerHTML=`<section class="pf-page"><span class="eyebrow">FLYDO Books</span><h1>Tài khoản của bạn</h1>
+ <div class="pf-grid"><form class="pf-panel pf-form" id="pf-edit" novalidate method="post">
+ <fieldset><div class="pf-person"><button type="button" class="pf-camera" aria-label="Chọn ảnh đại diện"><span id="pf-preview" class="pf-avatar"></span><i>${pi('camera')}</i></button>
+ <div><h2>Ảnh đại diện</h2><button type="button" class="pf-link" id="pf-pick">Chọn ảnh</button>
+ <button type="button" class="pf-link" id="pf-remove">Gỡ ảnh</button>
+ <input type="file" hidden accept="image/png,image/jpeg,image/webp" id="pf-file">
+ <p>JPG, PNG hoặc WebP · Tối đa 5 MB</p></div></div>
+ ${nameField(name)}
+ <div class="pf-field"><label for="pf-address">Email ${user.email_confirmed_at?'<span class="pf-badge">✓ Đã xác nhận</span>':''}</label>
+ <div class="pf-input pf-read">${pi('mail')}<input readonly type="email" id="pf-address" value="${esc(user.email)}"></div></div>
+ <div class="pf-actions"><button type="button" class="pf-link" id="pf-cancel">Hủy</button><button type="submit" class="btn btn--primary">Lưu thay đổi</button></div></fieldset>
+ <div id="pf-status" role="status"></div></form>
+ <aside class="pf-panel pf-menu"><h2>Truy cập nhanh</h2>
+ <a href="library.html">${pi('book')}Tủ sách</a>
+ <a href="activation.html">${pi('key')}Kích hoạt sách</a>
+ <button type="button" data-do="password">${pi('lock')}Đổi mật khẩu</button>
+ <button type="button" data-do="exit">${pi('exit')}Đăng xuất</button></aside></div></section>`
+ const f=$('#pf-edit'),preview=$('#pf-preview'),file=$('#pf-file'),msg=$('#pf-status'),input=f.elements.namedItem('name')
+ let pending,local='',busy=false
+ const reset=()=>{
+  if(local)URL.revokeObjectURL(local)
+  pending=undefined;local='';delete preview.dataset.edited
+  input.value=profileName();input.removeAttribute('aria-invalid');$('#err-name').textContent=''
+  msg.textContent='';paintAvatar(preview,portrait,input.value)
+ }
+ reset()
+ $('#pf-pick').onclick=$('.pf-camera').onclick=()=>file.click()
+ $('#pf-cancel').onclick=reset
+ $('#pf-remove').onclick=()=>{
+  if(local)URL.revokeObjectURL(local)
+  pending=null;local='';preview.dataset.edited='1'
+  paintAvatar(preview,'',input.value)
+  msg.textContent='Chọn Lưu thay đổi để gỡ ảnh.'
+ }
+ input.oninput=()=>{if(!preview.querySelector('img'))paintAvatar(preview,'',input.value)}
+ const lock=v=>{busy=v;f.querySelector('fieldset').disabled=v}
+ file.onchange=async()=>{
+  const chosen=file.files[0]
+  if(!chosen)return
+  lock(true)
+  try{
+   const blob=await squarePhoto(chosen)
+   if(local)URL.revokeObjectURL(local)
+   pending=blob;local=URL.createObjectURL(blob);preview.dataset.edited='1'
+   paintAvatar(preview,local,input.value);msg.textContent='Ảnh xem trước. Chọn Lưu thay đổi để cập nhật.'
+  }catch{msg.textContent='Không đọc được ảnh. Hãy chọn JPG, PNG hoặc WebP tối đa 5 MB.'}
+  finally{file.value='';lock(false)}
+ }
+ f.onsubmit=async e=>{
+  e.preventDefault()
+  if(busy||!checkField(input))return
+  const next=cleanName(input.value)
+  if(next===profileName()&&pending===undefined){msg.textContent='Chưa có thay đổi.';return}
+  lock(true);msg.textContent='Đang lưu…'
+  let renamed=false
+  try{
+   if(next!==profileName()){
+    const r=await db.auth.updateUser({data:{full_name:next}})
+    if(r.error)throw r.error
+    user=r.data.user;renamed=true;navAvatar()
+   }
+   if(pending!==undefined){
+    ++photoRevision
+    const path=photoPath()
+    const r=pending?await photos().upload(path,pending,{upsert:true,cacheControl:'0',contentType:'image/jpeg'}):await photos().remove([path])
+    if(r.error)throw r.error
+    setPortrait(pending)
+   }
+   reset();msg.textContent='Đã lưu thông tin tài khoản.'
+  }catch{msg.textContent=renamed?'Đã lưu tên. Chưa cập nhật được ảnh, hãy thử lại.':'Chưa lưu được thay đổi. Vui lòng thử lại.'}
+  finally{lock(false)}
+ }
+}
+
 function basket(){
  const ebook=localStorage.getItem('flydo.ed')==='ebook'
  const n=ebook?1:Math.min(20,Math.max(1,parseInt(localStorage.getItem('flydo.n'))||1))
@@ -397,6 +618,7 @@ async function start(){
   const menu=$('.primary-nav')
   if(menu?.insertAdjacentHTML&&!menu.querySelector('a[href="library.html"]'))menu.insertAdjacentHTML('beforeend','<a href="library.html" class="primary-nav__link'+(['library','book-detail','reader'].includes(page)?' primary-nav__link--active" aria-current="page':'')+'">Tủ sách</a>')
   document.querySelectorAll('a[href="login.html"]').forEach(a=>{a.href='account.html';(a.querySelector('span')||a).textContent='Tài khoản'})
+  loadPortrait()
   if(recovering){
    if(!host){location.replace('account.html#change');return}
    return passwordForm()
@@ -404,7 +626,7 @@ async function start(){
  }
  if(!host)return
  if(['login','register'].includes(page))return auth()
- if(page==='forgot-password')return show(layout())
+ if(page==='forgot-password')return show(authLayout(page))
  if(['cart','checkout'].includes(page))return basket()
  const id=params.get('id')
  if(page==='lookup'){
@@ -460,6 +682,7 @@ document.addEventListener('submit',async event=>{
  }
  if(!['auth','activate','answers','pdf','forgot','reset'].includes(f.id))return
  event.preventDefault()
+ if(['auth','forgot','reset'].includes(f.id)&&!checkForm(f,event.submitter?.name==='resend'))return
  if(f.id==='auth'){
   if(f.dataset.busy || (f.elements.password.disabled && event.submitter?.name!=='resend'))return
   f.dataset.busy='1'
@@ -521,8 +744,8 @@ document.addEventListener('click',async event=>{
    a.textContent=opened?'Thu gọn':'Xem đề';a.setAttribute('aria-expanded',String(opened))
    if(opened)math($('#q'+id))
   }
-  if(cmd==='password')passwordForm()
-  if(cmd==='exit'){await db.auth.signOut({scope:'local'});location.replace('index.html')}
+  if(cmd==='password'){passwordForm();$('#pf-password').focus()}
+  if(cmd==='exit'){const r=await db.auth.signOut({scope:'local'});if(r.error)throw r.error;location.replace('index.html')}
   if(cmd==='remove'){localStorage.removeItem('flydo.ed');basket()}
   if(cmd==='order'){
    const edition=localStorage.getItem('flydo.ed')

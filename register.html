@@ -15,10 +15,11 @@
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.8/dist/umd/supabase.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
-<script defer src="app.js?v=5"></script>
+<script defer src="app.js?v=identity1"></script>
 
 <link rel="stylesheet" href="css/v4/live.css">
 <link rel="stylesheet" href="css/edition5.css">
+<link rel="stylesheet" href="css/identity.css?v=1">
 </head>
 
 <body id="top" data-page="register"><a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
@@ -53,36 +54,7 @@
   </header>
 <p id="notice" role="alert"></p>
 <main id="main-content"><div class="study" id="workspace" aria-live="polite"><div class="loading-book" role="status">Đang tải…</div></div></main>
-<template id="layout">
-    <div class="container">
-      <div class="auth-card"><div class="auth-symbol"><svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg></div>
-        <h1 class="heading-section" style="text-align: center;">Tạo tài khoản</h1>
-        <p style="margin-top: 8px; text-align: center; font-size: var(--text-sm); color: var(--color-text-secondary);">
-          Lưu trữ sách đã kích hoạt và tiến độ tự học môn Toán của bạn.
-        </p>
 
-        <form class="form-stack" method="post" id="auth">
-          <div class="form-field">
-            <label for="reg-name">Họ và tên</label>
-            <input id="reg-name" name="name" type="text" class="form-input" placeholder="Họ tên của bạn" autocomplete="name">
-          </div>
-          <div class="form-field">
-            <label for="reg-email">Email</label>
-            <input id="reg-email" name="email" required type="email" class="form-input" placeholder="hocsinh@example.com" autocomplete="email">
-          </div>
-          <div class="form-field">
-            <label for="reg-password">Mật khẩu</label>
-            <input id="reg-password" name="password" required minlength="8" type="password" class="form-input" placeholder="Tối thiểu 8 ký tự" autocomplete="new-password">
-          </div>
-          <button type="submit" class="btn btn--lg btn--primary" style="width: 100%; margin-top: 4px;">Đăng ký</button>
-        <button type="submit" name="resend" formnovalidate class="btn btn--secondary">Gửi lại thư xác nhận</button></form>
-
-        <p style="margin-top: 22px; text-align: center; font-size: var(--text-sm); color: var(--color-text-secondary);">
-          Đã có tài khoản? <a href="login.html" class="btn--text">Đăng nhập</a>
-        </p>
-      </div>
-    </div>
-  </template>
 
 
 <nav class="mobile-bottom-nav" aria-label="Điều hướng di động">
