@@ -1,5 +1,5 @@
 .study{max-width:940px;margin:0 auto;padding:clamp(24px,5vw,64px) 20px;min-height:56vh;overflow-wrap:anywhere}
-.study h1,.study h2,.study h3{font-family:var(--font-serif);color:var(--color-navy);margin:10px 0 20px}
+.study h1,.study h2,.study h3{font-family:var(--font-display);color:var(--color-navy);margin:10px 0 20px}
 .study h1{font-size:clamp(26px,4vw,42px)}
 .study h2{font-size:24px}.study h3{font-size:19px;margin:18px 0 6px}
 .study p{margin:12px 0;line-height:1.8}.study .btn{margin:6px 6px 6px 0}

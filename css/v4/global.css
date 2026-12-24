@@ -102,7 +102,7 @@ ol {
    ========================================================================== */
 
 .heading-hero {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(2.25rem, 3.6vw, 3.25rem);
   font-weight: 600;
   line-height: 1.15;
@@ -111,7 +111,7 @@ ol {
 }
 
 .heading-section {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.65rem, 2.3vw, 2.125rem);
   font-weight: 600;
   line-height: 1.24;
@@ -120,7 +120,7 @@ ol {
 }
 
 .heading-subsection {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.3;
@@ -498,8 +498,8 @@ body.reader-mode {
 
 .site-footer__slogan {
   margin-top: var(--space-3);
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
   font-size: var(--text-base);
   color: var(--color-text-secondary);
 }

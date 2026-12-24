@@ -41,7 +41,7 @@
   --color-neutral-tag: #F0ECE5;
 
   /* --- Typography Scale (2 Families Only) --- */
-  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-display: 'Be Vietnam Pro', 'Segoe UI', sans-serif;
   --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   --text-xs: 0.75rem;      /* 12px */

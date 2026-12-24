@@ -366,7 +366,7 @@
   }
 
   .mobile-buy-bar__price {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
     font-size: var(--text-xl);
     font-weight: 700;
     color: var(--color-burgundy);
