@@ -507,15 +507,26 @@ async function lookup(id){
  const intro='<a class="inline-link" href="book-detail.html#de-tu-luyen">← Mục lục sách</a><header class="exam-header">'+title('FOUNDATION · Toán 8 – Tập 2','Bài '+id.slice(1,3)+' · Đề 0'+id[3])+'<p>ID '+id+' · '+qs.length+' câu hỏi</p></header>'
  if(id.length===6){
   const n=Number(id.slice(4)),exam=id.slice(0,4),go=i=>idURL(exam+String(i).padStart(2,'0'))
-  const data=await rpc('solution',id),s=data?.solution
-  if(!s)return show(intro+'<p>Lời giải đang được cập nhật.</p>'+link(idURL(exam),'Xem cả đề'))
-  const retry=params.get('mode')==='retry'
   const questionHead='<div class="solution-topbar"><a class="inline-link" href="'+idURL(exam)+'">← Đề 0'+exam[3]+'</a><a class="inline-link" href="lookup.html">Tra cứu khác</a></div>'+title('Bài '+id.slice(1,3)+' · Đề 0'+exam[3]+' · ID '+id,'Câu '+n)
-  const detail='<div class="instant-answer"><span>Đáp án</span><strong>'+esc(answer(s.final_answer))+'</strong></div>'+
-   (s.hint?'<section class="hint-box"><h2>Gợi ý</h2><p>'+esc(s.hint)+'</p></section>':'')+
-   '<details class="solution-fold"><summary class="solution-fold__head">Xem đề bài</summary><div class="solution-fold__body">'+problem(qs[0])+'</div></details><div class="solution-sections">'+explanation(data,true)+'</div>'
   const pager='<div class="solution-pager">'+(n>1?link(go(n-1),'← Câu trước'):'')+link(idURL(exam),'Xem cả đề')+(n<28?link(go(n+1),'Câu sau →'):'')+'</div>'
-  return show(retry?questionHead+answerForm()+pager:'<article class="solution-sheet">'+questionHead+detail+pager+'</article>')
+  if(params.get('mode')==='retry')return show(questionHead+answerForm()+pager)
+  const prompt='<details class="solution-fold" open><summary class="solution-fold__head">Đề bài</summary><div class="solution-fold__body">'+problem(qs[0])+'</div></details>'
+  show('<article class="solution-sheet">'+questionHead+prompt+'<div id="solution-detail"><p>Đang tải lời giải…</p></div>'+pager+'</article>')
+  const detail=$('#solution-detail')
+  let data
+  try{
+   data=await rpc('solution',id)
+  }catch(e){
+   detail.innerHTML='<p>Chưa tải được lời giải.</p>'+link(idURL(id),'Thử lại')
+   return
+  }
+  const s=data?.solution
+  if(!s){detail.innerHTML='<p>Lời giải đang được cập nhật.</p>';return}
+  detail.innerHTML='<div class="instant-answer"><span>Đáp án</span><strong>'+esc(answer(s.final_answer))+'</strong></div>'+
+   (s.hint?'<section class="hint-box"><h2>Gợi ý</h2><p>'+esc(s.hint)+'</p></section>':'')+
+   '<div class="solution-sections">'+explanation(data,true)+'</div>'
+  math(detail)
+  return
  }
  const form=answerForm()
  const key=await rpc('key',id)
