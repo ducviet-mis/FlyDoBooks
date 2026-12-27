@@ -36,47 +36,124 @@ const authMessages={
  email_not_confirmed:'Email chưa được xác nhận. Hãy mở thư xác nhận hoặc chọn Gửi lại thư xác nhận.',
  otp_expired:'Liên kết đã hết hạn hoặc đã được dùng. Hãy đăng nhập hoặc yêu cầu thư mới.'
 }
-let waitUntil=0
-async function submitAuth(f,resend){
- const input=f.elements.email
- input.value=input.value.trim()
- const email=input.value, reg=page==='register', sendsMail=resend||reg
- if(sendsMail && Date.now()<waitUntil){
-  say('Hãy kiểm tra thư đã nhận. Có thể thử gửi lại sau '+Math.ceil((waitUntil-Date.now())/1000)+' giây.')
-  return
+// Only carry the intended book destination between identity pages.
+function identityURL(mode){
+ const next=params.get('next'),dest=authDest()
+ if(!next||!dest.startsWith(next+'.html'))return mode+'.html'
+ return mode+'.html?next='+next+(dest.includes('?')?'&id='+params.get('id'):'')
+}
+const identityLink=(mode,label)=>'<a href="'+esc(identityURL(mode))+'">'+label+'</a>'
+function authFeedback(f,message){
+ f.querySelector('.pf-message').textContent=message
+}
+function deliveryError(e){
+ return authMessages[e.code]||fails[e.message]||(e.status===429?authMessages.over_request_rate_limit:
+  /fetch|network/i.test(e.message)?'Không kết nối được máy chủ. Hãy kiểm tra mạng và thử lại.':
+  'Yêu cầu chưa thành công. Vui lòng thử lại sau.')
+}
+const sendAgain=(email,forgot)=>forgot
+ ?db.auth.resetPasswordForEmail(email,{redirectTo:confirmationURL})
+ :db.auth.resend({type:'signup',email,options:{emailRedirectTo:confirmationURL}})
+
+function checkInbox(email,forgot=false,unconfirmed=false){
+ const name=$('#pf-name')?.value||''
+ const back=forgot?'forgot-password':unconfirmed?'login':'register'
+ const note=forgot?'Nếu địa chỉ này đã đăng ký, bạn sẽ nhận được liên kết đặt lại mật khẩu.':
+  'Mở thư từ FlyDo Books và nhấn vào liên kết xác nhận. Sau đó, quay lại đây để đăng nhập.'
+ show(identityCard(forgot?'Kiểm tra email':'Xác nhận email',note,
+  `<div class="pf-mailbox">
+   <div class="pf-recipient">${pi('mail')}<strong>${esc(email)}</strong><button type="button" class="pf-link" id="pf-correct">Sửa</button></div>
+   <p>Nếu chưa thấy thư, hãy kiểm tra mục Thư rác.</p>
+   <a class="btn btn--primary" href="${esc(identityURL('login'))}">Đăng nhập ${pi('arrow')}</a>
+   <button type="button" class="pf-link" id="pf-resend">Gửi lại email</button>
+   <div role="status" id="pf-delivery"></div>
+  </div>`,'','mail'))
+ const resend=$('#pf-resend'),status=$('#pf-delivery')
+ let timer
+ function countdown(){
+  const until=Date.now()+60000
+  resend.disabled=true
+  const tick=()=>{
+   clearTimeout(timer)
+   if(!resend.isConnected)return
+   const seconds=Math.ceil((until-Date.now())/1000)
+   resend.disabled=seconds>0
+   resend.textContent=seconds>0?'Gửi lại sau '+seconds+' giây':'Gửi lại email'
+   if(seconds>0)timer=setTimeout(tick,1000)
+  }
+  tick()
  }
- const options={emailRedirectTo:confirmationURL}
- if(reg&&!resend)options.data={full_name:cleanName(f.elements.namedItem('name').value)}
- say(resend?'Đang yêu cầu gửi lại thư…':reg?'Đang tạo tài khoản…':'Đang đăng nhập…')
+ if(!unconfirmed)countdown()
+ $('#pf-correct').onclick=()=>{
+  clearTimeout(timer)
+  show(authLayout(back))
+  const input=$('#pf-email')
+  input.value=email
+  if($('#pf-name'))$('#pf-name').value=name
+  input.focus()
+  input.select()
+ }
+ resend.onclick=async()=>{
+  if(resend.disabled)return
+  resend.disabled=true
+  status.textContent='Đang gửi…'
+  try{
+   const r=await sendAgain(email,forgot)
+   if(r.error)throw r.error
+   status.textContent='Đã gửi yêu cầu. Hãy mở thư mới nhất.'
+   countdown()
+  }catch(e){
+   status.textContent=deliveryError(e)
+   if(e.status===429||e.code==='over_email_send_rate_limit')countdown()
+   else resend.disabled=false
+  }
+ }
+ host.querySelector('h1').focus()
+}
+async function submitIdentity(f){
+ if(f.dataset.busy||!checkForm(f))return
+ const reg=f.dataset.mode==='register',forgot=f.id==='forgot',reset=f.id==='reset'
+ const email=f.elements.email?.value.trim(),password=f.elements.password?.value
+ const submit=f.querySelector('button[type=submit]'),label=submit.innerHTML
+ f.dataset.busy='1'
+ f.setAttribute('aria-busy','true')
+ f.querySelectorAll('button,input').forEach(el=>el.disabled=true)
+ authFeedback(f,'')
+ submit.textContent=forgot?'Đang gửi…':reg?'Đang tạo tài khoản…':reset?'Đang lưu…':'Đang đăng nhập…'
  try{
-  const result=resend?await db.auth.resend({type:'signup',email,options})
-   :reg?await db.auth.signUp({email,password:f.elements.password.value,options})
-   :await db.auth.signInWithPassword({email,password:f.elements.password.value})
+  if(reset){
+   const r=await db.auth.updateUser({password})
+   if(r.error)throw r.error
+   account()
+   $('#pf-status').textContent='Đã đổi mật khẩu.'
+   $('#pf-status').scrollIntoView({block:'nearest'})
+   return
+  }
+  const result=forgot?await sendAgain(email,true)
+   :reg?await db.auth.signUp({email,password,options:{emailRedirectTo:confirmationURL,data:{full_name:cleanName(f.elements.namedItem('name').value)}}})
+   :await db.auth.signInWithPassword({email,password})
   if(result.error)throw result.error
   if(result.data?.session)return location.replace(authDest())
-  if(!sendsMail)return say('Chưa nhận được phiên đăng nhập. Vui lòng thử lại.')
-  waitUntil=Date.now()+60000
-  f.elements.password.value=''
-  say('Vui lòng kiểm tra Hộp thư đến và Thư rác. Mở liên kết xác nhận mới nhất, sau đó quay lại đăng nhập. Nếu đã xác nhận, bạn có thể đăng nhập ngay.')
-  if(reg){f.elements.confirm.value='';f.querySelector('button[type=submit]').hidden=true;f.querySelectorAll('.pf-field:not(:has([name=email]))').forEach(el=>el.hidden=true);f.elements.password.disabled=true}
+  if(reg||forgot)return checkInbox(email,forgot)
+  authFeedback(f,'Chưa đăng nhập được. Vui lòng thử lại.')
  }catch(e){
-  const limited=e.status===429||e.code==='over_email_send_rate_limit'
-  if(limited&&sendsMail)waitUntil=Date.now()+60000
-  say(authMessages[e.code]||fails[e.message]||(limited?authMessages.over_request_rate_limit:
-   /fetch|network/i.test(e.message)?'Không kết nối được máy chủ. Hãy kiểm tra mạng và thử lại.':
-   'Yêu cầu chưa thành công. Vui lòng thử lại sau hoặc liên hệ FlyDo Books.'))
+  if(!reg&&!forgot&&!reset&&e.code==='email_not_confirmed')return checkInbox(email,false,true)
+  authFeedback(f,deliveryError(e))
+ }finally{
+  delete f.dataset.busy
+  f.removeAttribute('aria-busy')
+  f.querySelectorAll('button,input').forEach(el=>el.disabled=false)
+  submit.innerHTML=label
  }
 }
 function layout(){return $('#layout').innerHTML}
 function auth(){
  if(user)return account()
  show(authLayout(page))
- const form=$('#auth')
- form.elements.email.addEventListener('input',()=>{form.querySelector('button[type=submit]').hidden=false;form.elements.password.disabled=false;form.querySelectorAll('.pf-field').forEach(el=>el.hidden=false);$('#notice').textContent=''})
- form.parentElement.querySelector('a[href="register.html"],a[href="login.html"]').search=location.search
 }
 // Account controls share the existing Supabase session.
 const profileIcons={
+ arrow:'M4 12h16m-6-6 6 6-6 6',
  user:'M20 21v-2a8 6 0 0 0-16 0v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
  mail:'M2 5h20v14H2z M2 6l10 7 10-7',
  lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
@@ -97,18 +174,21 @@ function initials(s){
 }
 function field(key,label,placeholder,auto,value='',extra=''){
  const pass=key==='password'||key==='confirm',type=pass?'password':key==='email'?'email':'text'
- return `<div class="pf-field"><label for="pf-${key}">${label}${extra}</label>
+ const hint=key==='password'?'Ít nhất 8 ký tự':''
+ return `<div class="pf-field">
+ <div class="pf-label"><label for="pf-${key}">${label}</label>${extra}</div>
  <div class="pf-input">${pi(pass?'lock':key==='email'?'mail':'user')}
  <input id="pf-${key}" name="${key}" type="${type}" autocomplete="${auto}" required
- ${key==='name'?'maxlength="80"':''} ${pass&&auto==='new-password'?'minlength="8"':''}
- value="${esc(value)}" placeholder="${placeholder}" aria-describedby="err-${key}">
- ${pass?'<button type="button" class="pf-eye" aria-label="Hiện mật khẩu" aria-pressed="false">'+pi('eye')+'</button>':''}</div>
- <small role="alert" id="err-${key}"></small></div>`
+ ${key==='name'?'maxlength="80" autocapitalize="words"':'autocapitalize="none" spellcheck="false" autocorrect="off"'} ${pass&&auto==='new-password'?'minlength="8"':''}
+ value="${esc(value)}" placeholder="${placeholder}" aria-describedby="err-${key}${auto==='new-password'?' help-'+key:''}">
+ ${pass?'<button type="button" class="pf-eye" aria-label="Hiện mật khẩu" aria-pressed="false" aria-controls="pf-'+key+'">'+pi('eye')+'</button>':''}</div>
+ <small role="alert" id="err-${key}"></small>
+ ${auto==='new-password'?'<span class="pf-hint" id="help-'+key+'">'+hint+'</span>':''}</div>`
 }
 function nameField(v){return field('name','Họ và tên','Nguyễn Minh Anh','name',v)}
 function newPasswords(reset=false){
- return field('password',reset?'Mật khẩu mới':'Mật khẩu','Ít nhất 8 ký tự','new-password')+
- field('confirm',reset?'Nhập lại mật khẩu mới':'Nhập lại mật khẩu','Nhập lại để xác nhận','new-password')
+ return field('password',reset?'Mật khẩu mới':'Mật khẩu','Tạo mật khẩu','new-password')+
+ field('confirm',reset?'Nhập lại mật khẩu mới':'Xác nhận mật khẩu','Nhập lại mật khẩu','new-password')
 }
 function issue(el){
  const val=el.value
@@ -126,18 +206,33 @@ function checkField(el){
  $('#err-'+el.name).textContent=msg
  return !msg
 }
-function checkForm(f,resend=false){
- const fields=[...f.querySelectorAll(resend?'input[name=email]':'.pf-input input')].filter(el=>!el.disabled)
+function checkForm(f){
+ const fields=[...f.querySelectorAll('.pf-input input')].filter(el=>!el.disabled)
  const invalid=fields.filter(el=>!checkField(el))
  invalid[0]?.focus()
  return !invalid.length
 }
+function passwordHints(form){
+ const p=form.elements.password,c=form.elements.confirm
+ if(!p||!c)return
+ const ok=p.value.length>=8,match=ok&&p.value===c.value
+ $('#help-password').textContent=ok?'✓ Đã đủ 8 ký tự':'Ít nhất 8 ký tự'
+ $('#help-password').classList.toggle('pf-ok',ok)
+ $('#help-confirm').textContent=match?'✓ Mật khẩu trùng khớp':''
+}
 document.addEventListener('input',e=>{
  const el=e.target
- if(!el.matches('.pf-input input'))return
+ if(!el.matches('.pf-input input')||!el.form||el.readOnly)return
+ const f=el.form,c=f.elements.confirm
+ if(f.querySelector('.pf-message'))authFeedback(f,'')
  if(el.getAttribute('aria-invalid')==='true')checkField(el)
- const c=el.form.elements.confirm
  if(el.name==='password'&&c?.value)checkField(c)
+ if(c)passwordHints(f)
+})
+document.addEventListener('focusout',e=>{
+ const el=e.target
+ if(!el.matches('.pf-input input')||!el.form||el.readOnly||!el.value||el.form.dataset.busy)return
+ if(el.name==='email'||el.name==='confirm'||el.name==='name'||el.minLength===8)checkField(el)
 })
 document.addEventListener('click',e=>{
  const b=e.target.closest('.pf-eye')
@@ -147,31 +242,45 @@ document.addEventListener('click',e=>{
  b.setAttribute('aria-pressed',String(visible))
  b.setAttribute('aria-label',visible?'Ẩn mật khẩu':'Hiện mật khẩu')
 })
-function identityCard(title,subtitle,form,foot){
- return `<section class="pf-auth"><img src="assets/brand/FLYDO-Books.svg" width="44" height="44" alt="">
- <h1>${title}</h1><p>${subtitle}</p>${form}<div class="pf-foot">${foot}</div></section>`
+function identityCard(heading,subtitle,form,foot,icon=''){
+ return `<section class="pf-auth">
+  <div class="pf-bookplate" aria-hidden="true">
+   <div class="pf-imprint">FLYDO BOOKS</div>
+   <img src="assets/brand/study-book.svg" width="324" height="280" alt="">
+   <div class="pf-caption"><strong>Tủ sách của bạn</strong><span>Kích hoạt sách, tra cứu lời giải và luyện lại những câu đã làm sai.</span></div>
+  </div>
+  <div class="pf-entry">
+   ${icon?'<div class="pf-emblem">'+pi(icon)+'</div>':''}
+   <h1 tabindex="-1">${heading}</h1><p>${subtitle}</p>
+   ${form}${foot?'<div class="pf-foot">'+foot+'</div>':''}
+  </div>
+ </section>`
+}
+function identitySubmit(text){
+ return `<div class="pf-message" role="alert"></div><button type="submit" class="btn btn--primary">${text} ${pi('arrow')}</button>`
 }
 function authLayout(mode){
  const reg=mode==='register',forgot=mode==='forgot-password'
  const heading=reg?'Tạo tài khoản':forgot?'Quên mật khẩu?':'Đăng nhập'
- return identityCard(heading,reg?'Lưu sách và theo dõi tiến độ tự học của bạn.':forgot?'Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.':'Đăng nhập để tiếp tục học trong Tủ sách.',
- `<form id="${forgot?'forgot':'auth'}" method="post" class="pf-form" novalidate>
- ${reg?nameField(''):''}${field('email','Email','ban@example.com','email')}
- ${forgot?'':reg?newPasswords():field('password','Mật khẩu','Nhập mật khẩu','current-password','','<a href="forgot-password.html">Quên mật khẩu?</a>')}
- <button type="submit" class="btn btn--primary">${forgot?'Gửi liên kết':heading}</button>
- ${forgot?'':'<button type="submit" name="resend" formnovalidate class="pf-link">Gửi lại thư xác nhận</button>'}</form>`,
- forgot?'<a href="login.html">Quay lại đăng nhập</a>':reg?'Đã có tài khoản? <a href="login.html">Đăng nhập</a>':'Chưa có tài khoản? <a href="register.html">Đăng ký</a>')
+ const intro=reg?'Bạn sẽ nhận được liên kết xác nhận qua email.':forgot?'Nhập email đã đăng ký để nhận liên kết đặt lại mật khẩu.':'Đăng nhập để mở tủ sách và tiếp tục học.'
+ return identityCard(heading,intro,
+ `<form id="${forgot?'forgot':'auth'}" data-mode="${mode}" method="post" class="pf-form" novalidate>
+ ${reg?nameField(''):''}${field('email','Email','ban@example.com',forgot?'email':'username')}
+ ${forgot?'':reg?newPasswords():field('password','Mật khẩu','Nhập mật khẩu','current-password','',identityLink('forgot-password','Quên mật khẩu?'))}
+ ${identitySubmit(forgot?'Gửi liên kết':heading)}</form>`,
+ forgot?identityLink('login','Quay lại đăng nhập'):reg?'Đã có tài khoản? '+identityLink('login','Đăng nhập'):'Chưa có tài khoản? '+identityLink('register','Tạo tài khoản'),forgot?'lock':'')
 }
 function passwordForm(){
- show(identityCard('Đặt mật khẩu mới','Dùng ít nhất 8 ký tự cho mật khẩu mới.',
- '<form class="pf-form" novalidate id="reset" method="post">'+newPasswords(true)+'<button class="btn btn--primary">Lưu mật khẩu</button></form>',
- '<a href="account.html">Quay lại tài khoản</a>'))
+ show(identityCard('Đặt mật khẩu mới','Dùng mật khẩu riêng cho tài khoản FlyDo Books.',
+ '<form class="pf-form" novalidate id="reset" method="post">'+newPasswords(true)+identitySubmit('Lưu mật khẩu')+'</form>',
+ '<a href="account.html">Quay lại tài khoản</a>','lock'))
 }
 
 let portrait='',photoRevision=0
 const photos=()=>db.storage.from('flydo-avatars')
 const photoPath=()=>user.id+'/photo.jpg'
 function paintAvatar(el,url,name){
+ if(el.id==='pf-preview')$('#pf-remove').hidden=!url
  el.textContent=initials(name)
  if(url){
   const img=new Image()
@@ -228,21 +337,25 @@ async function squarePhoto(file){
 }
 function account(){
  const name=profileName()
- host.innerHTML=`<section class="pf-page"><span class="eyebrow">FLYDO Books</span><h1>Tài khoản của bạn</h1>
+ host.innerHTML=`<section class="pf-page">
+ <div class="pf-page-head"><span class="eyebrow">FLYDO BOOKS</span><h1>Tài khoản của bạn</h1></div>
  <div class="pf-grid"><form class="pf-panel pf-form" id="pf-edit" novalidate method="post">
- <fieldset><div class="pf-person"><button type="button" class="pf-camera" aria-label="Chọn ảnh đại diện"><span id="pf-preview" class="pf-avatar"></span><i>${pi('camera')}</i></button>
- <div><h2>Ảnh đại diện</h2><button type="button" class="pf-link" id="pf-pick">Chọn ảnh</button>
- <button type="button" class="pf-link" id="pf-remove">Gỡ ảnh</button>
+ <fieldset><legend class="sr-only">Hồ sơ cá nhân</legend>
+ <div class="pf-person"><button type="button" class="pf-camera" aria-label="Chọn ảnh đại diện"><span id="pf-preview" class="pf-avatar"></span><i>${pi('camera')}</i></button>
+ <div><h2>Ảnh đại diện</h2>
+ <div class="pf-photo-actions"><button type="button" class="pf-link" id="pf-pick">Chọn ảnh</button>
+ <button type="button" class="pf-link" id="pf-remove" hidden>Gỡ ảnh</button></div>
  <input type="file" hidden accept="image/png,image/jpeg,image/webp" id="pf-file">
  <p>JPG, PNG hoặc WebP · Tối đa 5 MB</p></div></div>
  ${nameField(name)}
- <div class="pf-field"><label for="pf-address">Email ${user.email_confirmed_at?'<span class="pf-badge">✓ Đã xác nhận</span>':''}</label>
+ <div class="pf-field"><div class="pf-label"><label for="pf-address">Email</label>${user.email_confirmed_at?'<span class="pf-badge">✓ Đã xác nhận</span>':''}</div>
  <div class="pf-input pf-read">${pi('mail')}<input readonly type="email" id="pf-address" value="${esc(user.email)}"></div></div>
  <div class="pf-actions"><button type="button" class="pf-link" id="pf-cancel">Hủy</button><button type="submit" class="btn btn--primary">Lưu thay đổi</button></div></fieldset>
  <div id="pf-status" role="status"></div></form>
- <aside class="pf-panel pf-menu"><h2>Truy cập nhanh</h2>
- <a href="library.html">${pi('book')}Tủ sách</a>
+ <aside class="pf-panel pf-menu"><h2>Sách của tôi</h2>
+ <a href="library.html">${pi('book')}Mở tủ sách</a>
  <a href="activation.html">${pi('key')}Kích hoạt sách</a>
+ <h2>Tài khoản</h2>
  <button type="button" data-do="password">${pi('lock')}Đổi mật khẩu</button>
  <button type="button" data-do="exit">${pi('exit')}Đăng xuất</button></aside></div></section>`
  const f=$('#pf-edit'),preview=$('#pf-preview'),file=$('#pf-file'),msg=$('#pf-status'),input=f.elements.namedItem('name')
@@ -262,8 +375,8 @@ function account(){
   paintAvatar(preview,'',input.value)
   msg.textContent='Chọn Lưu thay đổi để gỡ ảnh.'
  }
- input.oninput=()=>{if(!preview.querySelector('img'))paintAvatar(preview,'',input.value)}
- const lock=v=>{busy=v;f.querySelector('fieldset').disabled=v}
+ input.oninput=()=>{msg.textContent='';if(!preview.querySelector('img'))preview.textContent=initials(input.value)}
+ const lock=v=>{busy=v;f.querySelector('fieldset').disabled=v;f.setAttribute('aria-busy',String(v))}
  file.onchange=async()=>{
   const chosen=file.files[0]
   if(!chosen)return
@@ -595,7 +708,8 @@ async function grade(form){
 }
 
 function accessLinks(){
- return user?link('activation.html','Kích hoạt sách')+link('login.html','Tài khoản'):link('login.html?next='+page+'&id='+encodeURIComponent(params.get('id')||''),'Đăng nhập')+link('register.html','Đăng ký')
+ const next='?next='+encodeURIComponent(page)+'&id='+encodeURIComponent(params.get('id')||'')
+ return user?link('activation.html','Kích hoạt sách')+link('account.html','Tài khoản'):link('login.html'+next,'Đăng nhập')+link('register.html'+next,'Đăng ký')
 }
 async function shelf(){
  const {data,error}=await db.rpc('flydo_shelf')
@@ -693,31 +807,12 @@ document.addEventListener('submit',async event=>{
  }
  if(!['auth','activate','answers','pdf','forgot','reset'].includes(f.id))return
  event.preventDefault()
- if(['auth','forgot','reset'].includes(f.id)&&!checkForm(f,event.submitter?.name==='resend'))return
- if(f.id==='auth'){
-  if(f.dataset.busy || (f.elements.password.disabled && event.submitter?.name!=='resend'))return
-  f.dataset.busy='1'
-  const buttons=f.querySelectorAll('button')
-  buttons.forEach(b=>b.disabled=true)
-  if(!f.elements.email.reportValidity()){delete f.dataset.busy;buttons.forEach(b=>b.disabled=false);return}
-  f.elements.email.readOnly=true
-  try{await submitAuth(f,event.submitter?.name==='resend')}
-  finally{delete f.dataset.busy; buttons.forEach(b=>b.disabled=false); f.elements.email.readOnly=false}
-  return
- }
+ if(['auth','forgot','reset'].includes(f.id))return submitIdentity(f)
  let submit=f.querySelector('button[type=submit],button:not([type])')
  if(submit)submit.disabled=true
  let data=Object.fromEntries(new FormData(f))
  try{
-  if(f.id==='forgot'){
-   const r=await db.auth.resetPasswordForEmail(data.email.trim(),{redirectTo:confirmationURL})
-   if(r.error)return say(authMessages[r.error.code]||'Chưa gửi được yêu cầu. Hãy thử lại sau.')
-   say('Nếu email đã đăng ký, hãy kiểm tra thư hướng dẫn đặt lại mật khẩu.')
-  }else if(f.id==='reset'){
-   const r=await db.auth.updateUser({password:data.password})
-   if(r.error)return say(authMessages[r.error.code]||'Chưa đổi được mật khẩu. Hãy kiểm tra liên kết và thử lại.')
-   account();say('Đã đổi mật khẩu.')
-  }else if(f.id==='activate'){
+  if(f.id==='activate'){
     if(!user)return location.assign('login.html?next=activation')
     await redeem(data.code)
   }else if(f.id==='answers')await grade(f)
