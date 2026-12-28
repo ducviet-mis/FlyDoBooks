@@ -709,7 +709,8 @@ async function grade(form){
 
 function accessLinks(){
  const next='?next='+encodeURIComponent(page)+'&id='+encodeURIComponent(params.get('id')||'')
- return user?link('activation.html','Kích hoạt sách')+link('account.html','Tài khoản'):link('login.html'+next,'Đăng nhập')+link('register.html'+next,'Đăng ký')
+ const examID=page==='exam'&&validID(params.get('id'))&&params.get('id').length===4?params.get('id'):null
+ return user?link('activation.html'+(examID?'?id='+examID:''),'Kích hoạt sách')+link('account.html','Tài khoản'):link('login.html'+next,'Đăng nhập')+link('register.html'+next,'Đăng ký')
 }
 async function shelf(){
  const {data,error}=await db.rpc('flydo_shelf')
@@ -731,6 +732,8 @@ async function redeem(code){
  const {data:r,error}=await db.rpc('flydo_redeem',{code_id:code.trim()})
  if(error)throw error
  if(r?.status==='ACTIVATED'||r?.status==='OWNED'){
+  const examID=params.get('id')
+  if(validID(examID)&&examID.length===4)return location.replace(idURL(examID))
   $('#notice').textContent=''
   return activation(true,(r.status==='OWNED'?'Bạn đã sở hữu sách này. Không trừ thêm mã. ':'Kích hoạt thành công. ')+r.title)
  }
